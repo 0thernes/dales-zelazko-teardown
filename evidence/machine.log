@@ -1,0 +1,6 @@
+machine facts for the runs of 2026-12-09, written 2026-12-09T05:00:41Z by PowerShell (Get-CimInstance; Get-ChildItem)
+os: Microsoft Windows 11 Pro Insider Preview version 10.0.29704 build 29704
+cpu: Intel(R) Core(TM) Ultra 9 275HX; cores 24; logical processors 24
+physical memory: 47.4 GiB (Win32_ComputerSystem.TotalPhysicalMemory)
+commit limit: 63.4 GiB (Win32_OperatingSystem.TotalVirtualMemorySize)
+lean/.lake/packages: 7.08 GiB in files (Mathlib and its dependencies, as fetched by lake exe cache get)
