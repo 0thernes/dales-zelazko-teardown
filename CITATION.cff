@@ -1,12 +1,11 @@
 # Citation metadata, Citation File Format 1.2.0. Validate with: cffconvert --validate -i CITATION.cff
 # scripts/dev.sh release sets version and adds date-released when a release is made.
-# License: this file names the code licence only. Text, the paper and the documentation are CC BY 4.0
-# (LICENSE-docs). A list of licences here may be read as a choice between them, so only one is given.
-# No affiliation is given: there is no company or other entity.
+# License: the code is MIT OR Apache-2.0 at the user's option; the list below is that choice. Text, the paper,
+# the documentation, the audit notes and the logs are CC BY 4.0 (LICENSE-docs).
+# The affiliation is the author's own description, not a company or other entity.
 # Checked on 2026-12-09 (UTC): valid against the CFF 1.2.0 JSON schema (schema.json at tag 1.2.0 of
 # citation-file-format/citation-file-format) with Python jsonschema 4.25.1, which also rejected three deliberately
 # broken copies. cffconvert itself was not installed.
-# TODO(fill): add repository-code: "https://github.com/0thernes/dales-zelazko-teardown" once the owner has published the repository.
 # TODO(fill): add the Zenodo DOI (doi:) and the SWHID (identifiers:) once the first release has them.
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
@@ -14,12 +13,16 @@ title: "dales-zelazko-teardown"
 abstract: "Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds."
 type: software
 authors:
-  - given-names: "Alexander S."
+  - given-names: "Alexander Stephen"
     family-names: "Donahue"
     alias: "0thernes"
     orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher"
 version: "0.1.0"
-license: Apache-2.0
+license:
+  - MIT
+  - Apache-2.0
+repository-code: "https://github.com/0thernes/dales-zelazko-teardown"
 keywords:
   - "Dales–Żelazko conjecture"
   - "Banach algebras"

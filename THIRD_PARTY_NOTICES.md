@@ -27,7 +27,9 @@ The NOTICE also says that each Lean proof remains credited to the GitHub account
 
 The platform's NOTICE covers the files of its repository: code, the Lean files in proofs/, reductions/ and statements/, and problem texts. It does not mention pull request metadata, comments, receipts or submission records, and the submission record's consent line covers "these files", of which the record lists only the proof file. So no licence is known for upstream/pr/pr227766.json, upstream/pr/pr227766_body_comments.md, upstream/pr/receipt-65731.json and upstream/pr/submission-04f1cdb91aa7dff0e284cf96.json.
 
-TODO(fill): owner decides how these four records are kept before publication: for example as quoted records with their source URLs, or removed with only their SHA-256 values kept in evidence/upstream.sha256.
+Owner's decision (2026-12-09): the four records are kept unchanged as quoted records, with their source, the
+pull request lefttosolve2/open-math-agents#227766 (https://github.com/lefttosolve2/open-math-agents/pull/227766),
+where they are public; they are evidence for the audit, and their own terms are those of that source.
 
 ## Downloaded by tools, not stored here
 

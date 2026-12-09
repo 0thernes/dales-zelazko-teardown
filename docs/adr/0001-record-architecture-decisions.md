@@ -2,7 +2,7 @@
 
 - Status: proposed
 - Date: 2026-12-08
-- Decider: Alexander S. Donahue (0thernes)
+- Decider: Alexander Stephen Donahue (0thernes)
 
 TODO(fill): owner decides whether to accept this record. The scaffolding session adapted it from the Build Standard template; the owner has not decided yet, so the status is proposed. When the owner decides, change the status here and in docs/adr/README.md.
 

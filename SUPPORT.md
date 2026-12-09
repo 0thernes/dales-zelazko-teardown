@@ -8,4 +8,4 @@ The repository is private and unreleased; the links below resolve once it is pub
 
 TODO(fill): owner decides whether to enable GitHub Discussions after publication; if so, add a Discussions link for questions here and in .github/ISSUE_TEMPLATE/config.yml.
 
-Maintenance status: experimental, maintained by one person (Alexander S. Donahue, GitHub 0thernes). Responses are best-effort.
+Maintenance status: experimental, maintained by one person (Alexander Stephen Donahue, GitHub 0thernes). Responses are best-effort.

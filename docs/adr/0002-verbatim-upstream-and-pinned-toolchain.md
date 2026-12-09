@@ -2,7 +2,7 @@
 
 - Status: proposed
 - Date: 2026-12-08
-- Decider: Alexander S. Donahue (0thernes)
+- Decider: Alexander Stephen Donahue (0thernes)
 
 TODO(fill): owner decides whether to accept, amend or reject this proposal; then set the status here and in docs/adr/README.md.
 

@@ -1,20 +1,22 @@
-Licence for text, paper and documentation
+Licence for text, paper, documentation, audit notes and logs
 
-The text, the paper and the documentation of this repository are licensed under the
-Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+Copyright (c) 2026 Alexander Stephen Donahue (Independent Researcher,
+ORCID https://orcid.org/0009-0006-8168-9648).
+
+The text, the paper, the documentation, the auditors' notes and results, and the logs of this
+repository are licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0).
 
 SPDX-License-Identifier: CC-BY-4.0
-Licensor: Alexander S. Donahue
+Licensor: Alexander Stephen Donahue
 Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 
-This covers the Markdown documents written for this project (for example README.md and docs/)
-and the paper sources and builds in paper/. Code (the Lean sources written for this project,
-scripts, workflows and the justfile) is licensed under the Apache License 2.0: see LICENSE.
-Files copied from third parties keep their own licences: see THIRD_PARTY_NOTICES.md.
+This covers the Markdown documents written for this project (for example README.md and docs/), the
+paper sources and builds in paper/, the auditors' notes and results in audit/, and the logs and
+records written by this project in evidence/.
 
-Not yet decided: the auditors' notes and results in audit/ and the logs in evidence/. Proposal:
-the notes in audit/ under CC BY 4.0 like the other text, and the logs in evidence/ under CC BY 4.0
-or CC0 1.0 (the owner's playbook gives "CC0 or CC-BY for data"; docs/paper-requirements.md,
-section 5). Records copied from third parties keep their own terms (THIRD_PARTY_NOTICES.md).
+Code (the Lean sources written for this project, the scripts, tests, workflows, Python files and
+the justfile) is licensed under the MIT License or the Apache License 2.0, at your option: see
+LICENSE-MIT and LICENSE. SPDX-License-Identifier: MIT OR Apache-2.0.
 
-TODO(fill): owner decides the licence of audit/ and evidence/, then replaces the paragraph above.
+Files copied from third parties keep their own licences and terms: see THIRD_PARTY_NOTICES.md.

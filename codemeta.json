@@ -5,6 +5,7 @@
   "description": "Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds.",
   "version": "0.1.0",
   "license": [
+    "https://spdx.org/licenses/MIT",
     "https://spdx.org/licenses/Apache-2.0",
     "https://spdx.org/licenses/CC-BY-4.0"
   ],
@@ -12,8 +13,12 @@
     {
       "@type": "Person",
       "@id": "https://orcid.org/0009-0006-8168-9648",
-      "givenName": "Alexander S.",
-      "familyName": "Donahue"
+      "givenName": "Alexander Stephen",
+      "familyName": "Donahue",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Independent Researcher"
+      }
     }
   ],
   "programmingLanguage": [
@@ -29,5 +34,6 @@
     "Mathlib",
     "formal verification",
     "kernel replay"
-  ]
+  ],
+  "codeRepository": "https://github.com/0thernes/dales-zelazko-teardown"
 }
