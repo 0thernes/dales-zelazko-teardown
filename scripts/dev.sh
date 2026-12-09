@@ -171,6 +171,7 @@ axioms() {
   printf 'exit=%s\nend %s\n' "$rc" "$(utc)" | tee -a "$log"
   [ "$rc" -eq 0 ] || { note "failed ($rc): build or axiom report of our own theorems"; STATUS=1; }
   run bash scripts/check_axioms.sh "$log"
+  run bash scripts/check_statements.sh "$log"
 }
 
 lint() {
@@ -189,10 +190,17 @@ bench() {
   note "The durations that scripts/replay.sh writes to evidence/replay.log are information, not benchmarks."
 }
 
+# The paper, built with tectonic into paper/build/; the output also goes to evidence/paper-build.log, with the
+# SHA-256 of the sources it built and of the PDF.
 paper() {
   has tectonic || { note "tectonic not installed: see https://tectonic-typesetting.github.io"; STATUS=1; return; }
-  note "\$ (cd paper && tectonic --keep-logs --outdir build main.tex)"
-  ( cd paper && mkdir -p build && tectonic --keep-logs --outdir build main.tex ) || { note "failed: paper build"; STATUS=1; }
+  local log="evidence/paper-build.log" rc
+  mkdir -p evidence
+  { printf 'start %s\n' "$(utc)"; tectonic --version 2>&1 | head -n 1; sha256sum paper/*.tex; } 2>&1 | tee "$log"
+  note "\$ (cd paper && tectonic --keep-logs --outdir build main.tex)" | tee -a "$log"
+  ( cd paper && mkdir -p build && tectonic --keep-logs --outdir build main.tex ) 2>&1 | tee -a "$log"; rc=${PIPESTATUS[0]}
+  { printf 'exit=%s\n' "$rc"; [ -f paper/build/main.pdf ] && sha256sum paper/build/main.pdf; printf 'end %s\n' "$(utc)"; } 2>&1 | tee -a "$log"
+  [ "$rc" -eq 0 ] || { note "failed ($rc): paper build"; STATUS=1; }
 }
 
 reproduce() {

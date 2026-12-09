@@ -92,6 +92,8 @@ else
 fi
 log "lean/lean-toolchain: $(cat lean/lean-toolchain 2>/dev/null || echo missing)"
 log "sha256 lean/lake-manifest.json: $(sha256_of lean/lake-manifest.json)"
+log "sha256 scripts/replay.sh: $(sha256_of scripts/replay.sh)"
+log "sha256 lean/Audit/Replay.lean (the guards): $(if [ -f lean/Audit/Replay.lean ]; then sha256_of lean/Audit/Replay.lean; else echo missing; fi)"
 
 if other_lean_running; then
   loud "WARNING: another lean process is already running. Two Lean processes that import Mathlib can exhaust"

@@ -18,7 +18,8 @@ mkdir -p evidence
 say() { printf '%s\n' "$*" | tee -a "$LOG"; }
 
 # Everything the tests read, copied with relative paths (no absolute path reaches the log).
-FILES=(scripts/replay.sh scripts/check_axioms.sh scripts/negative-tests.sh scripts/dev.sh tests experiments
+FILES=(scripts/replay.sh scripts/check_axioms.sh scripts/check_statements.sh scripts/negative-tests.sh scripts/dev.sh
+       tests experiments evidence/axioms.log
        requirements.txt evidence/upstream.sha256 lean/lean-toolchain lean/lake-manifest.json
        lean/Upstream/DalesZelazkoDisproof.lean lean/OMAStatements/S_dales_zelazko_conjecture.lean
        lean/DZTeardown.lean lean/DZTeardown lean/Audit)
@@ -28,8 +29,9 @@ PY="${PYTHON:-}"
 
 say "mutation tests, run $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 say "python: ${PY:-none found} $( [ -n "$PY" ] && "$PY" -c 'import sys, numpy; print(sys.version.split()[0], "numpy", numpy.__version__)' 2>/dev/null | tr -d '\r')"
+say "sha256 scripts/mutation-tests.sh (this set of mutants): $(sha256sum scripts/mutation-tests.sh | cut -d' ' -f1)"
 say "sha256 of the files that the mutants change (unchanged originals):"
-sha256sum scripts/replay.sh scripts/check_axioms.sh scripts/dev.sh experiments/test_graded_models.py \
+sha256sum scripts/replay.sh scripts/check_axioms.sh scripts/check_statements.sh scripts/dev.sh experiments/test_graded_models.py \
   experiments/graded_models.py | tee -a "$LOG"
 say ""
 
@@ -53,6 +55,9 @@ t_replay()       { ( cd "$1" && bash tests/test_replay.sh ); }
 t_negative()     { ( cd "$1" && bash scripts/negative-tests.sh ); }
 t_python_choice(){ ( cd "$1" && bash tests/test_dev_python.sh ); }
 t_lake_order()   { ( cd "$1" && bash tests/test_dev_lake_order.sh ); }
+t_determinism()  { ( cd "$1" && PYTHON="$PY" bash tests/test_determinism.sh ); }
+t_statements()   { ( cd "$1" && bash tests/test_statements.sh ); }
+t_cli()          { ( cd "$1" && bash tests/test_dev_cli.sh ); }
 t_py() {
   [ -n "$PY" ] || { echo "no Python 3 found"; return 3; }
   ( cd "$1" && "$PY" -I -c "import sys; sys.path.insert(0, 'experiments'); import test_graded_models as t; t.$2()" )
@@ -63,6 +68,9 @@ label() {
     t_negative) echo "scripts/negative-tests.sh" ;;
     t_python_choice) echo "tests/test_dev_python.sh" ;;
     t_lake_order) echo "tests/test_dev_lake_order.sh" ;;
+    t_determinism) echo "tests/test_determinism.sh" ;;
+    t_statements) echo "tests/test_statements.sh" ;;
+    t_cli) echo "tests/test_dev_cli.sh" ;;
     t_py) echo "experiments/test_graded_models.py::$2" ;;
   esac
 }
@@ -97,6 +105,9 @@ baseline t_replay
 baseline t_negative
 baseline t_python_choice
 baseline t_lake_order
+baseline t_determinism
+baseline t_statements
+baseline t_cli
 baseline t_py test_trace_identity_and_jsr_lower_bound
 baseline t_py test_decomposition_constant_sqrt2
 baseline t_py test_printed_corollary_argument_proves_too_much
@@ -125,6 +136,10 @@ mutant S8 scripts/dev.sh 's/if \[ -n "\$want" \]; then/if false; then/' \
   t_python_choice "" "dev.sh picks the first Python 3 without checking for the pinned numpy (the defect fixed on 2026-12-09)"
 mutant S9 scripts/dev.sh 's/^LEAN_TARGETS=\(.*\)$/LEAN_TARGETS=(OMAStatements Upstream DZTeardown)/' \
   t_lake_order "" "dev.sh asks Lake for whole libraries, so Lake compiles independent modules in parallel (the defect fixed on 2026-12-09)"
+mutant S10 scripts/check_statements.sh 's/if cmp -s "\$TMP\/actual" "\$GOLDEN"; then/if true; then/' \
+  t_statements "" "check_statements.sh accepts any statements, so a weakened theorem would pass"
+mutant S11 scripts/dev.sh '/unknown stack/ s/; exit 2 ;;/ ;;/' \
+  t_cli "" "dev.sh accepts an unknown setup stack and exits 0"
 
 say ""
 say "== mutants of the claims tested in Python (each makes the claim stronger than what is true)"
@@ -150,6 +165,8 @@ mutant P7 experiments/test_graded_models.py 's/^    return float\(np\.linalg\.no
   t_py test_axiom_check_detects_a_broken_family "the inclusion check of the axiom always reports 0"
 mutant P8 experiments/test_graded_models.py 's/^(        )assert B\.shape\[1\] >= 1, /\1pass  # /' \
   t_py test_zero_fiber_is_rejected "fibers() accepts a zero fiber again (the silent skip fixed on 2026-12-09)"
+mutant P9 experiments/test_graded_models.py 's/rng = np\.random\.default_rng\(13\)/rng = np.random.default_rng()/' \
+  t_determinism "" "the control test draws without a seed, so two runs print different values"
 
 say ""
 say "end $(date -u +%Y-%m-%dT%H:%M:%SZ)"

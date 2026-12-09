@@ -42,6 +42,8 @@ check() { # label, expected exit, actual exit
 {
   echo "negative tests of scripts/check_axioms.sh, run $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "sha256 scripts/check_axioms.sh: $(sha256sum scripts/check_axioms.sh | cut -d' ' -f1)"
+  echo "sha256 scripts/negative-tests.sh: $(sha256sum scripts/negative-tests.sh | cut -d' ' -f1)"
+  for f in tests/check_axioms/*; do echo "sha256 $f: $(sha256sum "$f" | cut -d' ' -f1)"; done
   for name in good sorry wrapped-extra empty; do
     case "$name" in good) want=0 ;; *) want=1 ;; esac
     cp "$FIX/$name.log" "$TMP/$name.log"
