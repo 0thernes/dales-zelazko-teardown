@@ -40,7 +40,9 @@ theorem exists_eq_smul_hOne (D : GradedHilbertData) (v : D.H 0) : ∃ c : ℂ, v
   rw [hw]
   simp [hOne]
 
-/-- The augmentation ideal has codimension one: every element differs from it by a scalar. -/
+/-- Every element differs from a scalar multiple of the unit by an element of the augmentation
+ideal, so the ideal has codimension at most one (exactly one when it is proper, which
+`augIdeal_ne_top` in `CounterexampleExtras` shows for `dzData`). -/
 theorem exists_sub_smul_one_mem_augIdeal (D : GradedHilbertData) (y : WeightedAlg D) :
     ∃ c : ℂ, y - c • (1 : WeightedAlg D) ∈ WeightedAlg.augIdeal D := by
   obtain ⟨c, hc⟩ := exists_eq_smul_hOne D (y.coeff 0)

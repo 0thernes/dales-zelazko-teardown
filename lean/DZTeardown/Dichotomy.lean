@@ -265,6 +265,32 @@ theorem finiteDimensional_of_wordProducts_small (S : Submodule 𝕜 A) [FiniteDi
   refine ⟨Module.finite_def.2 (Module.Finite.iff_fg.1 hF), ?_⟩
   rwa [finrank_top] at hdim
 
+/-- **Spectral form for a given decomposition constant** (Corollary 3.5 of the paper). If every
+`y` decomposes as `s + ∑ i, a i * x i` with `s` in a finite-dimensional subspace `S` and
+`∑ i, ‖a i‖ ≤ C * ‖y‖` for a constant `C > 0`, and `A` is *not* finite-dimensional, then for
+every `k` some product of `k` generators has norm at least `C⁻¹ ^ k`: the joint spectral radius
+of the generators is at least `1 / C`. The bound holds for every such `C`, and `A` need not be
+complete. -/
+theorem forall_exists_wordProduct_inv_pow_le_norm (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 S]
+    (x : ι → A) {C : ℝ} (hCpos : 0 < C) (h : HasLeftDecomposition S x C)
+    (hinf : ¬ FiniteDimensional 𝕜 A) (k : ℕ) :
+    ∃ p ∈ wordProducts x k, C⁻¹ ^ k ≤ ‖p‖ := by
+  by_contra hno
+  push Not at hno
+  have hCk : 0 < C ^ k := pow_pos hCpos k
+  have hone : C ^ k * C⁻¹ ^ k = 1 := by
+    rw [← mul_pow, mul_inv_cancel₀ hCpos.ne', one_pow]
+  obtain ⟨M, hM, hMlt⟩ : ∃ M : ℝ, (∀ p ∈ wordProducts x k, ‖p‖ ≤ M) ∧ M < C⁻¹ ^ k := by
+    rcases (wordProducts x k).eq_empty_or_nonempty with he | hne
+    · exact ⟨0, by simp [he], by positivity⟩
+    · obtain ⟨q, hq, hqmax⟩ :=
+        Set.exists_max_image _ (fun p : A => ‖p‖) (wordProducts_finite x k) hne
+      exact ⟨‖q‖, fun p hp => hqmax p hp, hno q hq⟩
+  have hsmall : C ^ k * M < 1 := by
+    calc C ^ k * M < C ^ k * C⁻¹ ^ k := mul_lt_mul_of_pos_left hMlt hCk
+      _ = 1 := hone
+  exact hinf (finiteDimensional_of_wordProducts_small S x hCpos.le h hM hsmall).1
+
 end Core
 
 /-! ### The open mapping theorem supplies the decomposition constant -/
@@ -325,29 +351,15 @@ theorem exists_pos_forall_finiteDimensional (S : Submodule 𝕜 A) [FiniteDimens
 /-- **Dichotomy theorem, spectral form.** If `A = S + ∑ i, A * x i` with `S` finite-dimensional
 and `A` is *not* finite-dimensional, then there is `c > 0` such that for every `k` some product
 of `k` generators has norm at least `c ^ k`: the joint spectral radius of the generators is at
-least `c`. -/
+least `c`. Here `c = 1 / C` for a decomposition constant `C` from the open mapping theorem; for
+the bound with any given constant see `forall_exists_wordProduct_inv_pow_le_norm`. -/
 theorem exists_pos_forall_exists_wordProduct_le_norm (S : Submodule 𝕜 A)
     [FiniteDimensional 𝕜 S] (x : ι → A)
     (hsurj : ∀ y : A, ∃ s ∈ S, ∃ a : ι → A, y = s + ∑ i, a i * x i)
     (hinf : ¬ FiniteDimensional 𝕜 A) :
     ∃ c : ℝ, 0 < c ∧ ∀ k : ℕ, ∃ p ∈ wordProducts x k, c ^ k ≤ ‖p‖ := by
-  obtain ⟨C, hCpos, hC⟩ := exists_pos_forall_finiteDimensional S x hsurj
-  refine ⟨C⁻¹, inv_pos.2 hCpos, fun k => ?_⟩
-  by_contra hno
-  push Not at hno
-  have hCk : 0 < C ^ k := pow_pos hCpos k
-  have hone : C ^ k * C⁻¹ ^ k = 1 := by
-    rw [← mul_pow, mul_inv_cancel₀ hCpos.ne', one_pow]
-  obtain ⟨M, hM, hMlt⟩ : ∃ M : ℝ, (∀ p ∈ wordProducts x k, ‖p‖ ≤ M) ∧ M < C⁻¹ ^ k := by
-    rcases (wordProducts x k).eq_empty_or_nonempty with he | hne
-    · exact ⟨0, by simp [he], by positivity⟩
-    · obtain ⟨q, hq, hqmax⟩ :=
-        Set.exists_max_image _ (fun p : A => ‖p‖) (wordProducts_finite x k) hne
-      exact ⟨‖q‖, fun p hp => hqmax p hp, hno q hq⟩
-  have hsmall : C ^ k * M < 1 := by
-    calc C ^ k * M < C ^ k * C⁻¹ ^ k := mul_lt_mul_of_pos_left hMlt hCk
-      _ = 1 := hone
-  exact hinf (hC k M hM hsmall).1
+  obtain ⟨C, hCpos, hC⟩ := exists_hasLeftDecomposition S x hsurj
+  exact ⟨C⁻¹, inv_pos.2 hCpos, forall_exists_wordProduct_inv_pow_le_norm S x hCpos hC hinf⟩
 
 /-- **Principal case.** If `A = S + A * x` with `S` finite-dimensional and `x` quasinilpotent
 (for every `ε > 0` some power satisfies `‖x ^ k‖ < ε ^ k`), then `A` is finite-dimensional. -/

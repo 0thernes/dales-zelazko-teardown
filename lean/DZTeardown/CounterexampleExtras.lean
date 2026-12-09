@@ -13,7 +13,9 @@ upstream file `Upstream.DalesZelazkoDisproof`. With machine-checked proofs:
 
 * `eq_augIdeal_of_isMaximal`, `isMaximal_augIdeal`: the augmentation ideal is the unique maximal
   left ideal;
-* `hasFiniteCodim_augIdeal`: it has codimension one;
+* `hasFiniteCodim_augIdeal`: it has finite codimension, since every element is a scalar multiple
+  of the unit plus an element of the ideal (so the codimension is at most one; that it is exactly
+  one, as the ideal is proper, is not stated here);
 * `not_finitelyQuasinilpotent_augIdeal`: it is not finitely quasinilpotent;
 * `counterexample_satisfies_all_but_finite_quasinilpotence`: so the hypothesis "finitely
   quasinilpotent" of `DZTeardown.dalesZelazko_of_finitelyQuasinilpotent` cannot be dropped;
@@ -70,8 +72,9 @@ theorem eq_augIdeal_of_isMaximal (M : Ideal (WeightedAlg dzData)) (hM : M.IsMaxi
       exact hM.ne_top (M.eq_top_of_isUnit_mem hmem hu)
   exact hM.eq_of_le augIdeal_ne_top hsub
 
-/-- **The augmentation ideal is maximal.** It is a proper left ideal of codimension one, so every
-strictly larger left ideal contains the unit. -/
+/-- **The augmentation ideal is maximal.** It is proper (`augIdeal_ne_top`), and every element is
+a scalar multiple of the unit plus an element of it (`exists_sub_smul_one_mem_augIdeal`), so
+every strictly larger left ideal contains the unit. -/
 theorem isMaximal_augIdeal : (WeightedAlg.augIdeal dzData).IsMaximal := by
   rw [Ideal.isMaximal_iff]
   refine ⟨fun h1 => augIdeal_ne_top ((Ideal.eq_top_iff_one _).2 h1),
@@ -89,8 +92,10 @@ theorem isMaximal_augIdeal : (WeightedAlg.augIdeal dzData).IsMaximal := by
     exact J.mul_mem_left _ hcJ
   rwa [smul_smul, inv_mul_cancel₀ hc0, one_smul] at h
 
-/-- **Codimension one.** The augmentation ideal has finite codimension over `ℂ`: every element
-differs from a scalar multiple of the unit by an element of the augmentation ideal. -/
+/-- **Finite codimension.** The augmentation ideal has finite codimension over `ℂ`: every element
+differs from a scalar multiple of the unit by an element of the augmentation ideal, so the
+codimension is at most one. (It is exactly one because the ideal is proper; this theorem does not
+state that.) -/
 theorem hasFiniteCodim_augIdeal : HasFiniteCodim ℂ (WeightedAlg.augIdeal dzData) := by
   refine ⟨Submodule.span ℂ {(1 : WeightedAlg dzData)}, inferInstance, fun y => ?_⟩
   obtain ⟨c, hc⟩ := exists_sub_smul_one_mem_augIdeal dzData y

@@ -10,6 +10,7 @@ open DZTeardown
 #check @finiteDimensional_of_wordProducts_small
 #check @exists_hasLeftDecomposition
 #check @exists_pos_forall_finiteDimensional
+#check @forall_exists_wordProduct_inv_pow_le_norm
 #check @exists_pos_forall_exists_wordProduct_le_norm
 #check @finiteDimensional_of_principal
 #check @Counterexample.exists_pow_norm_lt_pow
@@ -24,6 +25,7 @@ open DZTeardown
 #print axioms finiteDimensional_of_wordProducts_small
 #print axioms exists_hasLeftDecomposition
 #print axioms exists_pos_forall_finiteDimensional
+#print axioms forall_exists_wordProduct_inv_pow_le_norm
 #print axioms exists_pos_forall_exists_wordProduct_le_norm
 #print axioms finiteDimensional_of_principal
 #print axioms Counterexample.exists_eq_smul_hOne
