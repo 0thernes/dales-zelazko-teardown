@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Developer commands for dales-zelazko-teardown (adapted from the Build Standard for LLMs v1.2.0 template).
 # Usage: scripts/dev.sh <command> [argument]
-#   detect | setup [lean|python|latex] | build | test | axioms | experiments | python-info | lint | bench | paper
-#   reproduce | llms | clean | release X.Y.Z
-# Set PYTHON to choose the Python interpreter; otherwise one that already has the pinned numpy is preferred.
-# Stack: lean (the Lake workspace in lean/), python (tests in experiments/), latex (paper/, built with tectonic).
+#   detect | setup [lean|python|latex] | build | test | axioms | experiments | script-tests | mutation-tests
+#   python-info | lint | bench | paper | reproduce | llms | clean | release X.Y.Z
+# PYTHON chooses the Python interpreter (otherwise one that already has the pinned numpy is preferred); AXIOMS_LOG
+# moves the log of `axioms` away from evidence/axioms.log. Stack: lean (lean/), python (experiments/), latex (paper/).
 # Lean steps run strictly one at a time: never two Lean processes that import Mathlib at once (AGENTS.md, known traps).
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
@@ -19,6 +19,12 @@ skip() { note "skip $1: $2"; }
 utc() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 run() { note "\$ $*"; "$@" || { note "failed ($?): $*"; STATUS=1; }; }
 in_lean() { note "\$ (cd lean && $*)"; ( cd lean && "$@" ) || { note "failed ($?): (cd lean && $*)"; STATUS=1; }; }
+
+# The Lake targets of lean/, in dependency order. They are built with one `lake build` call per target: the modules
+# of a target that are not yet built then form a chain, so Lake runs one Lean process at a time. A plain `lake build`,
+# or one call with several targets, let Lake compile independent modules in parallel (docs/run-log.md, 2026-12-09), and
+# two Lean processes that import Mathlib can exhaust memory. tests/test_dev_lake_order.sh checks the calls.
+LEAN_TARGETS=(OMAStatements Upstream DZTeardown.Dichotomy DZTeardown.Corollaries DZTeardown.Counterexample DZTeardown.CounterexampleExtras DZTeardown)
 
 # The numpy version pinned in requirements.txt (empty if none).
 pinned_numpy() { sed -n 's/^numpy==\([^ ;#]*\).*/\1/p' requirements.txt 2>/dev/null | head -n 1; }
@@ -88,41 +94,73 @@ setup_latex() {
 # ---------- build and checks ----------
 build_lean() {
   has lake || { note "lake not found: run just setup"; STATUS=1; return; }
-  in_lean lake build
+  local t
+  for t in "${LEAN_TARGETS[@]}"; do
+    note "\$ (cd lean && lake build $t)"
+    ( cd lean && lake build "$t" ) || { note "failed ($?): (cd lean && lake build $t)"; STATUS=1; return; }
+  done
 }
 
+# The Python falsification tests; the output also goes to evidence/experiments.log.
 experiments() {
   if ! compgen -G 'experiments/test_*.py' >/dev/null 2>&1; then skip python "no experiments/test_*.py"; return; fi
   pick_python || { note "no working Python 3 found"; STATUS=1; return; }
-  local f
+  local f rc log="evidence/experiments.log"
   note "$(python_info)"
-  for f in experiments/test_*.py; do run "$PY" -I "$f"; done
+  mkdir -p evidence
+  {
+    printf 'start %s\n' "$(utc)"
+    printf 'python %s numpy %s\n' "$("$PY" -c 'import sys; print(sys.version.split()[0])' 2>/dev/null | tr -d '\r')" "$(numpy_of "$PY")"
+    sha256sum experiments/*.py
+  } 2>&1 | tee "$log"
+  for f in experiments/test_*.py; do
+    note "\$ $PY -I $f" | tee -a "$log"
+    "$PY" -I "$f" 2>&1 | tee -a "$log"; rc=${PIPESTATUS[0]}
+    printf 'exit=%s\n' "$rc" | tee -a "$log"
+    [ "$rc" -eq 0 ] || { note "failed ($rc): $PY -I $f"; STATUS=1; }
+  done
+  printf 'end %s\n' "$(utc)" | tee -a "$log"
+}
+
+# Tests of the scripts themselves (tests/test_*.sh). They use fake lean, lake and python programs, so no Lean
+# process starts. The output also goes to evidence/script-tests.log.
+script_tests() {
+  local t rc log="evidence/script-tests.log"
+  mkdir -p evidence
+  { printf 'start %s\n' "$(utc)"; sha256sum scripts/dev.sh scripts/replay.sh tests/test_*.sh; } 2>&1 | tee "$log"
+  for t in tests/test_*.sh; do
+    note "\$ bash $t" | tee -a "$log"
+    bash "$t" 2>&1 | tee -a "$log"; rc=${PIPESTATUS[0]}
+    [ "$rc" -eq 0 ] || { note "failed ($rc): bash $t" | tee -a "$log"; STATUS=1; }
+  done
+  printf 'end %s\n' "$(utc)" | tee -a "$log"
 }
 
 test_all() {
   run bash scripts/replay.sh
   run bash scripts/check_axioms.sh
   run bash scripts/negative-tests.sh
-  run bash tests/test_dev_python.sh
+  script_tests
+  run bash scripts/mutation-tests.sh
   experiments
 }
 
-# Our own theorems: build DZTeardown, print the axioms of every reported declaration, then check them.
+# Our own theorems: build every Lake target one at a time, print the axioms of every reported declaration, then
+# check them. The log goes to evidence/axioms.log, or to AXIOMS_LOG if that is set.
 axioms() {
   has lake || { note "lake not found: run just setup"; STATUS=1; return; }
-  local log="evidence/axioms.log" rc
-  mkdir -p evidence
+  local log="${AXIOMS_LOG:-evidence/axioms.log}" rc
+  mkdir -p "$(dirname "$log")"
   printf 'start %s\n' "$(utc)" | tee "$log"
   # The exact sources this log is about.
   ( cd lean && sha256sum DZTeardown.lean DZTeardown/*.lean Audit/Axioms.lean Audit/AxiomsExtras.lean ) 2>&1 | tee -a "$log"
-  # One module at a time, in dependency order. A plain `lake build DZTeardown` compiles Corollaries and
-  # Counterexample in parallel, and two Lean processes that import Mathlib can exhaust memory.
-  note "\$ (cd lean && lake build each module in dependency order && lake env lean Audit/Axioms.lean && lake env lean Audit/AxiomsExtras.lean)"
+  # One target at a time, in dependency order (LEAN_TARGETS), so that Lake runs one Lean process at a time.
+  note "\$ (cd lean && lake build each of ${LEAN_TARGETS[*]}; then lake env lean Audit/Axioms.lean and Audit/AxiomsExtras.lean)"
   (
     cd lean || exit 1
-    for m in DZTeardown.Dichotomy DZTeardown.Corollaries DZTeardown.Counterexample DZTeardown.CounterexampleExtras DZTeardown; do
-      echo "== lake build $m =="
-      lake build "$m" || exit $?
+    for t in "${LEAN_TARGETS[@]}"; do
+      echo "== lake build $t =="
+      lake build "$t" || exit $?
     done
     echo "== lake env lean Audit/Axioms.lean =="
     lake env lean Audit/Axioms.lean || exit $?
@@ -158,7 +196,7 @@ paper() {
 }
 
 reproduce() {
-  note "reproduce: clean replay end to end; logs go to evidence/replay.log and evidence/axioms.log"
+  note "reproduce: clean replay end to end; logs go to evidence/ (replay, negative-tests, script-tests, mutation-tests, experiments, axioms)"
   note "removing the compiled output of this workspace, lean/.lake/build (the Mathlib cache in lean/.lake/packages stays)"
   rm -rf lean/.lake/build
   setup_lean
@@ -222,6 +260,8 @@ case "$ACTION" in
   test) test_all ;;
   axioms) axioms ;;
   experiments) experiments ;;
+  script-tests) script_tests ;;
+  mutation-tests) run bash scripts/mutation-tests.sh ;;
   python-info) python_info ;;
   lint) lint ;;
   bench) bench ;;

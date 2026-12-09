@@ -1,7 +1,8 @@
 # Informational CI: runs on every push to main and reports. It is never a required check and gates nothing.
 # Every job has continue-on-error: true. A red run is a finding to fix in a follow-up commit, never a barrier (R1, R3).
 # This workflow has not run yet: the repository has no remote.
-# TODO(coordinator): pin every action by full commit SHA once the SHA is verified (major tags are used for now).
+# Actions are pinned by full commit SHA. The comment after each pin names the release tag that resolved to that commit
+# on 2026-12-09 (UTC); the major tag (v7 or v4) pointed to the same commit on that date.
 name: CI
 
 on:
@@ -26,11 +27,18 @@ jobs:
     timeout-minutes: 150
     defaults: { run: { shell: bash } }
     steps:
-      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install elan (the toolchain itself comes from lean/lean-toolchain)
         run: |
-          # TODO(coordinator): pin elan-init.sh to a release tag or commit and check its SHA-256.
-          curl -sSfL -o elan-init.sh https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+          # elan-init.sh from the leanprover/elan release tag v4.5.0 (published 2026-11-30), checked against the SHA-256
+          # of that file as fetched on 2026-12-09 (UTC).
+          # TODO(fill): elan-init.sh v4.5.0 has no option to choose the elan version: it always downloads
+          #   releases/latest/download/elan-<arch>.tar.gz (script lines 102 and 106), so the elan binary is neither pinned
+          #   nor hash-checked. To pin it, download elan-x86_64-unknown-linux-gnu.tar.gz from the v4.5.0 release, check it
+          #   against GitHub's published digest sha256:797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4,
+          #   and run the extracted elan-init with -y --default-toolchain none.
+          curl -sSfL -o elan-init.sh https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh" | sha256sum -c -
           sh elan-init.sh -y --default-toolchain none
           rm -f elan-init.sh
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -46,7 +54,7 @@ jobs:
         run: bash scripts/dev.sh axioms
       - name: Upload logs
         if: always()
-        uses: actions/upload-artifact@v7   # TODO(coordinator): pin by SHA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lean-logs
           path: |
@@ -56,7 +64,7 @@ jobs:
 
   lean-windows:
     # Manual runs only: Windows minutes cost more on private repositories, and each Lean process that imports
-    # Mathlib commits about 6 GB on Windows (AGENTS.md, known traps). Start it with "Run workflow".
+    # Mathlib committed about 7.6 GB on Windows (AGENTS.md, known traps). Start it with "Run workflow".
     name: Lean replay (Windows, manual runs only)
     if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
@@ -64,13 +72,19 @@ jobs:
     timeout-minutes: 180
     defaults: { run: { shell: bash } }
     steps:
-      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install elan
         shell: pwsh
         run: |
-          # TODO(coordinator): pin elan-init.ps1 to a release tag or commit and check its SHA-256.
-          curl.exe -sSfL -o elan-init.ps1 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.ps1
-          echo 1 | powershell -ExecutionPolicy Bypass -File elan-init.ps1
+          # elan-init.ps1 from the leanprover/elan release tag v4.5.0, checked against the SHA-256 of that file as fetched
+          # on 2026-12-09 (UTC). -ElanVersion 4.5.0 makes the script download that release's elan-x86_64-pc-windows-msvc.zip
+          # instead of the latest one.
+          # TODO(fill): the script does not check the zip's hash. GitHub's published digest for it is
+          #   sha256:299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c; download and check the zip here to close this.
+          curl.exe -sSfL -o elan-init.ps1 https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.ps1
+          $hash = (Get-FileHash elan-init.ps1 -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -ne '1d3c66430d0e7b719b104e1dea80e395a066e96c37b886f2de4b0e9025a037fb') { throw "elan-init.ps1 SHA-256 mismatch: $hash" }
+          echo 1 | powershell -ExecutionPolicy Bypass -File elan-init.ps1 -ElanVersion 4.5.0
           Remove-Item elan-init.ps1
           "$env:USERPROFILE\.elan\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Fetch the Mathlib cache for the pinned commit
@@ -82,33 +96,56 @@ jobs:
         run: bash scripts/check_axioms.sh
       - name: Upload log
         if: always()
-        uses: actions/upload-artifact@v7   # TODO(coordinator): pin by SHA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lean-logs-windows
           path: evidence/replay.log
           if-no-files-found: warn
 
   experiments:
-    name: Python falsification tests and lint (report-only)
-    runs-on: ubuntu-latest
+    name: Python tests, script tests, mutation tests and lint (report-only)
+    # Ubuntu 24.04, not ubuntu-latest: on 2026-12-09 ubuntu-latest meant Ubuntu 26.04 (actions/runner-images README), and
+    # actions/python-versions publishes Python 3.9 builds for Ubuntu 22.04 and 24.04 only (versions-manifest.json).
+    runs-on: ubuntu-24.04
     continue-on-error: true
     defaults: { run: { shell: bash } }
     steps:
-      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
-      - uses: actions/setup-python@v7   # TODO(coordinator): pin by SHA
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.9" }   # the interpreter series recorded in evidence/experiments.log
       - run: bash scripts/dev.sh setup python
-      - run: bash scripts/dev.sh experiments
+      - name: Python checks (writes evidence/experiments.log)
+        run: bash scripts/dev.sh experiments
+      - name: Negative tests of the axiom checker (writes evidence/negative-tests.log)
+        if: success() || failure()
+        run: bash scripts/negative-tests.sh
+      - name: Tests of the scripts, with fake lean, lake and python (writes evidence/script-tests.log)
+        if: success() || failure()
+        run: bash scripts/dev.sh script-tests
+      - name: Mutation tests (writes evidence/mutation-tests.log)
+        if: success() || failure()
+        run: bash scripts/dev.sh mutation-tests
       - name: Lint (report-only)
         if: success() || failure()
         run: bash scripts/dev.sh lint
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-logs
+          path: |
+            evidence/experiments.log
+            evidence/negative-tests.log
+            evidence/script-tests.log
+            evidence/mutation-tests.log
+          if-no-files-found: warn
 
   standard:
     name: Build Standard audit (report-only)
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
       - name: Audit
         run: bash scripts/audit-repo.sh --json audit.json --markdown "$GITHUB_STEP_SUMMARY" || true
@@ -116,7 +153,7 @@ jobs:
         run: |
           bash scripts/dev.sh llms
           git diff --quiet -- llms-full.txt || echo "::warning::llms-full.txt is stale: run just llms and commit the result"
-      - uses: actions/upload-artifact@v7   # TODO(coordinator): pin by SHA
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: build-standard-audit, path: audit.json }
 
   security:
@@ -124,7 +161,7 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
       - name: gitleaks (secrets in full history)
         run: |
@@ -140,5 +177,5 @@ jobs:
           chmod +x osv-scanner
           ./osv-scanner --recursive . > osv.txt 2>&1 || true
           { echo '### osv-scanner'; echo '```'; tail -n 40 osv.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v7   # TODO(coordinator): pin by SHA
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: security-reports, path: "gitleaks.json\nosv.txt" }

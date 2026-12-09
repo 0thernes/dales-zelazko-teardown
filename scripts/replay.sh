@@ -4,12 +4,15 @@
 #
 # Writes everything to evidence/replay.log (overwritten on each run) and exits non-zero if any step fails.
 # The steps run strictly one after another: never run two Lean processes that import Mathlib at the same
-# time (each commits about 6 GB of memory on Windows; see AGENTS.md, known traps).
+# time (each committed about 7.6 GB of memory on Windows on 2026-12-09; see AGENTS.md, known traps).
+# Step 2 asks Lake for one library at a time. Each library's modules form a chain, so Lake starts one Lean process
+# at a time; `lake build OMAStatements Upstream` in one call compiled two modules at once (docs/run-log.md).
 #   0. UTC start time; `lean --version` and `lake --version`, run inside lean/ so that elan uses lean/lean-toolchain
 #   1. SHA-256 of the two verbatim upstream Lean files against their entries in evidence/upstream.sha256
-#   2. lake build OMAStatements Upstream                     (inside lean/)
+#   2. lake build OMAStatements, then lake build Upstream    (inside lean/)
 #   3. lake env lean Audit/Replay.lean                       (three guards, then #print axioms)
 #   4. lake env leanchecker Upstream.DalesZelazkoDisproof    (replays the compiled module through the kernel)
+# tests/test_replay.sh checks this order and that a changed upstream file stops the script before any build.
 # Afterwards, scripts/check_axioms.sh checks the axiom reports in the log.
 # This script never runs the upstream shell scripts (upstream/pr/tools_check.sh).
 set -u
@@ -142,7 +145,9 @@ if [ "$hash_ok" -ne 1 ]; then
 fi
 
 # ---------- steps 2 to 4: build, guards with axiom reports, kernel re-check ----------
-step "step 2: build" lake build OMAStatements Upstream || finish   # steps 3 and 4 need the compiled modules
+# Steps 3 and 4 need the compiled modules, so a failed build ends the run.
+step "step 2a: build the statement" lake build OMAStatements || finish
+step "step 2b: build the proof" lake build Upstream || finish
 step "step 3: guards and axiom reports" lake env lean Audit/Replay.lean
 step "step 4: leanchecker" lake env leanchecker Upstream.DalesZelazkoDisproof
 finish

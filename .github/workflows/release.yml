@@ -1,9 +1,11 @@
 # Runs after a v* tag is pushed. Publishes notes from CHANGELOG.md, artifacts, SHA256SUMS and (on public repos) build provenance attestations.
 # It never gates a push: the tag is already pushed when this starts. Tags are plain annotated tags, never signed.
 # This workflow has not run yet: the repository has no remote and no tag.
-# TODO(coordinator): pin every action by full commit SHA once the SHA is verified (major tags are used for now).
-# TODO(coordinator): decide which built files a release carries (for example paper/build/main.pdf, evidence/replay.log,
-#   evidence/axioms.log) and add a `dist` recipe to the justfile that copies them into dist/; the step below calls it if present.
+# Actions are pinned by full commit SHA. The comment after each pin names the release tag that resolved to that commit
+# on 2026-12-09 (UTC); the major tag (v7 or v4) pointed to the same commit on that date.
+# TODO(fill): owner decides which built files a release carries. Proposal: paper/build/main.pdf, evidence/replay.log and
+#   evidence/axioms.log, copied into dist/ by a `dist` recipe in the justfile; the "Build artifacts" step calls that recipe
+#   if it exists. Until then a release carries only the source archives.
 name: Release
 
 on:
@@ -19,7 +21,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
 
       - name: Check version consistency (warnings only)
@@ -31,7 +33,7 @@ jobs:
           grep -Eq "^version: \"?$tag\"?$" CITATION.cff || echo "::warning::CITATION.cff version does not match tag ($tag)"
           grep -Eq "^  \"version\": \"$tag\"" codemeta.json || echo "::warning::codemeta.json version does not match tag ($tag)"
 
-      - uses: extractions/setup-just@v4   # TODO(coordinator): pin by SHA
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
         continue-on-error: true
 
       - name: Build artifacts
@@ -53,7 +55,7 @@ jobs:
           cat SHA256SUMS
 
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v4   # TODO(coordinator): pin by SHA
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         continue-on-error: true   # attestations need a public repo (or GitHub Enterprise Cloud); never block the release
         with:
           subject-path: "dist/*"

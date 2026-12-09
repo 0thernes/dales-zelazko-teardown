@@ -13,13 +13,21 @@ default:
 setup:
     bash scripts/dev.sh setup
 
-# Build the Lean workspace in lean/ (OMAStatements, Upstream, DZTeardown)
+# Build the Lean workspace in lean/ (OMAStatements, Upstream, DZTeardown), one Lake target at a time
 build:
     bash scripts/dev.sh build
 
-# Kernel replay and axiom check of the upstream proof, then the Python tests in experiments/
+# Kernel replay and axiom check of the upstream proof, the tests of the scripts, the mutation tests, then the Python tests
 test:
     bash scripts/dev.sh test
+
+# Tests of the scripts themselves with fake lean, lake and python programs (writes evidence/script-tests.log)
+script-tests:
+    bash scripts/dev.sh script-tests
+
+# Break each safeguard and each tested claim in a temporary copy and check that a test fails (writes evidence/mutation-tests.log)
+mutation-tests:
+    bash scripts/dev.sh mutation-tests
 
 # Build our own theorems and check their axioms (writes evidence/axioms.log)
 axioms:
