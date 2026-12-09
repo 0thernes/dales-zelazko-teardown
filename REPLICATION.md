@@ -52,11 +52,11 @@ followed by `scripts/check_axioms.sh` and `scripts/check_statements.sh` on that 
 | Axioms of `OMA.disproof` and of the two restatements in `Audit/Replay.lean` | `[propext, Classical.choice, Quot.sound]` | exact | 30 s here |
 | `leanchecker Upstream.DalesZelazkoDisproof` | exit 0 | exact | 53 s here |
 | `scripts/check_axioms.sh` | `RESULT: PASS` | exact | seconds |
-| `scripts/negative-tests.sh` | `NEGATIVE TESTS: PASS (9 of 9 checks as expected)` | exact | seconds |
+| `scripts/negative-tests.sh` | `NEGATIVE TESTS: PASS (26 of 26 checks as expected)` | exact | seconds |
 | Axioms of our declarations (`evidence/axioms.log`) | every report lists only `propext`, `Classical.choice` and `Quot.sound` (`wordProducts_const` lists two of them) | exact | 11 minutes here, builds included (3 minutes in the earlier run) |
-| Statements of our declarations (`scripts/check_statements.sh`) | `STATEMENTS: PASS (35 statements in 126 lines, identical to tests/golden/statements.txt)` | exact | seconds |
+| Statements of our declarations (`scripts/check_statements.sh`) | `STATEMENTS: PASS (180 lines from 48 #check and #print commands, identical to tests/golden/statements.txt)` | exact | seconds |
 | Script tests (`tests/test_*.sh`) | `test_determinism: PASS (two runs with the same seeds, identical output)`, `test_dev_cli: PASS (4 of 4 cases)`, `test_dev_lake_order: PASS (2 of 2 cases)`, `test_dev_python: PASS`, `test_replay: PASS (4 of 4 cases)`, `test_statements: PASS (4 of 4 cases)` | exact | 3 minutes here, 2.5 of them for the determinism test |
-| `scripts/mutation-tests.sh` | `MUTATION TESTS: PASS (13 of 13 baselines passed; 20 of 20 mutants caught)` | exact | 7 minutes here |
+| `scripts/mutation-tests.sh` | `MUTATION TESTS: PASS (13 of 13 baselines passed; 34 of 34 mutants caught)` | exact | 10 minutes here |
 | Python checks | `8/8 passed` | the tolerances in `experiments/test_graded_models.py` | about 1 minute |
 
 Run times depend on the disk and on the memory available; the statement file, which only imports

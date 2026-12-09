@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
+### Changed
+
+- The README, the replication guide, the claims ledger and the repository manifest quote the summary lines of the final clean run (26 negative checks, 34 mutants, 180 statement lines from 48 commands) and name the first public release.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added

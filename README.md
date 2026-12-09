@@ -6,7 +6,7 @@ Banach algebras and for anyone who wants to check the claim or reuse the Lean co
 
 [Quickstart](#quickstart) · [Usage](#usage) · [Results](#results) · [Limitations](#limitations) · [Paper](paper/main.tex) · [Audit](audit/REPORT.md) · [License](#license)
 
-Status: experimental (not yet released). Locales: English only. Nothing here has been refereed.
+Status: experimental (first public release v0.1.0 on 2026-12-09). Locales: English only. Nothing here has been refereed.
 
 ## In one paragraph
 
@@ -40,23 +40,23 @@ bash scripts/dev.sh test         # or: just test
 ```
 
 On the Windows 11 machine, `bash scripts/dev.sh reproduce` (setup, the steps of `just test`, then
-`just axioms`, from a clean build; `just` itself was not installed there) ran from 03:07 to 03:49
+`just axioms`, from a clean build; `just` itself was not installed there) ran from 07:25 to 07:54
 UTC on 2026-12-09, while another session also ran Lean on the machine. Among its output were
 these summary lines (copied from [evidence/reproduce-console.log](evidence/reproduce-console.log)):
 
 ```text
 RESULT: PASS (every step exited 0; now run scripts/check_axioms.sh on evidence/replay.log)
 RESULT: PASS
-NEGATIVE TESTS: PASS (9 of 9 checks as expected)
+NEGATIVE TESTS: PASS (26 of 26 checks as expected)
 test_determinism: PASS (two runs with the same seeds, identical output)
-test_dev_cli: PASS (4 of 4 cases)
-test_dev_lake_order: PASS (2 of 2 cases)
+test_dev_cli: PASS (8 of 8 cases)
+test_dev_lake_order: PASS (3 of 3 cases; evidence/axioms.log unchanged)
 test_dev_python: PASS
-test_replay: PASS (4 of 4 cases)
-test_statements: PASS (4 of 4 cases)
-MUTATION TESTS: PASS (13 of 13 baselines passed; 20 of 20 mutants caught)
+test_replay: PASS (6 of 6 cases)
+test_statements: PASS (8 of 8 cases)
+MUTATION TESTS: PASS (13 of 13 baselines passed; 34 of 34 mutants caught)
 8/8 passed
-STATEMENTS: PASS (35 statements in 126 lines, identical to tests/golden/statements.txt)
+STATEMENTS: PASS (180 lines from 48 #check and #print commands, identical to tests/golden/statements.txt)
 ```
 
 ## Usage
