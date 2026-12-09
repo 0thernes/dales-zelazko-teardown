@@ -12,8 +12,8 @@
         algebra.
   \item Our audit of the informal preprint was carried out by AI reviewers coordinated by the
         author, not by human referees. Its findings about bibliographic facts were checked against
-        primary sources; its findings about the mathematics were cross-checked by independent
-        reviewers, but a finding is not a proof of its negation. Its provenance findings describe
+        primary sources; its findings about the mathematics were cross-checked by separate AI
+        sessions, but a finding is not a proof of its negation. Its provenance findings describe
         the public record on 8 December 2026.
   \item The spanning identity $A=\sum_{|w|<k}Sx_w$ of Theorem~\ref{thm:core}, the constant
         $2^{-1/2}$ of Theorem~\ref{thm:jsr}, Proposition~\ref{prop:radfg} (and with
@@ -34,8 +34,9 @@
         coefficients bounded by powers of an open-mapping constant, as in Step~1 of the proof
         of Theorem~\ref{thm:core}; the case of Proposition~\ref{prop:radfg} for complex
         algebras $A$ with $A/\rad A$ finite-dimensional is due to Dales and \.Zelazko. Our literature reviewers did not find Theorem~A for two or more
-        non-commuting generators, or Theorem~B, in the sources they read; sources they could
-        not read include Dixon's 1991 paper on topologically nilpotent algebras and
+        non-commuting generators, or Theorem~B, in the sources they read, so these results are
+        new only to our knowledge: no MathSciNet or zbMATH search was made, and sources they
+        could not read include Dixon's 1991 paper on topologically nilpotent algebras and
         factorisation~\cite{Dixon91}. The note of Dixon and M\"uller~\cite{DM92}, which automated
         access could not retrieve, was read in full from the journal version, which the author
         obtained from the ICM digital library; Remark~\ref{rem:uniform} compares our algebra with
@@ -59,13 +60,14 @@ code and text, searched and read the literature, and reviewed one another's work
 statement marked \textsc{Lean}, and every statement listed in Table~\ref{tab:lean} to the extent
 stated there, was checked by the Lean kernel; every other mathematical statement
 is a paper proof that has been reviewed by AI reviewers and has not been refereed by a human
-mathematician. Bibliographic statements were checked against the sources cited. The audited
+mathematician. Bibliographic statements were checked against the sources cited, except where
+Section~\ref{sec:history} says that a source was not read or was read in part. The audited
 preprint was itself produced with AI systems, according to its author list.
 
 \section*{Data and code availability}
 The Lean development, the verbatim upstream files with their hashes, the replay logs, the audit
 reports and the numerical checks are in the repository \texttt{dales-zelazko-teardown}
-(to be made public by the author together with an archival copy and a DOI).
+(public at \url{https://github.com/0thernes/dales-zelazko-teardown}; an archival copy with a DOI is to follow).
 The audited preprint has no stated licence and is not redistributed; the repository records its
 SHA-256 hash.
 

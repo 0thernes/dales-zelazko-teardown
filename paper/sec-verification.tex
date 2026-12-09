@@ -26,7 +26,7 @@ All three are accepted, each depends only on \lean{propext}, \lean{Classical.cho
 Before compiling we scanned the file for constructs that run code at elaboration time or weaken
 the check (\lean{sorry}, \lean{axiom}, \lean{native_decide}, \lean{unsafe},
 \lean{implemented_by}, macros, custom syntax or elaborators, \lean{#eval}, \lean{set_option},
-attributes); there are none.
+the \lean{attribute} command); there are none, and the only attributes are 28 \lean{@[simp]} tags.
 Logs, hashes and the exact commands are in the repository (\texttt{audit/REPLAY.md}).
 
 \subsection{Is the formal statement the conjecture?}
@@ -62,10 +62,11 @@ kernel certifies is an instance of the preprint's construction rather than, prov
 with the preprint's constants; the construction does not depend on the choice.
 
 \subsection{Audit of the preprint}
-We audited the preprint with twenty independent reviewers: one per section of the paper, one per
+We audited the preprint with twenty AI reviewer sessions (Anthropic Claude models run by the
+author, so they share one model family; each worked alone): one per section of the paper, one per
 part of the Lean file, one for the fidelity of the formal statement, one for the trust base and
 four for the literature and the provenance of the claims.
-Every finding graded fatal or major was re-examined by a separate reviewer instructed to refute
+Every finding graded fatal or major was re-examined by a separate AI session instructed to refute
 it; we merged duplicates and kept the class and severity that fit the definitions of
 \texttt{audit/REPORT.md}.
 None of the findings affects the main theorem, which is kernel-checked, and none is fatal.
@@ -153,9 +154,15 @@ T03 & hole & minor & The platform prints its axiom report in the submission's ow
 
 \section{Machine-checked results}\label{sec:formal}
 
-Our Lean development (Apache-2.0) builds on Mathlib and, for the results about the
-counterexample, on the verbatim upstream file. Table~\ref{tab:lean} lists the main declarations.
-Each depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+Our Lean development (MIT or Apache-2.0, at the reader's option) is written in Lean~4~\cite{Lean4}
+and builds on Mathlib~\cite{Mathlib} and, for the results about the counterexample, on the verbatim
+upstream file. Table~\ref{tab:lean} lists the main declarations.
+Each depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, and
+\lean{leanchecker} replays each of our four modules without error.
+At every run the repository's scripts also print the statements of these declarations (other than
+the two \lean{Replay} guards, whose file is pinned by its hash), with all binder types shown, and the
+definitions they use, and compare them with a recorded copy, so a weakened statement would not go
+unnoticed.
 
 \begin{table}[ht]
 \small

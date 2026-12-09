@@ -141,7 +141,8 @@ For $D=\mathtt{dzData}$, moreover, $\|x_w\|=e^{g(|w|)}\|P_{|w|}e_w\|_2\le e^{g(|
 $g(n)/n\to0$ (upstream lemma \lean{gWeight_div_tendsto_zero}), so $\rho(x_1,x_2)\le1$.
 The printed proof states in parentheses that $\rho\ge\tfrac12$ in the weighted norm and $\rho=1$ in
 the unweighted quotient norm; it proves neither, and the second concerns a different norm.
-What holds for \texttt{dzData} is $2^{-1/2}\le\rho(x_1,x_2)\le1$.
+What holds for \texttt{dzData} is $2^{-1/2}\le\rho(x_1,x_2)\le1$; we have not determined the exact
+value, which would need the growth of $\dim H_n$ for this datum.
 
 The repair is Theorem~\ref{thm:jsr}: the correct threshold is $1/C$ with $C$ a decomposition
 constant, here $2^{-1/2}$; this also improves the bound $\rho\ge\tfrac12$ stated in parentheses
