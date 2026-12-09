@@ -1,5 +1,3 @@
-03:07:32 free commit 20 GB
-starting reproduce at 2026-12-09T03:07:32Z
 [dev] reproduce: clean replay end to end; logs go to evidence/ (replay, negative-tests, script-tests, mutation-tests, experiments, axioms)
 [dev] removing the compiled output of this workspace, lean/.lake/build (the Mathlib cache in lean/.lake/packages stays)
 [dev] $ (cd lean && lake exe cache get)
@@ -10,15 +8,16 @@ Already decompressed 8690 file(s)
 [dev] python already has numpy 2.0.2, as pinned in requirements.txt: nothing to install
 [dev] $ bash scripts/replay.sh
 dales-zelazko-teardown: kernel replay of the upstream disproof
-start 2026-12-09T03:13:35Z
+start 2026-12-09T05:11:32Z
 host MINGW64_NT-10.0-29704 3.6.10-5a1665c8.x86_64 x86_64
-commit f6ad243e83da0615286e130e05fa9d781d7abe50 (tracked files differ from this commit)
+commit c923e3a95717f219e6537c48c6b80ed61115590a (no uncommitted changes in scripts lean tests experiments requirements.txt justfile)
 lean/lean-toolchain: leanprover/lean4:v4.33.1
 sha256 lean/lake-manifest.json: 01e930fb328c1c25038ea041d8d242071b8fe7a41c6ec086991d977cfd91236f
-sha256 scripts/replay.sh: 3dadf297b78cee1a32bbcab7fb87e18ae4ff47886bb958fae1fd553a0ffbc61d
+sha256 scripts/replay.sh: 22c5f4e7ca7df953b1479074b81f034c08ed3299cb5b163036051841dc94b427
 sha256 lean/Audit/Replay.lean (the guards): 165e7861016187178072b25467b89c54d880c76f9e9e84ca257500dbbac08ccf
-WARNING: another lean process is already running. Two Lean processes that import Mathlib can exhaust
-memory (see AGENTS.md, known traps). Wait for it to finish, or stop it, then run this script again.
+sha256 lean/lakefile.toml: 9aac51165ae984337f30107f80aed3c5f246f76313c35d471eea523a6cfb29e4
+sha256 lean/OMAStatements.lean: b593ec25e0b50bcf344a45d87230bfba58e3f01e00121c17455cef8dc1066dcc
+sha256 lean/Upstream.lean: bdc0ff2f0f9e8764e5af2260a0a89c8a7ced92d2220ef4449aa8b6178efa8745
 
 == versions (inside lean/, so that elan uses lean/lean-toolchain) ==
 Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
@@ -27,65 +26,78 @@ Lake version 5.0.0-src+819816b (Lean version 4.33.1)
 == step 1: SHA-256 of the verbatim upstream Lean files against evidence/upstream.sha256 ==
 hash ok   9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd  lean/Upstream/DalesZelazkoDisproof.lean
 hash ok   4c93c815550614cafe139a02ba4c0b1849dd639af2ad44fb1d535c3ee276b498  lean/OMAStatements/S_dales_zelazko_conjecture.lean
+prebuilt Mathlib present: lean/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean
 
 == step 2a: build the statement: (cd lean && lake build OMAStatements) ==
-⚠ [8706/8708] Built OMAStatements.S_dales_zelazko_conjecture (510s)
+⚠ [8706/8708] Built OMAStatements.S_dales_zelazko_conjecture (329s)
 warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
-✔ [8707/8708] Built OMAStatements (19s)
+✔ [8707/8708] Built OMAStatements (13s)
 Build completed successfully (8708 jobs).
-step 2a: build the statement: exit=0 seconds=596
+step 2a: build the statement: exit=0 seconds=367
 
 == step 2b: build the proof: (cd lean && lake build Upstream) ==
 ⚠ [8706/8709] Replayed OMAStatements.S_dales_zelazko_conjecture
 warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
-✔ [8707/8709] Built Upstream.DalesZelazkoDisproof (98s)
-✔ [8708/8709] Built Upstream (18s)
+✔ [8707/8709] Built Upstream.DalesZelazkoDisproof (53s)
+✔ [8708/8709] Built Upstream (13s)
 Build completed successfully (8709 jobs).
-step 2b: build the proof: exit=0 seconds=185
+step 2b: build the proof: exit=0 seconds=79
 
 == step 3: guards and axiom reports: (cd lean && lake env lean Audit/Replay.lean) ==
 'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DZTeardown.Replay.not_dalesZelazko' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DZTeardown.Replay.exists_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
-step 3: guards and axiom reports: exit=0 seconds=30
+step 3: guards and axiom reports: exit=0 seconds=19
 
 == step 4: leanchecker: (cd lean && lake env leanchecker Upstream.DalesZelazkoDisproof) ==
-step 4: leanchecker: exit=0 seconds=53
+step 4: leanchecker: exit=0 seconds=30
 
-end 2026-12-09T03:28:03Z
+end 2026-12-09T05:19:50Z
 RESULT: PASS (every step exited 0; now run scripts/check_axioms.sh on evidence/replay.log)
 [dev] $ bash scripts/check_axioms.sh
 == axiom reports in evidence/replay.log (allowed: propext, Classical.choice, Quot.sound)
-ok    'OMA.disproof': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Replay.not_dalesZelazko': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Replay.exists_counterexample': [propext, Classical.choice, Quot.sound]
+expected reports (from the #print axioms lines of the Audit files named in the log): 3
+ok    OMA.disproof: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Replay.not_dalesZelazko: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Replay.exists_counterexample: [propext, Classical.choice, Quot.sound]
 reports checked: 3; failures: 0
-== forbidden tokens in our own Lean sources
-note  lean/DZTeardown/Corollaries.lean:39: (inside a comment, not counted) No `sorry`, no additional axioms.
-note  lean/DZTeardown/Dichotomy.lean:35: (inside a comment, not counted) No `sorry`, no additional axioms.
-files scanned: 8; hits in code: 0; hits only inside comments: 2
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Corollaries.lean:40: (inside a comment, not counted) No `sorry`, no additional axioms.
+note  lean/DZTeardown/Dichotomy.lean:36: (inside a comment, not counted) No `sorry`, no additional axioms.
+files scanned: 9; hits in code: 0; hits only inside comments: 2
 RESULT: PASS
 [dev] $ bash scripts/negative-tests.sh
-negative tests of scripts/check_axioms.sh, run 2026-12-09T03:28:04Z
-sha256 scripts/check_axioms.sh: d7c7d9f6aad44786af536ff47c1f6b8037f52c5c3fa352a375b83259d2903402
-sha256 scripts/negative-tests.sh: 3fbd9fc1bbef21d73b3a88a0fba9c6ebf2ecccf424deabb73b9c869e335cdca3
+negative tests of scripts/check_axioms.sh, run 2026-12-09T05:19:51Z
+sha256 scripts/check_axioms.sh: fc5b0f00623ef018dfcc523d9bfc75ef8c0dec5c0e97072462c7180ff35b103d
+sha256 scripts/negative-tests.sh: 224426c4dbde56e14ca4772649cdb311520bf06ba2972b9370ca41d0f2bc194a
 sha256 tests/check_axioms/Bad.lean.txt: 56c62b7c00a0951fecb2e1916a2e5ae3dcabda5aee96dfadabd49fa9775d5d5a
 sha256 tests/check_axioms/Cheat.lean.txt: bd1161aa62fb8f7ed72a5624a548aff30098a6159f7178659ee154f66464c7a2
-sha256 tests/check_axioms/Ok.lean.txt: 6eedc28d56319ce1fed04bae13b38be9a81983c5d69e3afc47c195215e62861a
+sha256 tests/check_axioms/Names.lean.txt: 85b2837b7815bd0ca6713623bc5f4d80f4c90b26340ca663273ea8bf13573a08
+sha256 tests/check_axioms/Ok.lean.txt: 60ad7435db06b8171f42b302fe83d69b3f13eda9daeb6910051af811c16f9417
+sha256 tests/check_axioms/Skip.lean.txt: d494f97fe8be4bfb2d406a2733be083536ee6e2fca773c1bc34c61e9f29748fd
+sha256 tests/check_axioms/Spell.lean.txt: 14885c19c66678977bc45fb1b7d27136f962cd9da6b2e1c40576fa78616d6f49
+sha256 tests/check_axioms/bracket-name.log: 48af6023119ea6da6778493f409707c333eed850c0e81150b1cd20882462c179
 sha256 tests/check_axioms/empty.log: 1b7d55abf9b69a586284e75b8ef46a14dfdf425e62ed86b74f1a4d19be97340f
+sha256 tests/check_axioms/error-line.log: 5342419ecf7ade07aef0ffee4211886bf0a64acbd19e82301a9d23d1ccff5e6e
+sha256 tests/check_axioms/extra-report.log: c58932f15cafa36eebeadb0bdb2843cbc77f3c293a083ce3ffae44e977612104
 sha256 tests/check_axioms/good.log: 05a987782749d64706bb01fcee1a95502d3267dd60ad2a2b747a7730b1452656
+sha256 tests/check_axioms/missing-report.log: b3ad83cfac94e6589c65bc26dc13b60cccebf59b753d87b0e4eaa147a2d97aea
+sha256 tests/check_axioms/names-ok.log: 9c11863874735b20132fa36511b71236f53540276abc0818c34ce9c8c8e463e7
+sha256 tests/check_axioms/report-in-list.log: 2c128aaf6215077a3c1611ddd99fc20cfde22f0a5815028dc8c9fc983a8589ec
 sha256 tests/check_axioms/sorry.log: b638a981eaf5f4f21553dec1834ad654f259ce6077b149c0718aac0750d80b00
+sha256 tests/check_axioms/unterminated.log: ccbd512a1296ca64d1bbf41478eae34d0477525e07baec16af51c72aaab34274
 sha256 tests/check_axioms/wrapped-extra.log: 4b941fe4cb856ba0073b8d5514ae8efb5c9b022c66f9b48d794ab766703ae248
 
 === input: good.log ===
 info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext, Classical.choice, Quot.sound]
 --- output ---
 == axiom reports in <tmp>/good.log (allowed: propext, Classical.choice, Quot.sound)
-ok    Audit/X.lean:1:0: 'Foo.bar': [propext, Classical.choice, Quot.sound]
+note  the log names no Audit file: the reported names are not compared with a list
+ok    Foo.bar: [propext, Classical.choice, Quot.sound]
 reports checked: 1; failures: 0
-== forbidden tokens in our own Lean sources
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
 note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
-files scanned: 1; hits in code: 0; hits only inside comments: 1
+files scanned: 2; hits in code: 0; hits only inside comments: 1
 RESULT: PASS
 as expected: good.log (exit 0)
 
@@ -93,11 +105,12 @@ as expected: good.log (exit 0)
 info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext, sorryAx, Classical.choice]
 --- output ---
 == axiom reports in <tmp>/sorry.log (allowed: propext, Classical.choice, Quot.sound)
-FAIL  Audit/X.lean:1:0: 'Foo.bar' depends on unapproved axioms: sorryAx
+note  the log names no Audit file: the reported names are not compared with a list
+FAIL  Foo.bar depends on unapproved axioms: sorryAx
 reports checked: 1; failures: 1
-== forbidden tokens in our own Lean sources
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
 note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
-files scanned: 1; hits in code: 0; hits only inside comments: 1
+files scanned: 2; hits in code: 0; hits only inside comments: 1
 RESULT: FAIL
 as expected: sorry.log (exit 1)
 
@@ -107,11 +120,12 @@ info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext,
   Quot.sound, Foo.myAxiom]
 --- output ---
 == axiom reports in <tmp>/wrapped-extra.log (allowed: propext, Classical.choice, Quot.sound)
-FAIL  Audit/X.lean:1:0: 'Foo.bar' depends on unapproved axioms: Foo.myAxiom
+note  the log names no Audit file: the reported names are not compared with a list
+FAIL  Foo.bar depends on unapproved axioms: Foo.myAxiom
 reports checked: 1; failures: 1
-== forbidden tokens in our own Lean sources
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
 note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
-files scanned: 1; hits in code: 0; hits only inside comments: 1
+files scanned: 2; hits in code: 0; hits only inside comments: 1
 RESULT: FAIL
 as expected: wrapped-extra.log (exit 1)
 
@@ -119,15 +133,129 @@ as expected: wrapped-extra.log (exit 1)
 build finished, nothing printed
 --- output ---
 == axiom reports in <tmp>/empty.log (allowed: propext, Classical.choice, Quot.sound)
+note  the log names no Audit file: the reported names are not compared with a list
 FAIL  no #print axioms report found
 reports checked: 0; failures: 1
-== forbidden tokens in our own Lean sources
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
 note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
-files scanned: 1; hits in code: 0; hits only inside comments: 1
+files scanned: 2; hits in code: 0; hits only inside comments: 1
 RESULT: FAIL
 as expected: empty.log (exit 1)
 
-=== forbidden-token scan with planted 'sorry' and 'axiom' ===
+=== input: unterminated.log ===
+'Foo.bar' depends on axioms: [propext,
+  Classical.choice,
+--- output ---
+== axiom reports in <tmp>/unterminated.log (allowed: propext, Classical.choice, Quot.sound)
+note  the log names no Audit file: the reported names are not compared with a list
+FAIL  unterminated axiom list: 'Foo.bar' depends on axioms: [propext,   Classical.choice,
+FAIL  no #print axioms report found
+reports checked: 0; failures: 2
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: unterminated.log (exit 1)
+
+=== input: bracket-name.log ===
+'Foo.«a]b»' depends on axioms: [propext,
+  Classical.choice,
+  sorryAx]
+--- output ---
+== axiom reports in <tmp>/bracket-name.log (allowed: propext, Classical.choice, Quot.sound)
+note  the log names no Audit file: the reported names are not compared with a list
+FAIL  Foo.«a]b» depends on unapproved axioms: sorryAx
+reports checked: 1; failures: 1
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: bracket-name.log (exit 1)
+
+=== input: report-in-list.log ===
+'Foo.a' depends on axioms: [propext,
+'Foo.b' depends on axioms: [propext]
+--- output ---
+== axiom reports in <tmp>/report-in-list.log (allowed: propext, Classical.choice, Quot.sound)
+note  the log names no Audit file: the reported names are not compared with a list
+FAIL  unterminated axiom list (a new report starts): 'Foo.a' depends on axioms: [propext,
+ok    Foo.b: [propext]
+reports checked: 1; failures: 1
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: report-in-list.log (exit 1)
+
+=== input: names-ok.log ===
+== lake env lean Audit/Names.lean ==
+info: Audit/Names.lean:2:0: 'Planted.foo' depends on axioms: [propext]
+'Bar.baz' does not depend on any axioms
+--- output ---
+== axiom reports in <tmp>/names-ok.log (allowed: propext, Classical.choice, Quot.sound)
+expected reports (from the #print axioms lines of the Audit files named in the log): 2
+ok    Planted.foo: [propext]
+ok    'Bar.baz' does not depend on any axioms
+reports checked: 2; failures: 0
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: PASS
+as expected: names-ok.log (exit 0)
+
+=== input: missing-report.log ===
+== lake env lean Audit/Names.lean ==
+'Planted.foo' depends on axioms: [propext]
+--- output ---
+== axiom reports in <tmp>/missing-report.log (allowed: propext, Classical.choice, Quot.sound)
+expected reports (from the #print axioms lines of the Audit files named in the log): 2
+ok    Planted.foo: [propext]
+FAIL  no report for Bar.baz, although an Audit file named in the log asks for one
+reports checked: 1; failures: 1
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: missing-report.log (exit 1)
+
+=== input: extra-report.log ===
+== lake env lean Audit/Names.lean ==
+'Planted.foo' depends on axioms: [propext]
+'Bar.baz' does not depend on any axioms
+'Planted.qux' does not depend on any axioms
+--- output ---
+== axiom reports in <tmp>/extra-report.log (allowed: propext, Classical.choice, Quot.sound)
+expected reports (from the #print axioms lines of the Audit files named in the log): 2
+ok    Planted.foo: [propext]
+ok    'Bar.baz' does not depend on any axioms
+FAIL  report for Planted.qux, which no #print axioms line of the Audit files named in the log asks for
+ok    'Planted.qux' does not depend on any axioms
+reports checked: 3; failures: 1
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: extra-report.log (exit 1)
+
+=== input: error-line.log ===
+== lake env lean Audit/Names.lean ==
+'Planted.foo' depends on axioms: [propext]
+'Bar.baz' does not depend on any axioms
+Audit/Names.lean:4:0: error: unknown constant 'Planted.gone'
+--- output ---
+== axiom reports in <tmp>/error-line.log (allowed: propext, Classical.choice, Quot.sound)
+expected reports (from the #print axioms lines of the Audit files named in the log): 2
+ok    Planted.foo: [propext]
+ok    'Bar.baz' does not depend on any axioms
+FAIL  error line: Audit/Names.lean:4:0: error: unknown constant 'Planted.gone'
+reports checked: 2; failures: 1
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: error-line.log (exit 1)
+
+=== forbidden-token scan with planted 'sorry', 'axiom', 'set_option' and other spellings ===
 --- lean/DZTeardown/Bad.lean
 -- a comment that mentions sorry is fine
 theorem bad : False := by
@@ -135,49 +263,89 @@ theorem bad : False := by
 --- lean/Audit/Cheat.lean
 /- block comment: axiom foo : False -/
 axiom cheat : False
+--- lean/DZTeardown/Skip.lean
+-- set_option in a comment is fine
+set_option debug.skipKernelTC true in
+theorem skipped : True := trivial
+--- lean/DZTeardown/Spell.lean
+-- spellings of forbidden constructs that the scan must flag (copied by scripts/negative-tests.sh)
+open Classical in axiom a2 : False
+theorem t0 : True := trivial axiom a4 : False
+@[simp, foo (x := [1])] axiom a6 : False
+theorem t1 : False := sorryAx False false
+attribute [extern "lean_x"] bar
+example : 2 + 2 = 4 := by decide +native
+set_option maxRecDepth 100 in
 --- lean/DZTeardown/Ok.lean
 theorem ok : True := trivial  -- native_decide only in a comment
+set_option pp.funBinderTypes true  -- a pretty-printer option: not flagged
 --- output ---
 == axiom reports in <tmp>/good.log (allowed: propext, Classical.choice, Quot.sound)
-ok    Audit/X.lean:1:0: 'Foo.bar': [propext, Classical.choice, Quot.sound]
+note  the log names no Audit file: the reported names are not compared with a list
+ok    Foo.bar: [propext, Classical.choice, Quot.sound]
 reports checked: 1; failures: 0
-== forbidden tokens in our own Lean sources
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/Audit/Cheat.lean:1: (inside a comment, not counted) /- block comment: axiom foo : False -/
 FAIL  lean/Audit/Cheat.lean:2: axiom cheat : False
 note  lean/DZTeardown/Bad.lean:1: (inside a comment, not counted) -- a comment that mentions sorry is fine
 FAIL  lean/DZTeardown/Bad.lean:3:   sorry
 note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
-files scanned: 3; hits in code: 2; hits only inside comments: 2
+note  lean/DZTeardown/Skip.lean:1: (inside a comment, not counted) -- set_option in a comment is fine
+FAIL  lean/DZTeardown/Skip.lean:2: set_option debug.skipKernelTC true in
+FAIL  lean/DZTeardown/Spell.lean:2: open Classical in axiom a2 : False
+FAIL  lean/DZTeardown/Spell.lean:3: theorem t0 : True := trivial axiom a4 : False
+FAIL  lean/DZTeardown/Spell.lean:4: @[simp, foo (x := [1])] axiom a6 : False
+FAIL  lean/DZTeardown/Spell.lean:5: theorem t1 : False := sorryAx False false
+FAIL  lean/DZTeardown/Spell.lean:6: attribute [extern "lean_x"] bar
+FAIL  lean/DZTeardown/Spell.lean:7: example : 2 + 2 = 4 := by decide +native
+FAIL  lean/DZTeardown/Spell.lean:8: set_option maxRecDepth 100 in
+files scanned: 5; hits in code: 10; hits only inside comments: 4
 RESULT: FAIL
 as expected: planted sources (exit 1)
 as expected: reported 'FAIL  lean/Audit/Cheat.lean:2:'
 as expected: reported 'FAIL  lean/DZTeardown/Bad.lean:3:'
+as expected: reported 'FAIL  lean/DZTeardown/Skip.lean:2:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:2:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:3:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:4:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:5:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:6:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:7:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:8:'
 as expected: not reported: 'FAIL  lean/DZTeardown/Bad.lean:1:'
+as expected: not reported: 'FAIL  lean/DZTeardown/Skip.lean:1:'
+as expected: not reported: 'FAIL  lean/DZTeardown/Spell.lean:1:'
 as expected: not reported: 'FAIL  lean/DZTeardown/Ok.lean'
 
-NEGATIVE TESTS: PASS (9 of 9 checks as expected)
-start 2026-12-09T03:28:08Z
-820e538ac6ca9b6c13c8c13501ada7b44f47be836a984a7e1ba022a8269ce987 *scripts/dev.sh
-3dadf297b78cee1a32bbcab7fb87e18ae4ff47886bb958fae1fd553a0ffbc61d *scripts/replay.sh
+NEGATIVE TESTS: PASS (26 of 26 checks as expected)
+start 2026-12-09T05:19:59Z
+ce8cf9cbc1edc892b85e03bf5709a8a270ec3667f329b535ecd893e453c49437 *scripts/dev.sh
+22c5f4e7ca7df953b1479074b81f034c08ed3299cb5b163036051841dc94b427 *scripts/replay.sh
 d482d6f8d27f0e1dd87b87f55eb018a906a4cd513d9029125864bd3840d62514 *tests/test_determinism.sh
-a6f0b46c6e9c95a4879c6e76a400b5bbae14863aeacd3cde1383fb8eb8e8f9a8 *tests/test_dev_cli.sh
-6e741b7f10405fc7a1a1799a12783c56b2a57cbef04296827b884d288ae8c614 *tests/test_dev_lake_order.sh
+53ae939f8ddf2d8708cfe84ea5972ddbeccd407387b608a12f7051d20d685497 *tests/test_dev_cli.sh
+342bb0065d3134d75844538c6a4f7edff6a8add67939706409e9dee21e6a1505 *tests/test_dev_lake_order.sh
 f3908f583e504fe1aa9297617569719aa33e9479c14e72d971f886eef73e2582 *tests/test_dev_python.sh
-85dc09dfe8ef8969d91711cee72ac9664b7e782fbe99c8d1816d47dbeb2c29c0 *tests/test_replay.sh
-ec8dd6cf58caa654e08f719ed1ff3a80cb39b4d822ee3afc9748dfb190400171 *tests/test_statements.sh
+0de3a87f26c667b95460a63e3ea54418f96a9aca6eb0ff58e3e91f892dca9f12 *tests/test_replay.sh
+8ff19a4d94e000ea8063019070e047e45c095ba3b50b9c0ced589e5898a40a19 *tests/test_statements.sh
 [dev] $ bash tests/test_determinism.sh
-run 1: 12 lines of output, sha256 126438af5559f3c630f8987d3270b65563edcde58b6d09ee4cad6cd038749686
-run 2: 12 lines of output, sha256 126438af5559f3c630f8987d3270b65563edcde58b6d09ee4cad6cd038749686
+run 1: 12 lines of output, sha256 5632622945e73e29adf4b4978b572dd0c9ea48343ca1b7146711f0822338f9de
+run 2: 12 lines of output, sha256 5632622945e73e29adf4b4978b572dd0c9ea48343ca1b7146711f0822338f9de
 test_determinism: PASS (two runs with the same seeds, identical output)
 [dev] $ bash tests/test_dev_cli.sh
 ok    dev.sh rejects an unknown command (exit 2)
 ok    dev.sh rejects an unknown setup stack (exit 2)
 ok    dev.sh rejects a malformed release version (exit 2)
 ok    check_axioms.sh fails on a log that does not exist (exit 1)
-test_dev_cli: PASS (4 of 4 cases)
+ok    dev.sh release rejects a tag that already exists (exit 2)
+ok    dev.sh release rejects a version without a CHANGELOG section (exit 2)
+ok    dev.sh release rejects a CHANGELOG heading that holds a TODO (exit 2)
+ok    dev.sh release ends with exit status 1 when the push fails (exit 1)
+test_dev_cli: PASS (8 of 8 cases)
 [dev] $ bash tests/test_dev_lake_order.sh
 ok    dev.sh build: one lake call per target, in dependency order
 ok    dev.sh axioms: one lake call per target, in dependency order
-test_dev_lake_order: PASS (2 of 2 cases)
+ok    dev.sh build without the prebuilt Mathlib: no lake call, exit 1
+test_dev_lake_order: PASS (3 of 3 cases; evidence/axioms.log unchanged)
 [dev] $ bash tests/test_dev_python.sh
 ok    python3 lacks the pinned numpy 2.0.2, python has it: chose python
 ok    both have the pinned numpy: chose python3
@@ -189,25 +357,31 @@ ok    case 1: one library per lake build call, then the guards and leanchecker (
 ok    case 2: a changed proof file is rejected before any build (exit 1, HASH MISMATCH)
 ok    case 3: a file with no recorded hash is rejected before any build (exit 1, HASH FAIL)
 ok    case 4: a failed build ends the run before the guards and leanchecker (exit 1, RESULT: FAIL)
-test_replay: PASS (4 of 4 cases)
+ok    case 5: a missing hash list stops the run before any build (exit 1, HASH FAIL)
+ok    case 6: a missing prebuilt Mathlib stops the run before any build (exit 1)
+test_replay: PASS (6 of 6 cases)
 [dev] $ bash tests/test_statements.sh
 ok    case 1: the recorded log matches the golden file (exit 0)
 ok    case 2: a changed statement is rejected (exit 1)
 ok    case 3: a log without #check output is rejected (exit 1)
 ok    case 4: a missing log is rejected (exit 1)
-test_statements: PASS (4 of 4 cases)
-end 2026-12-09T03:30:45Z
+ok    case 5: Fin 2 replaced by Fin 3 in exists_two_generators is rejected (exit 1)
+ok    case 6: a line after the axiom reports is compared too (exit 1)
+ok    case 7: a missing golden file is rejected (exit 1)
+ok    case 8: a relative log path is read from the caller's folder (exit 0)
+test_statements: PASS (8 of 8 cases)
+end 2026-12-09T05:22:23Z
 [dev] $ bash scripts/mutation-tests.sh
-mutation tests, run 2026-12-09T03:30:48Z
+mutation tests, run 2026-12-09T05:22:25Z
 python: python 3.9.13 numpy 2.0.2
-sha256 scripts/mutation-tests.sh (this set of mutants): 1d98ce5ed2723b1f05696201fa60cb75a9af1565f13b9730b562a88b7b49c4e0
+sha256 scripts/mutation-tests.sh (this set of mutants): b924e5a62617a1a20abcb17fe7e3ad6668cc6ec81a5779430bd2697cc0ba92f4
 sha256 of the files that the mutants change (unchanged originals):
-3dadf297b78cee1a32bbcab7fb87e18ae4ff47886bb958fae1fd553a0ffbc61d *scripts/replay.sh
-d7c7d9f6aad44786af536ff47c1f6b8037f52c5c3fa352a375b83259d2903402 *scripts/check_axioms.sh
-8452f6d49340a73b26d0f940ec4437935fde87e77e46a32a62787f11cc8c7388 *scripts/check_statements.sh
-820e538ac6ca9b6c13c8c13501ada7b44f47be836a984a7e1ba022a8269ce987 *scripts/dev.sh
-734c392eeef2f28736ce28217ed4c28cc4f3792b33d2aed94250d01c92fc0f20 *experiments/test_graded_models.py
-e7e6238aeb78693989474e7ea0928b990d393575dc1d402e4146ae5407273506 *experiments/graded_models.py
+22c5f4e7ca7df953b1479074b81f034c08ed3299cb5b163036051841dc94b427 *scripts/replay.sh
+fc5b0f00623ef018dfcc523d9bfc75ef8c0dec5c0e97072462c7180ff35b103d *scripts/check_axioms.sh
+8943d0418e874893bdd9fdb6cec198c39326c74a6635c9f538c307460a9328bb *scripts/check_statements.sh
+ce8cf9cbc1edc892b85e03bf5709a8a270ec3667f329b535ecd893e453c49437 *scripts/dev.sh
+d4148b9159649b5f2575a95c0a6c7073ea680c00764d7375df7dac3a12362a61 *experiments/test_graded_models.py
+9d2c63775c2c17514cbe69bfe677d9ca3f11d23aa571d7c109c3d6bac346b5fb *experiments/graded_models.py
 
 == baselines
 baseline ok   tests/test_replay.sh passes on the unchanged copy
@@ -231,14 +405,28 @@ caught        S3  replay.sh runs the guards and leanchecker after a failed build
 caught        S4  check_axioms.sh accepts sorryAx: scripts/negative-tests.sh failed (exit 1)
 caught        S5  check_axioms.sh accepts a log without any axiom report: scripts/negative-tests.sh failed (exit 1)
 caught        S6  check_axioms.sh no longer looks for sorry: scripts/negative-tests.sh failed (exit 1)
-caught        S7  check_axioms.sh no longer flags axiom declarations: scripts/negative-tests.sh failed (exit 1)
+caught        S7  check_axioms.sh no longer flags the word axiom: scripts/negative-tests.sh failed (exit 1)
 caught        S8  dev.sh picks the first Python 3 without checking for the pinned numpy (the defect fixed on 2026-12-09): tests/test_dev_python.sh failed (exit 1)
 caught        S9  dev.sh asks Lake for whole libraries, so Lake compiles independent modules in parallel (the defect fixed on 2026-12-09): tests/test_dev_lake_order.sh failed (exit 1)
 caught        S10  check_statements.sh accepts any statements, so a weakened theorem would pass: tests/test_statements.sh failed (exit 1)
 caught        S11  dev.sh accepts an unknown setup stack and exits 0: tests/test_dev_cli.sh failed (exit 1)
+caught        S12  check_axioms.sh no longer flags set_option, which can switch kernel checking off: scripts/negative-tests.sh failed (exit 1)
+caught        S13  replay.sh builds without the prebuilt Mathlib (Lake would compile Mathlib, many modules at once): tests/test_replay.sh failed (exit 1)
+caught        S14  dev.sh builds without the prebuilt Mathlib: tests/test_dev_lake_order.sh failed (exit 1)
+caught        S15  check_axioms.sh flags pretty-printer options, which the Audit files need: scripts/negative-tests.sh failed (exit 1)
+caught        S16  check_axioms.sh no longer notices a missing axiom report: scripts/negative-tests.sh failed (exit 1)
+caught        S17  check_axioms.sh ignores Lean error lines: scripts/negative-tests.sh failed (exit 1)
+caught        S18  check_statements.sh drops the output that follows the axiom reports: tests/test_statements.sh failed (exit 1)
+caught        S19  check_axioms.sh lets the next report close an open axiom list: scripts/negative-tests.sh failed (exit 1)
+caught        S20  check_axioms.sh ends a report at a ']' before 'depends on axioms:': scripts/negative-tests.sh failed (exit 1)
+caught        S21  check_axioms.sh no longer joins the lines of a wrapped axiom list: scripts/negative-tests.sh failed (exit 1)
+caught        S22  check_axioms.sh no longer removes line comments before the token scan: scripts/negative-tests.sh failed (exit 1)
+caught        S23  dev.sh accepts an unknown command and exits 0: tests/test_dev_cli.sh failed (exit 1)
+caught        S24  dev.sh accepts a malformed release version: tests/test_dev_cli.sh failed (exit 1)
+caught        S25  dev.sh release ends with exit status 0 after a failed push (the defect fixed on 2026-12-09): tests/test_dev_cli.sh failed (exit 1)
 
 == mutants of the claims tested in Python (each makes the claim stronger than what is true)
-caught        P1  Theorem 5.2 bound claimed 1.5 times larger: experiments/test_graded_models.py::test_trace_identity_and_jsr_lower_bound failed (exit 1)
+caught        P1  Theorem 5.2 bound claimed 0.1 per cent larger (the tight datum attains it): experiments/test_graded_models.py::test_trace_identity_and_jsr_lower_bound failed (exit 1)
 caught        P2  Proposition 5.1 constant sqrt 2 replaced by 1: experiments/test_graded_models.py::test_decomposition_constant_sqrt2 failed (exit 1)
 caught        P3  the witness uses x_i instead of x_i/2, for which the hypothesis fails: experiments/test_graded_models.py::test_printed_corollary_argument_proves_too_much failed (exit 1)
 caught        P4  exact bound claimed 3 times larger: experiments/test_graded_models.py::test_exact_rational_trace_identity failed (exit 1)
@@ -252,13 +440,13 @@ caught        P7  the inclusion check of the axiom always reports 0: experiments
 caught        P8  fibers() accepts a zero fiber again (the silent skip fixed on 2026-12-09): experiments/test_graded_models.py::test_zero_fiber_is_rejected failed (exit 1)
 caught        P9  the control test draws without a seed, so two runs print different values: tests/test_determinism.sh failed (exit 1)
 
-end 2026-12-09T03:37:23Z
-MUTATION TESTS: PASS (13 of 13 baselines passed; 20 of 20 mutants caught)
+end 2026-12-09T05:32:43Z
+MUTATION TESTS: PASS (13 of 13 baselines passed; 34 of 34 mutants caught)
 [dev] python=python version=3.9.13 numpy=2.0.2 pinned=2.0.2
-start 2026-12-09T03:37:24Z
+start 2026-12-09T05:32:44Z
 python 3.9.13 numpy 2.0.2
-e7e6238aeb78693989474e7ea0928b990d393575dc1d402e4146ae5407273506 *experiments/graded_models.py
-734c392eeef2f28736ce28217ed4c28cc4f3792b33d2aed94250d01c92fc0f20 *experiments/test_graded_models.py
+9d2c63775c2c17514cbe69bfe677d9ca3f11d23aa571d7c109c3d6bac346b5fb *experiments/graded_models.py
+d4148b9159649b5f2575a95c0a6c7073ea680c00764d7375df7dac3a12362a61 *experiments/test_graded_models.py
 [dev] $ python -I experiments/test_graded_models.py
   broken family: inclusion error 1.4694 (at least sqrt 2 = 1.4142); sum of squared distances of the a_i from H_1: 1.1618 (at least 1)
 PASS test_axiom_check_detects_a_broken_family
@@ -268,21 +456,24 @@ PASS test_decomposition_constant_sqrt2
 PASS test_exact_rational_trace_identity
 PASS test_printed_corollary_argument_proves_too_much
 PASS test_projection_compatibility
-  smallest max_w ||P_n e_w|| / 2^(-n/2) observed: 1.4142
+  smallest max_w ||P_n e_w|| / 2^(-n/2) observed: 1.0000
 PASS test_trace_identity_and_jsr_lower_bound
 PASS test_zero_fiber_is_rejected
 8/8 passed
 exit=0
-end 2026-12-09T03:38:26Z
-start 2026-12-09T03:38:27Z
+end 2026-12-09T05:33:45Z
+start 2026-12-09T05:33:45Z
 36dec24d042c90cda81bb363116de05ece786f9d922ec1be53aa369418de49a9 *DZTeardown.lean
-208da2355984adc0fcb108860cf348a61f035ca92f3dc603c86b589020f840b7 *DZTeardown/Corollaries.lean
-0340fa307f903d2332ba6ba5548b76f6bdb0a09f1a311e53846a8e0724c3e354 *DZTeardown/Counterexample.lean
-35ef13c354058b1c99073ee6b2c9c0f189aa259e171da38ecc69003faf325f0e *DZTeardown/CounterexampleExtras.lean
-efbc0653a4f9773144cd64804f9452bbde68cf157c3e101085fff0356ff5a0b8 *DZTeardown/Dichotomy.lean
-42a98628878666a8e05b3eb5c7d8fa1068aa0c7f6ea2a7f9f9c6651842f96210 *Audit/Axioms.lean
-dccabddca9f022e4f5b3da758f39c9d9ce3a90e38bda97ab05bc37889fbd6360 *Audit/AxiomsExtras.lean
-[dev] $ (cd lean && lake build each of OMAStatements Upstream DZTeardown.Dichotomy DZTeardown.Corollaries DZTeardown.Counterexample DZTeardown.CounterexampleExtras DZTeardown; then lake env lean Audit/Axioms.lean and Audit/AxiomsExtras.lean)
+ab280fbfee715be4b3f352d3036a85a77cfc5226a48ec6a8fdf1eca204b0e3d6 *DZTeardown/Corollaries.lean
+941ff31d56edf7d4ec75169cd9b88aec2529ed9a1c8593562882aa7ab3716ea1 *DZTeardown/Counterexample.lean
+b74ef77887aa83e2f2d587c290d053016dc1fabab07f91ec97d434e2b02d0c91 *DZTeardown/CounterexampleExtras.lean
+8e677694ded0bda6eacc83ab1f49346c3e7564eba64a059ff9b7e8b6a3c6aa9f *DZTeardown/Dichotomy.lean
+3c582480b85103a6a053f443b9f403d6a51236f11a2b413a24f76020130b2f0f *Audit/Axioms.lean
+986baf847dc5168da54b01fc3d7d2cd824c21295915c70f28d7a9f4ec21c290f *Audit/AxiomsExtras.lean
+9aac51165ae984337f30107f80aed3c5f246f76313c35d471eea523a6cfb29e4 *lakefile.toml
+01e930fb328c1c25038ea041d8d242071b8fe7a41c6ec086991d977cfd91236f *lake-manifest.json
+[dev] $ (cd lean && lake build each of OMAStatements Upstream DZTeardown.Dichotomy DZTeardown.Corollaries DZTeardown.Counterexample DZTeardown.CounterexampleExtras DZTeardown; lake env lean Audit/Axioms.lean and Audit/AxiomsExtras.lean;
+        lake env leanchecker on each of DZTeardown.Dichotomy DZTeardown.Corollaries DZTeardown.Counterexample DZTeardown.CounterexampleExtras)
 == lake build OMAStatements ==
 ⚠ [8706/8708] Replayed OMAStatements.S_dales_zelazko_conjecture
 warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
@@ -292,15 +483,15 @@ Build completed successfully (8708 jobs).
 warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
 Build completed successfully (8709 jobs).
 == lake build DZTeardown.Dichotomy ==
-✔ [2287/2287] Built DZTeardown.Dichotomy (131s)
+✔ [2287/2287] Built DZTeardown.Dichotomy (8.4s)
 Build completed successfully (2287 jobs).
 == lake build DZTeardown.Corollaries ==
-✔ [2898/2898] Built DZTeardown.Corollaries (42s)
+✔ [2898/2898] Built DZTeardown.Corollaries (8.5s)
 Build completed successfully (2898 jobs).
 == lake build DZTeardown.Counterexample ==
 ⚠ [8707/8709] Replayed OMAStatements.S_dales_zelazko_conjecture
 warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
-✔ [8709/8709] Built DZTeardown.Counterexample (227s)
+✔ [8709/8709] Built DZTeardown.Counterexample (14s)
 Build completed successfully (8709 jobs).
 == lake build DZTeardown.CounterexampleExtras ==
 ⚠ [8708/8711] Replayed OMAStatements.S_dales_zelazko_conjecture
@@ -310,7 +501,7 @@ Build completed successfully (8711 jobs).
 == lake build DZTeardown ==
 ⚠ [8708/8713] Replayed OMAStatements.S_dales_zelazko_conjecture
 warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
-✔ [8712/8713] Built DZTeardown (14s)
+✔ [8712/8713] Built DZTeardown (13s)
 Build completed successfully (8713 jobs).
 == lake env lean Audit/Axioms.lean ==
 @eq_top_of_forall_exists_norm_sub_le : ∀ {𝕜 : Type u_1} [inst : NormedField 𝕜] {E : Type u_2}
@@ -328,12 +519,12 @@ Build completed successfully (8713 jobs).
 @exists_hasLeftDecomposition : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {A : Type u_2}
   [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] {ι : Type u_1} [inst_5 : Fintype ι]
   (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A),
-  (∀ (y : A), ∃ s ∈ S, ∃ a, y = s + ∑ i, a i * x i) → ∃ C, 0 < C ∧ HasLeftDecomposition S x C
+  (∀ (y : A), ∃ s ∈ S, ∃ (a : ι → A), y = s + ∑ i : ι, a i * x i) → ∃ (C : ℝ), 0 < C ∧ HasLeftDecomposition S x C
 @exists_pos_forall_finiteDimensional : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {A : Type u_2} [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] {ι : Type u_1}
   [inst_5 : Fintype ι] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A),
-  (∀ (y : A), ∃ s ∈ S, ∃ a, y = s + ∑ i, a i * x i) →
-    ∃ C,
+  (∀ (y : A), ∃ s ∈ S, ∃ (a : ι → A), y = s + ∑ i : ι, a i * x i) →
+    ∃ (C : ℝ),
       0 < C ∧
         ∀ (k : ℕ) (M : ℝ),
           (∀ p ∈ wordProducts x k, ‖p‖ ≤ M) →
@@ -347,26 +538,64 @@ Build completed successfully (8713 jobs).
 @exists_pos_forall_exists_wordProduct_le_norm : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {A : Type u_2} [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] {ι : Type u_1}
   [inst_5 : Fintype ι] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A),
-  (∀ (y : A), ∃ s ∈ S, ∃ a, y = s + ∑ i, a i * x i) →
-    ¬FiniteDimensional 𝕜 A → ∃ c, 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts x k, c ^ k ≤ ‖p‖
+  (∀ (y : A), ∃ s ∈ S, ∃ (a : ι → A), y = s + ∑ i : ι, a i * x i) →
+    ¬FiniteDimensional 𝕜 A → ∃ (c : ℝ), 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts x k, c ^ k ≤ ‖p‖
 @finiteDimensional_of_principal : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {A : Type u_1}
   [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S]
-  (x : A), (∀ (y : A), ∃ s ∈ S, ∃ a, y = s + a * x) → (∀ (ε : ℝ), 0 < ε → ∃ k, ‖x ^ k‖ < ε ^ k) → FiniteDimensional 𝕜 A
+  (x : A),
+  (∀ (y : A), ∃ s ∈ S, ∃ (a : A), y = s + a * x) →
+    (∀ (ε : ℝ), 0 < ε → ∃ (k : ℕ), ‖x ^ k‖ < ε ^ k) → FiniteDimensional 𝕜 A
 Counterexample.exists_pow_norm_lt_pow : ∀
   a ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData,
-  ∀ {ε : ℝ}, 0 < ε → ∃ n, 1 ≤ n ∧ ‖a ^ n‖ < ε ^ n
+  ∀ {ε : ℝ}, 0 < ε → ∃ (n : ℕ), 1 ≤ n ∧ ‖a ^ n‖ < ε ^ n
 @Counterexample.exists_pos_forall_exists_wordProduct_le_norm : ∀ {ι : Type} [Fintype ι]
   (g : ι → DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData),
   Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData →
-    ∃ c, 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts g k, c ^ k ≤ ‖p‖
+    ∃ (c : ℝ), 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts g k, c ^ k ≤ ‖p‖
 Counterexample.augIdeal_not_finitely_quasinilpotent : (∀
     a ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData,
-    ∀ (ε : ℝ), 0 < ε → ∃ n, 1 ≤ n ∧ ‖a ^ n‖ < ε ^ n) ∧
-  (∃ m g,
+    ∀ (ε : ℝ), 0 < ε → ∃ (n : ℕ), 1 ≤ n ∧ ‖a ^ n‖ < ε ^ n) ∧
+  (∃ (m : ℕ) (g : Fin m → DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData),
       Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData) ∧
     ∀ (ι : Type) [Fintype ι] (g : ι → DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData),
       Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData →
-        ∃ c, 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts g k, c ^ k ≤ ‖p‖
+        ∃ (c : ℝ), 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts g k, c ^ k ≤ ‖p‖
+@finrank_iSup_le_sum : ∀ {K : Type u_1} [inst : DivisionRing K] {V : Type u_2} [inst_1 : AddCommGroup V]
+  [inst_2 : Module K V] {κ : Type u_3} [inst_3 : Fintype κ] (G : κ → Submodule K V)
+  [∀ (j : κ), FiniteDimensional K ↥(G j)], Module.finrank K ↥(⨆ (j : κ), G j) ≤ ∑ j : κ, Module.finrank K ↥(G j)
+@wordProducts_finite : ∀ {A : Type u_1} [inst : Monoid A] {ι : Type u_2} [Finite ι] (x : ι → A) (k : ℕ),
+  (wordProducts x k).Finite
+@wordProducts_const : ∀ {A : Type u_1} [inst : Monoid A] (a : A) (k : ℕ), wordProducts (fun (x : Unit) => a) k = {a ^ k}
+@exists_tail_decomposition : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] {A : Type u_2} [inst_1 : NormedRing A]
+  [inst_2 : NormedAlgebra 𝕜 A] {ι : Type u_1} [inst_3 : Fintype ι] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S]
+  (x : ι → A) {C : ℝ},
+  0 ≤ C →
+    HasLeftDecomposition S x C →
+      ∀ (k : ℕ),
+        ∃ (κ : Type u_1) (x_1 : Fintype κ) (t : κ → A) (F : Submodule 𝕜 A),
+          FiniteDimensional 𝕜 ↥F ∧
+            Module.finrank 𝕜 ↥F ≤ Module.finrank 𝕜 ↥S * ∑ j ∈ Finset.range k, Fintype.card ι ^ j ∧
+              Fintype.card κ = Fintype.card ι ^ k ∧
+                (∀ (j : κ), t j ∈ wordProducts x k) ∧
+                  ∀ (y : A), ∃ f ∈ F, ∃ (c : κ → A), y = f + ∑ j : κ, c j * t j ∧ ∑ j : κ, ‖c j‖ ≤ C ^ k * ‖y‖
+Counterexample.exists_eq_smul_hOne : ∀ (D : DalesZelazko.Counterexample.GradedHilbertData) (v : ↥(D.H 0)),
+  ∃ (c : ℂ), v = c • DalesZelazko.Counterexample.hOne D
+Counterexample.exists_sub_smul_one_mem_augIdeal : ∀ (D : DalesZelazko.Counterexample.GradedHilbertData)
+  (y : DalesZelazko.Counterexample.WeightedAlg D),
+  ∃ (c : ℂ), y - c • 1 ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal D
+@wordProducts_zero : ∀ {A : Type u_1} [inst : Monoid A] {ι : Type u_2} (x : ι → A), wordProducts x 0 = {1}
+@mem_wordProducts_succ : ∀ {A : Type u_1} [inst : Monoid A] {ι : Type u_2} {x : ι → A} {k : ℕ} {z : A},
+  z ∈ wordProducts x (k + 1) ↔ ∃ (i : ι), ∃ p ∈ wordProducts x k, z = x i * p
+def DZTeardown.wordProducts.{u_1, u_2} : {A : Type u_1} → [Monoid A] → {ι : Type u_2} → (ι → A) → ℕ → Set A :=
+fun {A : Type u_1} [Monoid A] {ι : Type u_2} (x : ι → A) (x_1 : ℕ) => Nat.brecOn x_1 (wordProducts._f x)
+def DZTeardown.HasLeftDecomposition.{u, v, u_1} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {A : Type v} →
+      [inst_1 : NormedRing A] →
+        [inst_2 : NormedAlgebra 𝕜 A] → {ι : Type u} → [Fintype ι] → Submodule 𝕜 A → (ι → A) → ℝ → Prop :=
+fun {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {A : Type v} [NormedRing A] [NormedAlgebra 𝕜 A] {ι : Type u} [Fintype ι]
+    (S : Submodule 𝕜 A) (x : ι → A) (C : ℝ) =>
+  ∀ (y : A), ∃ s ∈ S, ∃ (a : ι → A), y = s + ∑ i : ι, a i * x i ∧ ∑ i : ι, ‖a i‖ ≤ C * ‖y‖
 'DZTeardown.eq_top_of_forall_exists_norm_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DZTeardown.finrank_iSup_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DZTeardown.wordProducts_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -404,7 +633,7 @@ HasFiniteCodim : (𝕜 : Type u_2) →
 dalesZelazko_of_finitelyQuasinilpotent : ∀ (A : Type) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A]
   [CompleteSpace A],
   (∀ (M : Ideal A), M.IsMaximal → M.FG) →
-    (∃ M, M.IsMaximal ∧ HasFiniteCodim ℂ M ∧ FinitelyQuasinilpotent M) → Module.Finite ℂ A
+    (∃ (M : Ideal A), M.IsMaximal ∧ HasFiniteCodim ℂ M ∧ FinitelyQuasinilpotent M) → Module.Finite ℂ A
 @finiteDimensional_of_span_singleton_of_spectralRadius_eq_zero : ∀ {A : Type u_1} [inst : NormedRing A]
   [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] (x : A),
   HasFiniteCodim ℂ (Ideal.span {x}) → spectralRadius ℂ x = 0 → FiniteDimensional ℂ A
@@ -414,14 +643,15 @@ dalesZelazko_of_finitelyQuasinilpotent : ∀ (A : Type) [inst : NormedRing A] [i
     ∀ {K : ℝ},
       (∀ (i : ι), ‖x i‖ ≤ K) →
         ∀ (k : ℕ),
-          ∀ p ∈ wordProducts x k, ∃ α, ∑ i, α i = k ∧ ∀ (i : ι), ∃ q, p = x i ^ α i * q ∧ ‖q‖ ≤ ‖1‖ * K ^ (k - α i)
+          ∀ p ∈ wordProducts x k,
+            ∃ (α : ι → ℕ), ∑ i : ι, α i = k ∧ ∀ (i : ι), ∃ (q : A), p = x i ^ α i * q ∧ ‖q‖ ≤ ‖1‖ * K ^ (k - α i)
 @jointlyQuasinilpotent_of_commute : ∀ {A : Type u_2} [inst : NormedRing A] {ι : Type u_1} [Fintype ι] (x : ι → A),
   (∀ (i j : ι), Commute (x i) (x j)) →
-    (∀ (i : ι) (ε : ℝ), 0 < ε → ∃ N, ∀ (n : ℕ), N ≤ n → ‖x i ^ n‖ ≤ ε ^ n) → JointlyQuasinilpotent x
+    (∀ (i : ι) (ε : ℝ), 0 < ε → ∃ (N : ℕ), ∀ (n : ℕ), N ≤ n → ‖x i ^ n‖ ≤ ε ^ n) → JointlyQuasinilpotent x
 @finiteDimensional_of_commute : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {A : Type u_2}
   [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] {ι : Type u_1} [Fintype ι] [CompleteSpace A] (x : ι → A),
   (∀ (i j : ι), Commute (x i) (x j)) →
-    (∀ (i : ι) (ε : ℝ), 0 < ε → ∃ N, ∀ (n : ℕ), N ≤ n → ‖x i ^ n‖ ≤ ε ^ n) →
+    (∀ (i : ι) (ε : ℝ), 0 < ε → ∃ (N : ℕ), ∀ (n : ℕ), N ≤ n → ‖x i ^ n‖ ≤ ε ^ n) →
       HasFiniteCodim 𝕜 (Ideal.span (Set.range x)) → FiniteDimensional 𝕜 A
 Counterexample.augIdeal_ne_top : DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData ≠ ⊤
 Counterexample.eq_augIdeal_of_isMaximal : ∀
@@ -435,7 +665,8 @@ Counterexample.not_finitelyQuasinilpotent_augIdeal : ¬FinitelyQuasinilpotent
     (DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData)
 Counterexample.counterexample_satisfies_all_but_finite_quasinilpotence : (∀
     (M : Ideal (DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData)), M.IsMaximal → M.FG) ∧
-  (∃ M, M.IsMaximal ∧ HasFiniteCodim ℂ M ∧ ¬FinitelyQuasinilpotent M) ∧
+  (∃ (M : Ideal (DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData)),
+      M.IsMaximal ∧ HasFiniteCodim ℂ M ∧ ¬FinitelyQuasinilpotent M) ∧
     ¬Module.Finite ℂ (DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData)
 Counterexample.spectralRadius_eq_zero_of_mem_augIdeal : ∀
   a ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData, spectralRadius ℂ a = 0
@@ -451,13 +682,27 @@ Counterexample.ring_jacobson_eq_augIdeal : Ring.jacobson
 Counterexample.sum_tprod_contractRight_eq : ∀ (D : DalesZelazko.Counterexample.GradedHilbertData) {ι : Type u_1}
   [inst : Fintype ι] (e : OrthonormalBasis ι ℂ ↥(D.H 1)) {l : ℕ} {x : DalesZelazko.Counterexample.Vec (l + 1)},
   x ∈ DalesZelazko.Counterexample.tprodSpan (D.H l) (D.H 1) →
-    ∑ i, DalesZelazko.Counterexample.tprod (DalesZelazko.Counterexample.WeightedAlg.contractRight (↑(e i)) x) ↑(e i) = x
+    ∑ i : ι,
+        DalesZelazko.Counterexample.tprod (DalesZelazko.Counterexample.WeightedAlg.contractRight (↑(e i)) x) ↑(e i) =
+      x
 Counterexample.exists_eq_sum_mul_single : ∀ (D : DalesZelazko.Counterexample.GradedHilbertData) {ι : Type u_1}
   [inst : Fintype ι] (e : OrthonormalBasis ι ℂ ↥(D.H 1)) {a : DalesZelazko.Counterexample.WeightedAlg D},
   a ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal D →
-    ∃ b, a = ∑ i, b i * DalesZelazko.Counterexample.WeightedAlg.single D 1 (e i)
-Counterexample.exists_two_generators : ∃ g,
+    ∃ (b : ι → DalesZelazko.Counterexample.WeightedAlg D),
+      a = ∑ i : ι, b i * DalesZelazko.Counterexample.WeightedAlg.single D 1 (e i)
+Counterexample.exists_two_generators : ∃ (g :
+  Fin 2 → DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData),
   Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData
+def DZTeardown.HasFiniteCodim.{v, u_1} : (𝕜 : Type u_1) →
+  [inst : NontriviallyNormedField 𝕜] → {A : Type v} → [inst_1 : NormedRing A] → [NormedAlgebra 𝕜 A] → Ideal A → Prop :=
+fun (𝕜 : Type u_1) [NontriviallyNormedField 𝕜] {A : Type v} [NormedRing A] [NormedAlgebra 𝕜 A] (J : Ideal A) =>
+  ∃ (S : Submodule 𝕜 A), FiniteDimensional 𝕜 ↥S ∧ ∀ (y : A), ∃ s ∈ S, y - s ∈ J
+def DZTeardown.JointlyQuasinilpotent.{u, v} : {A : Type v} → [NormedRing A] → {ι : Type u} → (ι → A) → Prop :=
+fun {A : Type v} [NormedRing A] {ι : Type u} (x : ι → A) =>
+  ∀ (ε : ℝ), 0 < ε → ∃ (k : ℕ), 1 ≤ k ∧ ∀ p ∈ wordProducts x k, ‖p‖ < ε ^ k
+def DZTeardown.FinitelyQuasinilpotent.{v} : {A : Type v} → [inst : NormedRing A] → Ideal A → Prop :=
+fun {A : Type v} [NormedRing A] (J : Ideal A) =>
+  ∀ (m : ℕ) (x : Fin m → A), (∀ (i : Fin m), x i ∈ J) → JointlyQuasinilpotent x
 'DZTeardown.HasFiniteCodim' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DZTeardown.JointlyQuasinilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DZTeardown.FinitelyQuasinilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -493,59 +738,67 @@ Counterexample.exists_two_generators : ∃ g,
 'DZTeardown.Counterexample.sum_tprod_contractRight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DZTeardown.Counterexample.exists_eq_sum_mul_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DZTeardown.Counterexample.exists_two_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+== lake env leanchecker DZTeardown.Dichotomy ==
+leanchecker DZTeardown.Dichotomy: exit=0 seconds=20
+== lake env leanchecker DZTeardown.Corollaries ==
+leanchecker DZTeardown.Corollaries: exit=0 seconds=18
+== lake env leanchecker DZTeardown.Counterexample ==
+leanchecker DZTeardown.Counterexample: exit=0 seconds=24
+== lake env leanchecker DZTeardown.CounterexampleExtras ==
+leanchecker DZTeardown.CounterexampleExtras: exit=0 seconds=27
 exit=0
-end 2026-12-09T03:49:19Z
+end 2026-12-09T05:37:27Z
 [dev] $ bash scripts/check_axioms.sh evidence/axioms.log
 == axiom reports in evidence/axioms.log (allowed: propext, Classical.choice, Quot.sound)
-ok    'DZTeardown.eq_top_of_forall_exists_norm_sub_le': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.finrank_iSup_le_sum': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.wordProducts_finite': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.wordProducts_const': [propext, Quot.sound]
-ok    'DZTeardown.exists_tail_decomposition': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.finiteDimensional_of_wordProducts_small': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.exists_hasLeftDecomposition': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.exists_pos_forall_finiteDimensional': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.forall_exists_wordProduct_inv_pow_le_norm': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.exists_pos_forall_exists_wordProduct_le_norm': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.finiteDimensional_of_principal': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.exists_eq_smul_hOne': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.exists_sub_smul_one_mem_augIdeal': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.exists_pow_norm_lt_pow': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.exists_pos_forall_exists_wordProduct_le_norm': [propext,  Classical.choice,  Quot.sound]
-ok    'DZTeardown.Counterexample.augIdeal_not_finitely_quasinilpotent': [propext,  Classical.choice,  Quot.sound]
-ok    'DZTeardown.HasFiniteCodim': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.JointlyQuasinilpotent': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.FinitelyQuasinilpotent': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.hasFiniteCodim_iff_finiteDimensional_quotient': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.finiteDimensional_of_jointlyQuasinilpotent': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.finiteDimensional_of_fg_of_finitelyQuasinilpotent': [propext,  Classical.choice,  Quot.sound]
-ok    'DZTeardown.dalesZelazko_of_finitelyQuasinilpotent': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.finiteDimensional_of_span_singleton_of_spectralRadius_eq_zero': [propext,  Classical.choice,  Quot.sound]
-ok    'DZTeardown.exists_exponents_of_mem_wordProducts': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.jointlyQuasinilpotent_of_commute': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.finiteDimensional_of_commute': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.augIdeal_ne_top': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.eq_augIdeal_of_isMaximal': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.isMaximal_augIdeal': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.hasFiniteCodim_augIdeal': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.not_finitelyQuasinilpotent_augIdeal': [propext,  Classical.choice,  Quot.sound]
-ok    'DZTeardown.Counterexample.counterexample_satisfies_all_but_finite_quasinilpotence': [propext,  Classical.choice,  Quot.sound]
-ok    'DZTeardown.Counterexample.spectralRadius_eq_zero_of_mem_augIdeal': [propext,  Classical.choice,  Quot.sound]
-ok    'DZTeardown.Counterexample.jacobson_bot_eq_augIdeal': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.ring_jacobson_eq_augIdeal': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.coeff_ext': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.finset_sum_coeff': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.sum_tprod_contractRight_eq': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.exists_eq_sum_mul_single': [propext, Classical.choice, Quot.sound]
-ok    'DZTeardown.Counterexample.exists_two_generators': [propext, Classical.choice, Quot.sound]
+expected reports (from the #print axioms lines of the Audit files named in the log): 41
+ok    DZTeardown.eq_top_of_forall_exists_norm_sub_le: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.finrank_iSup_le_sum: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.wordProducts_finite: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.wordProducts_const: [propext, Quot.sound]
+ok    DZTeardown.exists_tail_decomposition: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.finiteDimensional_of_wordProducts_small: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.exists_hasLeftDecomposition: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.exists_pos_forall_finiteDimensional: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.forall_exists_wordProduct_inv_pow_le_norm: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.exists_pos_forall_exists_wordProduct_le_norm: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.finiteDimensional_of_principal: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.exists_eq_smul_hOne: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.exists_sub_smul_one_mem_augIdeal: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.exists_pow_norm_lt_pow: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.exists_pos_forall_exists_wordProduct_le_norm: [propext,  Classical.choice,  Quot.sound]
+ok    DZTeardown.Counterexample.augIdeal_not_finitely_quasinilpotent: [propext,  Classical.choice,  Quot.sound]
+ok    DZTeardown.HasFiniteCodim: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.JointlyQuasinilpotent: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.FinitelyQuasinilpotent: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.hasFiniteCodim_iff_finiteDimensional_quotient: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.finiteDimensional_of_jointlyQuasinilpotent: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.finiteDimensional_of_fg_of_finitelyQuasinilpotent: [propext,  Classical.choice,  Quot.sound]
+ok    DZTeardown.dalesZelazko_of_finitelyQuasinilpotent: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.finiteDimensional_of_span_singleton_of_spectralRadius_eq_zero: [propext,  Classical.choice,  Quot.sound]
+ok    DZTeardown.exists_exponents_of_mem_wordProducts: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.jointlyQuasinilpotent_of_commute: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.finiteDimensional_of_commute: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.augIdeal_ne_top: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.eq_augIdeal_of_isMaximal: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.isMaximal_augIdeal: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.hasFiniteCodim_augIdeal: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.not_finitelyQuasinilpotent_augIdeal: [propext,  Classical.choice,  Quot.sound]
+ok    DZTeardown.Counterexample.counterexample_satisfies_all_but_finite_quasinilpotence: [propext,  Classical.choice,  Quot.sound]
+ok    DZTeardown.Counterexample.spectralRadius_eq_zero_of_mem_augIdeal: [propext,  Classical.choice,  Quot.sound]
+ok    DZTeardown.Counterexample.jacobson_bot_eq_augIdeal: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.ring_jacobson_eq_augIdeal: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.coeff_ext: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.finset_sum_coeff: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.sum_tprod_contractRight_eq: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.exists_eq_sum_mul_single: [propext, Classical.choice, Quot.sound]
+ok    DZTeardown.Counterexample.exists_two_generators: [propext, Classical.choice, Quot.sound]
 reports checked: 41; failures: 0
-== forbidden tokens in our own Lean sources
-note  lean/DZTeardown/Corollaries.lean:39: (inside a comment, not counted) No `sorry`, no additional axioms.
-note  lean/DZTeardown/Dichotomy.lean:35: (inside a comment, not counted) No `sorry`, no additional axioms.
-files scanned: 8; hits in code: 0; hits only inside comments: 2
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Corollaries.lean:40: (inside a comment, not counted) No `sorry`, no additional axioms.
+note  lean/DZTeardown/Dichotomy.lean:36: (inside a comment, not counted) No `sorry`, no additional axioms.
+files scanned: 9; hits in code: 0; hits only inside comments: 2
 RESULT: PASS
 [dev] $ bash scripts/check_statements.sh evidence/axioms.log
-sha256 tests/golden/statements.txt: 8deee7e8c64c1330992f2ed9383336366f9915f4244caf1fbfc5c88be65df39f
-STATEMENTS: PASS (35 statements in 126 lines, identical to tests/golden/statements.txt)
+sha256 tests/golden/statements.txt: 886a5c80065f68f81a3afaaf4d847b8a11fd404bd37ec4d3ee136d612b529689
+STATEMENTS: PASS (180 lines from 48 #check and #print commands, identical to tests/golden/statements.txt)
 [dev] reproduce: every step passed
-reproduce exit=0 at 2026-12-09T03:49:19Z

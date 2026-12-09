@@ -1,33 +1,50 @@
-start 2026-12-09T03:50:03Z
+start 2026-12-09T12:53:11Z
 Tectonic 0.17.0
-e5335b395b7adbe07123c0fd6e0422a232a786721e86d0f52b4b26e5fd1578cf *paper/bibliography.tex
-5073f0966f1536bd0d861623eadd2c4163c0abfa6fa947632faf30c58cc9e704 *paper/main.tex
-0a5764ea30abf208b58b12fcd0062693b417bcee734d28df7bd79f379f735856 *paper/sec-closing.tex
-1324dd439fb91e10158e03507131258eac4a9c2cfb129e9e33c42339aaea4e14 *paper/sec-counterexample.tex
-3578a49a24d14435a3f11378ea42c0c3f0ac993f3f929a6a6e6d5225e13b5353 *paper/sec-dichotomy.tex
-55dec8b63dee739c0023a3836ac74c477ffa9b1da4b88771b4646e35478f9566 *paper/sec-history.tex
-752d089bdae9f19f2dba5013bc5a78d5ee9e1ece203ed90051c7cad5ee3a30c7 *paper/sec-intro.tex
-e598f7aa40ed5eb9eecc8ab6084449e4807306e6a6410171c5503dda47481954 *paper/sec-tensor.tex
-8fb2902da0ac2caf8c4ec40dab09bd3475d8efffc56fa7eb0350c09041fecf99 *paper/sec-verification.tex
+bbb4af7c7a40e7e9e1c87f2b44f488f67b743e2fe44cc5c1299d7ddfc6dcb871 *paper/bibliography.tex
+111c0b7bedc74cc18fc52190ac353a6bdc2eec4f90be410de5228bc29a5b95fc *paper/main.tex
+bcd813baee2e202cb9fb18dadd54558184efc24c087ca65e11339031d92ae9f8 *paper/sec-closing.tex
+0c861ef22e268d2e3f4e970ace8e411e4852957bf65327d705a9375167eafb6d *paper/sec-counterexample.tex
+3eb6b6edaee5fea6f9e2067dcac781c856749781cb84aeec71d7ff05e7dc2cc0 *paper/sec-dichotomy.tex
+5d7864eafe109e609458c0df73ecf64ef35406004f300abb8266b3a475181c4c *paper/sec-history.tex
+5d1f0633685810b42273a1b777c19ff8a15ed20e1b3ab91f53ccf6e81ca85da9 *paper/sec-intro.tex
+afad498704835d5fb9b0dd89ec0a2f412b0448101209d4e5bbc5f59a6a356da1 *paper/sec-tensor.tex
+9f249ba2b7470d74ccbc1a241a64a34951befd7c528a57c320b5555334c1a99f *paper/sec-verification.tex
 [dev] $ (cd paper && tectonic --keep-logs --outdir build main.tex)
 note: Running TeX ...
 Fontconfig error: Cannot load default config file: No such file: (null)
-warning: sec-closing:43: Underfull \vbox (badness 1292) has occurred while \output is active
+note: downloading alltt.sty
+note: downloading cmtt10.tfm
+note: downloading cmtt8.tfm
+warning: sec-closing:10: Underfull \vbox (badness 10000) has occurred while \output is active
+note: downloading cmtt9.tfm
 warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
 warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
+warning: bibliography:76: Underfull \hbox (badness 2512) in paragraph at lines 70--76
+warning: bibliography:76: Underfull \hbox (badness 6641) in paragraph at lines 70--76
+warning: bibliography:76: Underfull \hbox (badness 7326) in paragraph at lines 70--76
+warning: bibliography:76: Underfull \hbox (badness 10000) in paragraph at lines 70--76
 note: Rerunning TeX because "main.out" changed ...
+warning: sec-closing:10: Underfull \vbox (badness 2980) has occurred while \output is active
 warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
 warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
-warning: bibliography:128: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: bibliography:76: Underfull \hbox (badness 2512) in paragraph at lines 70--76
+warning: bibliography:76: Underfull \hbox (badness 6641) in paragraph at lines 70--76
+warning: bibliography:76: Underfull \hbox (badness 6016) in paragraph at lines 70--76
+warning: bibliography:76: Underfull \hbox (badness 10000) in paragraph at lines 70--76
 note: Rerunning TeX because "main.aux" changed ...
+warning: sec-closing:10: Underfull \vbox (badness 2980) has occurred while \output is active
 warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
 warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
-warning: bibliography:128: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: bibliography:76: Underfull \hbox (badness 2512) in paragraph at lines 70--76
+warning: bibliography:76: Underfull \hbox (badness 6641) in paragraph at lines 70--76
+warning: bibliography:76: Underfull \hbox (badness 6016) in paragraph at lines 70--76
+warning: bibliography:76: Underfull \hbox (badness 10000) in paragraph at lines 70--76
 warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
 note: Running xdvipdfmx ...
-note: Writing `build\main.log` (15.0625 KiB)
-note: Writing `build\main.pdf` (218.171875 KiB)
+note: downloading cmtt10.pfb
+note: Writing `build\main.log` (15.8603515625 KiB)
+note: Writing `build\main.pdf` (221.4521484375 KiB)
 note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
 exit=0
-df38713a9f84bfc819a7356e1238cd16898a8ae10367c6717e45322080150afb *paper/build/main.pdf
-end 2026-12-09T03:50:08Z
+a0c4c7111223520a7fd00dd692f55ff2ffe3a2239d4c9347dc994b7afd4cb8a2 *paper/build/main.pdf
+end 2026-12-09T12:53:20Z

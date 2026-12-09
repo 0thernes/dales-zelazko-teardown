@@ -1,26 +1,31 @@
-start 2026-12-09T03:28:08Z
-820e538ac6ca9b6c13c8c13501ada7b44f47be836a984a7e1ba022a8269ce987 *scripts/dev.sh
-3dadf297b78cee1a32bbcab7fb87e18ae4ff47886bb958fae1fd553a0ffbc61d *scripts/replay.sh
+start 2026-12-09T07:35:08Z
+ce8cf9cbc1edc892b85e03bf5709a8a270ec3667f329b535ecd893e453c49437 *scripts/dev.sh
+22c5f4e7ca7df953b1479074b81f034c08ed3299cb5b163036051841dc94b427 *scripts/replay.sh
 d482d6f8d27f0e1dd87b87f55eb018a906a4cd513d9029125864bd3840d62514 *tests/test_determinism.sh
-a6f0b46c6e9c95a4879c6e76a400b5bbae14863aeacd3cde1383fb8eb8e8f9a8 *tests/test_dev_cli.sh
-6e741b7f10405fc7a1a1799a12783c56b2a57cbef04296827b884d288ae8c614 *tests/test_dev_lake_order.sh
+53ae939f8ddf2d8708cfe84ea5972ddbeccd407387b608a12f7051d20d685497 *tests/test_dev_cli.sh
+342bb0065d3134d75844538c6a4f7edff6a8add67939706409e9dee21e6a1505 *tests/test_dev_lake_order.sh
 f3908f583e504fe1aa9297617569719aa33e9479c14e72d971f886eef73e2582 *tests/test_dev_python.sh
-85dc09dfe8ef8969d91711cee72ac9664b7e782fbe99c8d1816d47dbeb2c29c0 *tests/test_replay.sh
-ec8dd6cf58caa654e08f719ed1ff3a80cb39b4d822ee3afc9748dfb190400171 *tests/test_statements.sh
+0de3a87f26c667b95460a63e3ea54418f96a9aca6eb0ff58e3e91f892dca9f12 *tests/test_replay.sh
+8ff19a4d94e000ea8063019070e047e45c095ba3b50b9c0ced589e5898a40a19 *tests/test_statements.sh
 [dev] $ bash tests/test_determinism.sh
-run 1: 12 lines of output, sha256 126438af5559f3c630f8987d3270b65563edcde58b6d09ee4cad6cd038749686
-run 2: 12 lines of output, sha256 126438af5559f3c630f8987d3270b65563edcde58b6d09ee4cad6cd038749686
+run 1: 12 lines of output, sha256 5632622945e73e29adf4b4978b572dd0c9ea48343ca1b7146711f0822338f9de
+run 2: 12 lines of output, sha256 5632622945e73e29adf4b4978b572dd0c9ea48343ca1b7146711f0822338f9de
 test_determinism: PASS (two runs with the same seeds, identical output)
 [dev] $ bash tests/test_dev_cli.sh
 ok    dev.sh rejects an unknown command (exit 2)
 ok    dev.sh rejects an unknown setup stack (exit 2)
 ok    dev.sh rejects a malformed release version (exit 2)
 ok    check_axioms.sh fails on a log that does not exist (exit 1)
-test_dev_cli: PASS (4 of 4 cases)
+ok    dev.sh release rejects a tag that already exists (exit 2)
+ok    dev.sh release rejects a version without a CHANGELOG section (exit 2)
+ok    dev.sh release rejects a CHANGELOG heading that holds a TODO (exit 2)
+ok    dev.sh release ends with exit status 1 when the push fails (exit 1)
+test_dev_cli: PASS (8 of 8 cases)
 [dev] $ bash tests/test_dev_lake_order.sh
 ok    dev.sh build: one lake call per target, in dependency order
 ok    dev.sh axioms: one lake call per target, in dependency order
-test_dev_lake_order: PASS (2 of 2 cases)
+ok    dev.sh build without the prebuilt Mathlib: no lake call, exit 1
+test_dev_lake_order: PASS (3 of 3 cases; evidence/axioms.log unchanged)
 [dev] $ bash tests/test_dev_python.sh
 ok    python3 lacks the pinned numpy 2.0.2, python has it: chose python
 ok    both have the pinned numpy: chose python3
@@ -32,11 +37,17 @@ ok    case 1: one library per lake build call, then the guards and leanchecker (
 ok    case 2: a changed proof file is rejected before any build (exit 1, HASH MISMATCH)
 ok    case 3: a file with no recorded hash is rejected before any build (exit 1, HASH FAIL)
 ok    case 4: a failed build ends the run before the guards and leanchecker (exit 1, RESULT: FAIL)
-test_replay: PASS (4 of 4 cases)
+ok    case 5: a missing hash list stops the run before any build (exit 1, HASH FAIL)
+ok    case 6: a missing prebuilt Mathlib stops the run before any build (exit 1)
+test_replay: PASS (6 of 6 cases)
 [dev] $ bash tests/test_statements.sh
 ok    case 1: the recorded log matches the golden file (exit 0)
 ok    case 2: a changed statement is rejected (exit 1)
 ok    case 3: a log without #check output is rejected (exit 1)
 ok    case 4: a missing log is rejected (exit 1)
-test_statements: PASS (4 of 4 cases)
-end 2026-12-09T03:30:45Z
+ok    case 5: Fin 2 replaced by Fin 3 in exists_two_generators is rejected (exit 1)
+ok    case 6: a line after the axiom reports is compared too (exit 1)
+ok    case 7: a missing golden file is rejected (exit 1)
+ok    case 8: a relative log path is read from the caller's folder (exit 0)
+test_statements: PASS (8 of 8 cases)
+end 2026-12-09T07:37:24Z

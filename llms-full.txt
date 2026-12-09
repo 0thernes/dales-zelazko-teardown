@@ -9,8 +9,8 @@ After every change to this file, run `just llms` so that llms-full.txt is regene
 
 - Name: dales-zelazko-teardown
 - Purpose: Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds.
-- Owner: Alexander S. Donahue (GitHub 0thernes, ORCID 0009-0006-8168-9648), independent researcher. There is no company: never write a company name as author, affiliation or copyright holder, and write no email address anywhere.
-- Visibility: private and unreleased. Planned GitHub name: 0thernes/dales-zelazko-teardown. Do not create a remote, push, publish or run `gh` unless the owner approves it explicitly.
+- Owner: Alexander Stephen Donahue (GitHub 0thernes, ORCID 0009-0006-8168-9648), Independent Researcher. There is no company: never write a company name as author, affiliation or copyright holder, and write no email address anywhere.
+- Visibility: public at https://github.com/0thernes/dales-zelazko-teardown since 2026-12-09, with the owner's approval. Code: MIT OR Apache-2.0; text, paper, docs, audit notes and logs: CC BY 4.0. Do not change visibility, settings or releases, and do not run `gh` for anything but reading, unless the owner approves it explicitly.
 - Manifest: repo.yaml (project type, stack, flags and per-item status; schema in repo-standard.schema.json). Per-item reasons and open work: docs/standard-applicability.md.
 - Stack: Lean 4 `leanprover/lean4:v4.33.1` (pinned in lean/lean-toolchain) with Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474` (pinned in lean/lakefile.toml and lean/lake-manifest.json); Lake libraries `OMAStatements`, `Upstream` and `DZTeardown`; Python 3 for small experiments (numpy pinned in requirements.txt); LaTeX via tectonic for the paper; bash scripts. Development platform so far: Windows 11 with Git Bash.
 - Layout:

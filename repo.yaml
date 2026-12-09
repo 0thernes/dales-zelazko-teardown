@@ -9,7 +9,7 @@
 standard: "1.2.0"
 name: "dales-zelazko-teardown"
 description: "Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds."
-owner: "Alexander S. Donahue (0thernes)"
+owner: "Alexander Stephen Donahue (0thernes), Independent Researcher, ORCID 0009-0006-8168-9648"
 year: "2026"
 project_type: research  # library | cli | service | web-app | desktop-app | mobile-app | data | ml | ai-app | research | docs | infra | game | other
 stack: [python, other]  # other: Lean 4 (Lake workspace in lean/), LaTeX (paper/), bash (scripts/)

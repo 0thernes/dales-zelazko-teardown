@@ -168,7 +168,7 @@ Details: [LIMITATIONS.md](LIMITATIONS.md).
 ## AI use
 
 The Lean development, the audit and the paper were produced with substantial help from AI systems
-(Anthropic Claude models), directed by the author, Alexander S. Donahue (conceptualization,
+(Anthropic Claude models), directed by the author, Alexander Stephen Donahue (conceptualization,
 supervision, final responsibility). The AI systems drafted proofs, Lean code and text, searched and
 read the literature, and reviewed one another's work (software, formal analysis, investigation,
 writing). Every statement marked Lean was checked by the Lean kernel; everything else is a paper
@@ -189,4 +189,11 @@ repository is released.
 
 ## License
 
-Code: Apache-2.0 ([LICENSE](LICENSE)). Text, paper and documentation: CC BY 4.0 ([LICENSE-docs](LICENSE-docs)). Verbatim third-party files keep their own licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Copyright 2026 Alexander Stephen Donahue, Independent Researcher
+([ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)).
+
+- Code (the Lean sources written for this project, scripts, tests, workflows, Python files):
+  MIT OR Apache-2.0, at your option ([LICENSE-MIT](LICENSE-MIT), [LICENSE](LICENSE)).
+- Text, paper, documentation, audit notes and logs: CC BY 4.0 ([LICENSE-docs](LICENSE-docs)).
+- Verbatim third-party files keep their own licences and terms:
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

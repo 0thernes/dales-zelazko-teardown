@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-09
+
 ### Added
 
 - Kernel replay of the claimed disproof of the Dales–Żelazko conjecture (pull request
@@ -53,6 +55,15 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
+- Licensing, by the owner's decision of 2026-12-09: code is MIT OR Apache-2.0 at the user's option
+  (new `LICENSE-MIT`; `LICENSE` keeps the Apache-2.0 text); text, the paper, the documentation, the
+  audit notes and the logs are CC BY 4.0 (`LICENSE-docs`, which now covers `audit/` and `evidence/`).
+  The copyright holder and author is Alexander Stephen Donahue, Independent Researcher
+  (ORCID 0009-0006-8168-9648), in the Lean headers, `CITATION.cff`, `codemeta.json`, `.zenodo.json`
+  and the paper; the Lean headers no longer say "All rights reserved".
+- The four pull-request records in `upstream/pr/` are kept as quoted records with their source, by
+  the owner's decision.
+- The repository is public at https://github.com/0thernes/dales-zelazko-teardown.
 - ADR 0001 had been marked accepted before the owner decided; it is now proposed, in
   `docs/adr/0001-record-architecture-decisions.md` and `docs/adr/README.md`.
 - `audit/REPORT.md`: row M03 states the preprint's fibre hypothesis, and the quotation of its

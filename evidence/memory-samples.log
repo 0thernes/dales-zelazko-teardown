@@ -1,245 +1,143 @@
-started 2026-12-09T03:07:35Z
-03:14:48 pid=52048 lean.exe commit=0.6GB ws=0.09GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:14:54 pid=52048 lean.exe commit=0.74GB ws=0.1GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:14:59 pid=52048 lean.exe commit=1.19GB ws=0.12GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:04 pid=52048 lean.exe commit=1.3GB ws=0.12GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:09 pid=52048 lean.exe commit=1.46GB ws=0.13GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:14 pid=52048 lean.exe commit=1.56GB ws=0.13GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:19 pid=52048 lean.exe commit=1.68GB ws=0.14GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:24 pid=52048 lean.exe commit=1.84GB ws=0.14GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:29 pid=52048 lean.exe commit=2GB ws=0.15GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:35 pid=52048 lean.exe commit=2.12GB ws=0.16GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:40 pid=52048 lean.exe commit=2.21GB ws=0.16GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:45 pid=52048 lean.exe commit=2.32GB ws=0.17GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:50 pid=52048 lean.exe commit=2.42GB ws=0.17GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:15:55 pid=52048 lean.exe commit=2.5GB ws=0.18GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:00 pid=52048 lean.exe commit=2.61GB ws=0.18GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:05 pid=52048 lean.exe commit=2.71GB ws=0.18GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:10 pid=52048 lean.exe commit=2.83GB ws=0.19GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:16 pid=52048 lean.exe commit=3.01GB ws=0.19GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:21 pid=52048 lean.exe commit=3.19GB ws=0.2GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:26 pid=52048 lean.exe commit=3.33GB ws=0.21GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:31 pid=52048 lean.exe commit=3.43GB ws=0.21GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:36 pid=52048 lean.exe commit=3.54GB ws=0.22GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:41 pid=52048 lean.exe commit=3.66GB ws=0.22GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:46 pid=52048 lean.exe commit=3.78GB ws=0.23GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:51 pid=52048 lean.exe commit=3.89GB ws=0.23GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:16:57 pid=52048 lean.exe commit=3.97GB ws=0.24GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:02 pid=52048 lean.exe commit=4.1GB ws=0.24GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:07 pid=52048 lean.exe commit=4.24GB ws=0.25GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:12 pid=52048 lean.exe commit=4.37GB ws=0.25GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:17 pid=52048 lean.exe commit=4.47GB ws=0.26GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:22 pid=52048 lean.exe commit=4.6GB ws=0.27GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:27 pid=52048 lean.exe commit=4.72GB ws=0.27GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:32 pid=52048 lean.exe commit=4.8GB ws=0.28GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:37 pid=52048 lean.exe commit=4.92GB ws=0.28GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:43 pid=52048 lean.exe commit=5.08GB ws=0.29GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:48 pid=52048 lean.exe commit=5.25GB ws=0.29GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:53 pid=52048 lean.exe commit=5.36GB ws=0.3GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:17:58 pid=52048 lean.exe commit=5.45GB ws=0.3GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:03 pid=52048 lean.exe commit=5.57GB ws=0.31GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:08 pid=52048 lean.exe commit=5.69GB ws=0.31GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:13 pid=52048 lean.exe commit=5.8GB ws=0.32GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:18 pid=52048 lean.exe commit=5.9GB ws=0.33GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:24 pid=52048 lean.exe commit=5.99GB ws=0.33GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:29 pid=52048 lean.exe commit=6.08GB ws=0.34GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:34 pid=52048 lean.exe commit=6.17GB ws=0.34GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:39 pid=52048 lean.exe commit=6.27GB ws=0.32GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:44 pid=52048 lean.exe commit=6.34GB ws=0.31GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:49 pid=52048 lean.exe commit=6.36GB ws=0.32GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:18:55 pid=52048 lean.exe commit=6.41GB ws=0.32GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:00 pid=52048 lean.exe commit=6.51GB ws=0.33GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:05 pid=52048 lean.exe commit=6.63GB ws=0.33GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:10 pid=52048 lean.exe commit=6.74GB ws=0.34GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:15 pid=52048 lean.exe commit=6.85GB ws=0.34GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:20 pid=52048 lean.exe commit=6.96GB ws=0.35GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:25 pid=52048 lean.exe commit=7.06GB ws=0.35GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:30 pid=52048 lean.exe commit=7.17GB ws=0.36GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:35 pid=52048 lean.exe commit=7.29GB ws=0.37GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:41 pid=52048 lean.exe commit=7.35GB ws=0.38GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:46 pid=52048 lean.exe commit=7.35GB ws=0.4GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:51 pid=52048 lean.exe commit=7.35GB ws=0.41GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:19:56 pid=52048 lean.exe commit=7.35GB ws=0.44GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:01 pid=52048 lean.exe commit=7.43GB ws=0.83GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:06 pid=52048 lean.exe commit=7.43GB ws=0.94GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:11 pid=52048 lean.exe commit=7.43GB ws=1.02GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:16 pid=52048 lean.exe commit=7.41GB ws=1.09GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:22 pid=52048 lean.exe commit=7.42GB ws=1.15GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:27 pid=52048 lean.exe commit=7.42GB ws=1.22GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:32 pid=52048 lean.exe commit=7.42GB ws=1.28GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:37 pid=52048 lean.exe commit=7.42GB ws=1.34GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:42 pid=52048 lean.exe commit=7.42GB ws=1.39GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:47 pid=52048 lean.exe commit=7.43GB ws=1.45GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:52 pid=52048 lean.exe commit=7.43GB ws=1.49GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:20:57 pid=52048 lean.exe commit=7.46GB ws=1.56GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:02 pid=52048 lean.exe commit=7.46GB ws=1.61GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:07 pid=52048 lean.exe commit=7.46GB ws=1.66GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:13 pid=52048 lean.exe commit=7.46GB ws=1.7GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:18 pid=52048 lean.exe commit=7.46GB ws=1.75GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:23 pid=52048 lean.exe commit=7.44GB ws=1.8GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:28 pid=52048 lean.exe commit=7.44GB ws=1.84GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:33 pid=52048 lean.exe commit=7.44GB ws=1.89GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:38 pid=52048 lean.exe commit=7.44GB ws=1.94GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:43 pid=52048 lean.exe commit=7.44GB ws=1.99GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:48 pid=52048 lean.exe commit=7.44GB ws=2.04GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:53 pid=52048 lean.exe commit=7.45GB ws=2.09GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:21:59 pid=52048 lean.exe commit=7.45GB ws=2.14GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:04 pid=52048 lean.exe commit=7.49GB ws=2.23GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:09 pid=52048 lean.exe commit=7.49GB ws=2.28GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:14 pid=52048 lean.exe commit=7.49GB ws=2.32GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:19 pid=52048 lean.exe commit=7.49GB ws=2.36GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:24 pid=52048 lean.exe commit=7.49GB ws=2.41GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:29 pid=52048 lean.exe commit=7.49GB ws=2.46GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:34 pid=52048 lean.exe commit=7.55GB ws=2.54GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:39 pid=52048 lean.exe commit=7.55GB ws=2.59GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:44 pid=52048 lean.exe commit=7.58GB ws=2.68GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:50 pid=52048 lean.exe commit=7.59GB ws=2.79GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:22:55 pid=52048 lean.exe commit=7.6GB ws=2.83GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:23:00 pid=52048 lean.exe commit=7.71GB ws=2.98GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:23:05 pid=52048 lean.exe commit=7.76GB ws=3.15GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:23:10 pid=52048 lean.exe commit=7.76GB ws=3.2GB OMAStatements\S_dales_zelazko_conjecture.lean
-03:23:20 pid=52272 lean.exe commit=6.16GB ws=0.38GB OMAStatements.lean
-03:23:25 pid=52272 lean.exe commit=7.58GB ws=2.68GB OMAStatements.lean
-03:23:31 pid=52272 lean.exe commit=7.6GB ws=2.85GB OMAStatements.lean
-03:24:48 pid=38932 lean.exe commit=5.14GB ws=0.32GB Upstream\DalesZelazkoDisproof.lean
-03:24:53 pid=38932 lean.exe commit=7.53GB ws=2.58GB Upstream\DalesZelazkoDisproof.lean
-03:24:58 pid=38932 lean.exe commit=7.6GB ws=2.85GB Upstream\DalesZelazkoDisproof.lean
-03:25:03 pid=38932 lean.exe commit=7.85GB ws=3.21GB Upstream\DalesZelazkoDisproof.lean
-03:25:08 pid=38932 lean.exe commit=8.07GB ws=3.44GB Upstream\DalesZelazkoDisproof.lean
-03:25:13 pid=38932 lean.exe commit=8.1GB ws=3.47GB Upstream\DalesZelazkoDisproof.lean
-03:25:18 pid=38932 lean.exe commit=8.19GB ws=3.53GB Upstream\DalesZelazkoDisproof.lean
-03:25:23 pid=38932 lean.exe commit=8.22GB ws=3.59GB Upstream\DalesZelazkoDisproof.lean
-03:25:29 pid=38932 lean.exe commit=8.29GB ws=3.64GB Upstream\DalesZelazkoDisproof.lean
-03:25:34 pid=38932 lean.exe commit=8.55GB ws=3.89GB Upstream\DalesZelazkoDisproof.lean
-03:25:39 pid=38932 lean.exe commit=8.77GB ws=4.09GB Upstream\DalesZelazkoDisproof.lean
-03:25:44 pid=38932 lean.exe commit=8.78GB ws=4.1GB Upstream\DalesZelazkoDisproof.lean
-03:25:49 pid=38932 lean.exe commit=8.79GB ws=4.13GB Upstream\DalesZelazkoDisproof.lean
-03:25:54 pid=38932 lean.exe commit=8.79GB ws=4.16GB Upstream\DalesZelazkoDisproof.lean
-03:25:59 pid=38932 lean.exe commit=8.79GB ws=4.19GB Upstream\DalesZelazkoDisproof.lean
-03:26:04 pid=38932 lean.exe commit=8.79GB ws=4.24GB Upstream\DalesZelazkoDisproof.lean
-03:26:10 pid=38932 lean.exe commit=8.79GB ws=4.28GB Upstream\DalesZelazkoDisproof.lean
-03:26:15 pid=38932 lean.exe commit=8.96GB ws=4.45GB Upstream\DalesZelazkoDisproof.lean
-03:26:20 pid=38932 lean.exe commit=8.93GB ws=4.42GB Upstream\DalesZelazkoDisproof.lean
-03:26:25 pid=37948 lean.exe commit=3.39GB ws=0.22GB Upstream.lean
-03:26:30 pid=37948 lean.exe commit=7.58GB ws=2.57GB Upstream.lean
-03:26:35 pid=37948 lean.exe commit=7.62GB ws=2.84GB Upstream.lean
-03:26:50 pid=43340 lean.exe commit=2.78GB ws=0.18GB Audit/Replay.lean
-03:26:56 pid=43340 lean.exe commit=6.3GB ws=0.37GB Audit/Replay.lean
-03:27:01 pid=43340 lean.exe commit=7.54GB ws=2.57GB Audit/Replay.lean
-03:27:06 pid=43340 lean.exe commit=7.61GB ws=2.84GB Audit/Replay.lean
-03:27:16 pid=45276 leanchecker.exe commit=0.05GB ws=0.05GB Upstream.DalesZelazkoDisproof
-03:27:21 pid=45276 leanchecker.exe commit=0.07GB ws=0.08GB Upstream.DalesZelazkoDisproof
-03:27:26 pid=45276 leanchecker.exe commit=0.07GB ws=0.08GB Upstream.DalesZelazkoDisproof
-03:27:31 pid=45276 leanchecker.exe commit=0.07GB ws=0.08GB Upstream.DalesZelazkoDisproof
-03:27:37 pid=45276 leanchecker.exe commit=0.07GB ws=0.08GB Upstream.DalesZelazkoDisproof
-03:27:42 pid=45276 leanchecker.exe commit=1.8GB ws=0.16GB Upstream.DalesZelazkoDisproof
-03:27:47 pid=45276 leanchecker.exe commit=5.52GB ws=0.35GB Upstream.DalesZelazkoDisproof
-03:27:52 pid=45276 leanchecker.exe commit=7.58GB ws=2.58GB Upstream.DalesZelazkoDisproof
-03:27:57 pid=45276 leanchecker.exe commit=7.57GB ws=2.59GB Upstream.DalesZelazkoDisproof
-03:28:02 pid=45276 leanchecker.exe commit=7.56GB ws=2.61GB Upstream.DalesZelazkoDisproof
-03:40:30 pid=55956 lean.exe commit=0.04GB ws=0.05GB DZTeardown\Dichotomy.lean
-03:40:35 pid=55956 lean.exe commit=0.95GB ws=0.09GB DZTeardown\Dichotomy.lean
-03:40:40 pid=55956 lean.exe commit=1.14GB ws=0.1GB DZTeardown\Dichotomy.lean
-03:40:45 pid=55956 lean.exe commit=1.28GB ws=0.1GB DZTeardown\Dichotomy.lean
-03:40:50 pid=55956 lean.exe commit=1.43GB ws=0.11GB DZTeardown\Dichotomy.lean
-03:40:55 pid=55956 lean.exe commit=1.61GB ws=0.11GB DZTeardown\Dichotomy.lean
-03:41:00 pid=55956 lean.exe commit=1.78GB ws=0.12GB DZTeardown\Dichotomy.lean
-03:41:05 pid=55956 lean.exe commit=1.89GB ws=0.12GB DZTeardown\Dichotomy.lean
-03:41:10 pid=55956 lean.exe commit=2GB ws=0.13GB DZTeardown\Dichotomy.lean
-03:41:16 pid=55956 lean.exe commit=2.09GB ws=0.14GB DZTeardown\Dichotomy.lean
-03:41:21 pid=55956 lean.exe commit=2.21GB ws=0.14GB DZTeardown\Dichotomy.lean
-03:41:26 pid=55956 lean.exe commit=2.28GB ws=0.14GB DZTeardown\Dichotomy.lean
-03:41:31 pid=55956 lean.exe commit=2.37GB ws=0.15GB DZTeardown\Dichotomy.lean
-03:41:36 pid=55956 lean.exe commit=2.49GB ws=0.16GB DZTeardown\Dichotomy.lean
-03:41:41 pid=55956 lean.exe commit=2.64GB ws=0.16GB DZTeardown\Dichotomy.lean
-03:41:46 pid=55956 lean.exe commit=2.79GB ws=0.17GB DZTeardown\Dichotomy.lean
-03:41:51 pid=55956 lean.exe commit=2.9GB ws=0.17GB DZTeardown\Dichotomy.lean
-03:41:57 pid=55956 lean.exe commit=3GB ws=0.19GB DZTeardown\Dichotomy.lean
-03:42:02 pid=55956 lean.exe commit=3.09GB ws=0.63GB DZTeardown\Dichotomy.lean
-03:42:07 pid=55956 lean.exe commit=3.06GB ws=0.72GB DZTeardown\Dichotomy.lean
-03:42:12 pid=55956 lean.exe commit=3.06GB ws=0.83GB DZTeardown\Dichotomy.lean
-03:42:17 pid=55956 lean.exe commit=3.07GB ws=0.91GB DZTeardown\Dichotomy.lean
-03:42:22 pid=55956 lean.exe commit=3.07GB ws=1.02GB DZTeardown\Dichotomy.lean
-03:42:27 pid=55956 lean.exe commit=3.09GB ws=1.13GB DZTeardown\Dichotomy.lean
-03:42:32 pid=55956 lean.exe commit=3.11GB ws=1.25GB DZTeardown\Dichotomy.lean
-03:42:38 pid=55956 lean.exe commit=3.15GB ws=1.35GB DZTeardown\Dichotomy.lean
-03:42:48 pid=32556 lean.exe commit=0.89GB ws=0.09GB DZTeardown\Corollaries.lean
-03:42:53 pid=32556 lean.exe commit=3.11GB ws=0.18GB DZTeardown\Corollaries.lean
-03:42:58 pid=32556 lean.exe commit=3.19GB ws=0.18GB DZTeardown\Corollaries.lean
-03:43:03 pid=32556 lean.exe commit=3.28GB ws=0.19GB DZTeardown\Corollaries.lean
-03:43:08 pid=32556 lean.exe commit=3.37GB ws=0.19GB DZTeardown\Corollaries.lean
-03:43:13 pid=32556 lean.exe commit=3.55GB ws=0.98GB DZTeardown\Corollaries.lean
-03:43:19 pid=32556 lean.exe commit=3.53GB ws=1.06GB DZTeardown\Corollaries.lean
-03:43:24 pid=32556 lean.exe commit=3.57GB ws=1.31GB DZTeardown\Corollaries.lean
-03:44:10 pid=40756 lean.exe commit=3.07GB ws=0.19GB DZTeardown\Counterexample.lean
-03:44:15 pid=40756 lean.exe commit=3.21GB ws=0.2GB DZTeardown\Counterexample.lean
-03:44:20 pid=40756 lean.exe commit=3.39GB ws=0.21GB DZTeardown\Counterexample.lean
-03:44:25 pid=40756 lean.exe commit=3.62GB ws=0.22GB DZTeardown\Counterexample.lean
-03:44:30 pid=40756 lean.exe commit=3.8GB ws=0.23GB DZTeardown\Counterexample.lean
-03:44:35 pid=40756 lean.exe commit=3.94GB ws=0.23GB DZTeardown\Counterexample.lean
-03:44:40 pid=40756 lean.exe commit=4.06GB ws=0.24GB DZTeardown\Counterexample.lean
-03:44:45 pid=40756 lean.exe commit=4.16GB ws=0.24GB DZTeardown\Counterexample.lean
-03:44:50 pid=40756 lean.exe commit=4.33GB ws=0.25GB DZTeardown\Counterexample.lean
-03:44:55 pid=40756 lean.exe commit=4.53GB ws=0.26GB DZTeardown\Counterexample.lean
-03:45:00 pid=40756 lean.exe commit=4.85GB ws=0.28GB DZTeardown\Counterexample.lean
-03:45:05 pid=40756 lean.exe commit=5.14GB ws=0.29GB DZTeardown\Counterexample.lean
-03:45:11 pid=40756 lean.exe commit=5.35GB ws=0.29GB DZTeardown\Counterexample.lean
-03:45:16 pid=40756 lean.exe commit=5.46GB ws=0.3GB DZTeardown\Counterexample.lean
-03:45:21 pid=40756 lean.exe commit=5.62GB ws=0.31GB DZTeardown\Counterexample.lean
-03:45:26 pid=40756 lean.exe commit=5.76GB ws=0.31GB DZTeardown\Counterexample.lean
-03:45:31 pid=40756 lean.exe commit=5.9GB ws=0.32GB DZTeardown\Counterexample.lean
-03:45:36 pid=40756 lean.exe commit=5.99GB ws=0.33GB DZTeardown\Counterexample.lean
-03:45:41 pid=40756 lean.exe commit=6.13GB ws=0.34GB DZTeardown\Counterexample.lean
-03:45:46 pid=40756 lean.exe commit=6.26GB ws=0.34GB DZTeardown\Counterexample.lean
-03:45:51 pid=40756 lean.exe commit=6.37GB ws=0.35GB DZTeardown\Counterexample.lean
-03:45:56 pid=40756 lean.exe commit=6.45GB ws=0.36GB DZTeardown\Counterexample.lean
-03:46:01 pid=40756 lean.exe commit=6.59GB ws=0.36GB DZTeardown\Counterexample.lean
-03:46:06 pid=40756 lean.exe commit=6.71GB ws=0.37GB DZTeardown\Counterexample.lean
-03:46:12 pid=40756 lean.exe commit=6.84GB ws=0.38GB DZTeardown\Counterexample.lean
-03:46:17 pid=40756 lean.exe commit=6.99GB ws=0.38GB DZTeardown\Counterexample.lean
-03:46:22 pid=40756 lean.exe commit=7.12GB ws=0.39GB DZTeardown\Counterexample.lean
-03:46:27 pid=40756 lean.exe commit=7.24GB ws=0.4GB DZTeardown\Counterexample.lean
-03:46:32 pid=40756 lean.exe commit=7.36GB ws=0.41GB DZTeardown\Counterexample.lean
-03:46:37 pid=40756 lean.exe commit=7.45GB ws=1.27GB DZTeardown\Counterexample.lean
-03:46:42 pid=40756 lean.exe commit=7.45GB ws=1.35GB DZTeardown\Counterexample.lean
-03:46:47 pid=40756 lean.exe commit=7.45GB ws=1.43GB DZTeardown\Counterexample.lean
-03:46:52 pid=40756 lean.exe commit=7.45GB ws=1.51GB DZTeardown\Counterexample.lean
-03:46:57 pid=40756 lean.exe commit=7.48GB ws=1.63GB DZTeardown\Counterexample.lean
-03:47:02 pid=40756 lean.exe commit=7.48GB ws=1.72GB DZTeardown\Counterexample.lean
-03:47:07 pid=40756 lean.exe commit=7.48GB ws=1.78GB DZTeardown\Counterexample.lean
-03:47:12 pid=40756 lean.exe commit=7.46GB ws=1.85GB DZTeardown\Counterexample.lean
-03:47:18 pid=40756 lean.exe commit=7.46GB ws=1.91GB DZTeardown\Counterexample.lean
-03:47:23 pid=40756 lean.exe commit=7.47GB ws=2GB DZTeardown\Counterexample.lean
-03:47:28 pid=40756 lean.exe commit=7.47GB ws=2.06GB DZTeardown\Counterexample.lean
-03:47:33 pid=40756 lean.exe commit=7.47GB ws=2.12GB DZTeardown\Counterexample.lean
-03:47:38 pid=40756 lean.exe commit=7.52GB ws=2.39GB DZTeardown\Counterexample.lean
-03:47:43 pid=40756 lean.exe commit=7.55GB ws=2.56GB DZTeardown\Counterexample.lean
-03:47:48 pid=40756 lean.exe commit=7.62GB ws=2.83GB DZTeardown\Counterexample.lean
-03:47:53 pid=40756 lean.exe commit=7.8GB ws=3.31GB DZTeardown\Counterexample.lean
-03:48:03 pid=34692 lean.exe commit=5.02GB ws=0.28GB DZTeardown\CounterexampleExtras.lean
-03:48:08 pid=34692 lean.exe commit=7.61GB ws=2.76GB DZTeardown\CounterexampleExtras.lean
-03:48:13 pid=34692 lean.exe commit=7.77GB ws=3.07GB DZTeardown\CounterexampleExtras.lean
-03:48:24 pid=10800 lean.exe commit=0.39GB ws=0.08GB DZTeardown.lean
-03:48:29 pid=10800 lean.exe commit=7.58GB ws=2.57GB DZTeardown.lean
-03:48:34 pid=10800 lean.exe commit=7.62GB ws=2.83GB DZTeardown.lean
-03:48:44 pid=27956 lean.exe commit=3.56GB ws=0.2GB Audit/Axioms.lean
-03:48:49 pid=27956 lean.exe commit=7.47GB ws=1.83GB Audit/Axioms.lean
-03:48:54 pid=27956 lean.exe commit=7.62GB ws=2.82GB Audit/Axioms.lean
-03:49:04 pid=54328 lean.exe commit=3.54GB ws=0.2GB Audit/AxiomsExtras.lean
-03:49:09 pid=54328 lean.exe commit=7.53GB ws=2.52GB Audit/AxiomsExtras.lean
-03:49:14 pid=54328 lean.exe commit=7.61GB ws=2.82GB Audit/AxiomsExtras.lean
-ended 2026-12-09T03:49:25Z
+started 2026-12-09T05:09:12Z
+05:12:00 pid=71988 lean.exe commit=0.48GB ws=0.09GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:05 pid=71988 lean.exe commit=0.7GB ws=0.1GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:10 pid=71988 lean.exe commit=1.2GB ws=0.12GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:15 pid=71988 lean.exe commit=1.42GB ws=0.13GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:20 pid=71988 lean.exe commit=1.59GB ws=0.13GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:25 pid=71988 lean.exe commit=1.78GB ws=0.14GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:30 pid=71988 lean.exe commit=1.99GB ws=0.15GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:35 pid=71988 lean.exe commit=2.14GB ws=0.16GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:41 pid=71988 lean.exe commit=2.26GB ws=0.16GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:46 pid=71988 lean.exe commit=2.39GB ws=0.17GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:51 pid=71988 lean.exe commit=2.53GB ws=0.18GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:12:56 pid=71988 lean.exe commit=2.71GB ws=0.19GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:01 pid=71988 lean.exe commit=2.9GB ws=0.19GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:06 pid=71988 lean.exe commit=3.1GB ws=0.2GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:11 pid=71988 lean.exe commit=3.3GB ws=0.21GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:16 pid=71988 lean.exe commit=3.43GB ws=0.21GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:21 pid=71988 lean.exe commit=3.56GB ws=0.22GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:26 pid=71988 lean.exe commit=3.71GB ws=0.22GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:31 pid=71988 lean.exe commit=3.85GB ws=0.23GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:36 pid=71988 lean.exe commit=3.96GB ws=0.24GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:42 pid=71988 lean.exe commit=4.1GB ws=0.25GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:47 pid=71988 lean.exe commit=4.28GB ws=0.25GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:52 pid=71988 lean.exe commit=4.42GB ws=0.26GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:13:57 pid=71988 lean.exe commit=4.56GB ws=0.27GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:02 pid=71988 lean.exe commit=4.73GB ws=0.27GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:07 pid=71988 lean.exe commit=4.85GB ws=0.28GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:12 pid=71988 lean.exe commit=5.06GB ws=0.29GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:17 pid=71988 lean.exe commit=5.32GB ws=0.3GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:22 pid=71988 lean.exe commit=5.47GB ws=0.3GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:27 pid=71988 lean.exe commit=5.66GB ws=0.31GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:32 pid=71988 lean.exe commit=5.84GB ws=0.32GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:38 pid=71988 lean.exe commit=5.98GB ws=0.33GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:43 pid=71988 lean.exe commit=6.14GB ws=0.34GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:48 pid=71988 lean.exe commit=6.32GB ws=0.35GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:53 pid=71988 lean.exe commit=6.43GB ws=0.36GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:14:58 pid=71988 lean.exe commit=6.62GB ws=0.37GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:03 pid=71988 lean.exe commit=6.78GB ws=0.38GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:08 pid=71988 lean.exe commit=6.97GB ws=0.39GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:13 pid=71988 lean.exe commit=7.13GB ws=0.4GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:18 pid=71988 lean.exe commit=7.31GB ws=0.41GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:23 pid=71988 lean.exe commit=7.35GB ws=0.45GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:28 pid=71988 lean.exe commit=7.43GB ws=0.83GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:34 pid=71988 lean.exe commit=7.43GB ws=0.99GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:39 pid=71988 lean.exe commit=7.41GB ws=1.08GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:44 pid=71988 lean.exe commit=7.42GB ws=1.17GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:49 pid=71988 lean.exe commit=7.42GB ws=1.24GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:54 pid=71988 lean.exe commit=7.42GB ws=1.33GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:15:59 pid=71988 lean.exe commit=7.42GB ws=1.4GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:04 pid=71988 lean.exe commit=7.43GB ws=1.47GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:09 pid=71988 lean.exe commit=7.43GB ws=1.53GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:14 pid=71988 lean.exe commit=7.46GB ws=1.61GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:19 pid=71988 lean.exe commit=7.46GB ws=1.68GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:24 pid=71988 lean.exe commit=7.46GB ws=1.74GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:29 pid=71988 lean.exe commit=7.44GB ws=1.81GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:35 pid=71988 lean.exe commit=7.44GB ws=1.88GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:40 pid=71988 lean.exe commit=7.44GB ws=1.95GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:45 pid=71988 lean.exe commit=7.44GB ws=2.03GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:50 pid=71988 lean.exe commit=7.44GB ws=2.09GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:16:55 pid=71988 lean.exe commit=7.45GB ws=2.16GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:17:00 pid=71988 lean.exe commit=7.49GB ws=2.29GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:17:05 pid=71988 lean.exe commit=7.49GB ws=2.43GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:17:10 pid=71988 lean.exe commit=7.53GB ws=2.56GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:17:15 pid=71988 lean.exe commit=7.58GB ws=2.74GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:17:20 pid=71988 lean.exe commit=7.59GB ws=2.82GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:17:25 pid=71988 lean.exe commit=7.77GB ws=3.1GB repo=this OMAStatements\S_dales_zelazko_conjecture.lean
+05:17:31 pid=73120 lean.exe commit=5.93GB ws=0.32GB repo=this OMAStatements.lean
+05:17:36 pid=73120 lean.exe commit=7.59GB ws=2.8GB repo=this OMAStatements.lean
+05:17:41 pid=73120 lean.exe commit=7.76GB ws=3.1GB repo=unknown (no module name in the command line)
+05:17:56 pid=67644 lean.exe commit=1.95GB ws=0.15GB repo=this Upstream\DalesZelazkoDisproof.lean
+05:18:01 pid=67644 lean.exe commit=7.46GB ws=1.78GB repo=this Upstream\DalesZelazkoDisproof.lean
+05:18:06 pid=67644 lean.exe commit=7.59GB ws=2.82GB repo=this Upstream\DalesZelazkoDisproof.lean
+05:18:11 pid=67644 lean.exe commit=7.88GB ws=3.24GB repo=this Upstream\DalesZelazkoDisproof.lean
+05:18:16 pid=67644 lean.exe commit=8.09GB ws=3.47GB repo=this Upstream\DalesZelazkoDisproof.lean
+05:18:21 pid=67644 lean.exe commit=8.18GB ws=3.55GB repo=this Upstream\DalesZelazkoDisproof.lean
+05:18:27 pid=67644 lean.exe commit=8.27GB ws=3.64GB repo=this Upstream\DalesZelazkoDisproof.lean
+05:18:32 pid=67644 lean.exe commit=8.5GB ws=3.86GB repo=this Upstream\DalesZelazkoDisproof.lean
+05:18:37 pid=67644 lean.exe commit=8.88GB ws=4.11GB repo=this Upstream\DalesZelazkoDisproof.lean
+05:18:42 pid=67644 lean.exe commit=8.94GB ws=4.48GB repo=this Upstream\DalesZelazkoDisproof.lean
+05:18:52 pid=73812 lean.exe commit=7.58GB ws=2.55GB repo=this Upstream.lean
+05:18:57 pid=73812 lean.exe commit=7.62GB ws=2.83GB repo=this Upstream.lean
+05:19:08 pid=69104 lean.exe commit=4.58GB ws=0.25GB repo=unknown Audit/Replay.lean
+05:19:13 pid=69104 lean.exe commit=7.54GB ws=2.56GB repo=unknown Audit/Replay.lean
+05:19:18 pid=69104 lean.exe commit=7.61GB ws=2.84GB repo=unknown Audit/Replay.lean
+05:19:23 pid=67512 leanchecker.exe commit=0.04GB ws=0.04GB repo=unknown Upstream.DalesZelazkoDisproof
+05:19:28 pid=67512 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown Upstream.DalesZelazkoDisproof
+05:19:33 pid=67512 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown Upstream.DalesZelazkoDisproof
+05:19:38 pid=67512 leanchecker.exe commit=3.91GB ws=0.25GB repo=unknown Upstream.DalesZelazkoDisproof
+05:19:43 pid=67512 leanchecker.exe commit=7.59GB ws=2.59GB repo=unknown Upstream.DalesZelazkoDisproof
+05:19:48 pid=67512 leanchecker.exe commit=7.59GB ws=2.62GB repo=unknown Upstream.DalesZelazkoDisproof
+05:34:04 pid=71888 lean.exe commit=3.12GB ws=1.29GB repo=this DZTeardown\Dichotomy.lean
+05:34:14 pid=31580 lean.exe commit=3.58GB ws=1.3GB repo=this DZTeardown\Corollaries.lean
+05:34:19 pid=31580 lean.exe commit=3.73GB ws=1.67GB repo=this DZTeardown\Corollaries.lean
+05:34:29 pid=57148 lean.exe commit=7.45GB ws=1.09GB repo=this DZTeardown\Counterexample.lean
+05:34:34 pid=57148 lean.exe commit=7.62GB ws=2.82GB repo=this DZTeardown\Counterexample.lean
+05:34:39 pid=57148 lean.exe commit=3.25GB ws=1.35GB repo=unknown (no module name in the command line)
+05:34:50 pid=56044 lean.exe commit=7.49GB ws=1.93GB repo=this DZTeardown\CounterexampleExtras.lean
+05:34:55 pid=56044 lean.exe commit=7.62GB ws=2.82GB repo=this DZTeardown\CounterexampleExtras.lean
+05:35:00 pid=56044 lean.exe commit=7.87GB ws=3.3GB repo=this DZTeardown\CounterexampleExtras.lean
+05:35:10 pid=62548 lean.exe commit=7.45GB ws=1.26GB repo=this DZTeardown.lean
+05:35:15 pid=62548 lean.exe commit=7.62GB ws=2.82GB repo=this DZTeardown.lean
+05:35:25 pid=70324 lean.exe commit=3.2GB ws=0.19GB repo=unknown Audit/Axioms.lean
+05:35:30 pid=70324 lean.exe commit=7.56GB ws=2.55GB repo=unknown Audit/Axioms.lean
+05:35:35 pid=70324 lean.exe commit=7.62GB ws=2.83GB repo=unknown Audit/Axioms.lean
+05:35:46 pid=74924 lean.exe commit=5.33GB ws=0.28GB repo=unknown Audit/AxiomsExtras.lean
+05:35:51 pid=74924 lean.exe commit=7.55GB ws=2.56GB repo=unknown Audit/AxiomsExtras.lean
+05:35:56 pid=74924 lean.exe commit=7.62GB ws=2.84GB repo=unknown Audit/AxiomsExtras.lean
+05:36:01 pid=70604 leanchecker.exe commit=0.04GB ws=0.04GB repo=unknown DZTeardown.Dichotomy
+05:36:06 pid=70604 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown DZTeardown.Dichotomy
+05:36:11 pid=70604 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown DZTeardown.Dichotomy
+05:36:16 pid=70604 leanchecker.exe commit=1.82GB ws=0.15GB repo=unknown DZTeardown.Dichotomy
+05:36:21 pid=74604 leanchecker.exe commit=0.05GB ws=0.06GB repo=unknown DZTeardown.Corollaries
+05:36:26 pid=74604 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown DZTeardown.Corollaries
+05:36:31 pid=74604 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown DZTeardown.Corollaries
+05:36:36 pid=74604 leanchecker.exe commit=1.64GB ws=0.61GB repo=unknown DZTeardown.Corollaries
+05:36:41 pid=75512 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown DZTeardown.Counterexample
+05:36:46 pid=75512 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown DZTeardown.Counterexample
+05:36:52 pid=75512 leanchecker.exe commit=0.42GB ws=0.1GB repo=unknown DZTeardown.Counterexample
+05:36:57 pid=75512 leanchecker.exe commit=6.4GB ws=0.37GB repo=unknown DZTeardown.Counterexample
+05:37:07 pid=74252 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown DZTeardown.CounterexampleExtras
+05:37:12 pid=74252 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown DZTeardown.CounterexampleExtras
+05:37:17 pid=74252 leanchecker.exe commit=0.07GB ws=0.08GB repo=unknown DZTeardown.CounterexampleExtras
+05:37:22 pid=74252 leanchecker.exe commit=4.8GB ws=0.29GB repo=unknown DZTeardown.CounterexampleExtras
+ended 2026-12-09T05:37:32Z
 peak commit per process and file:
-  leanchecker.exe Upstream.DalesZelazkoDisproof : 7.58 GB
-  lean.exe OMAStatements.lean : 7.6 GB
-  lean.exe Upstream\DalesZelazkoDisproof.lean : 8.96 GB
-  lean.exe DZTeardown\Counterexample.lean : 7.8 GB
-  lean.exe Audit/Axioms.lean : 7.62 GB
-  lean.exe DZTeardown\CounterexampleExtras.lean : 7.77 GB
-  lean.exe DZTeardown.lean : 7.62 GB
-  lean.exe Audit/Replay.lean : 7.61 GB
-  lean.exe OMAStatements\S_dales_zelazko_conjecture.lean : 7.76 GB
-  lean.exe Audit/AxiomsExtras.lean : 7.61 GB
-  lean.exe DZTeardown\Corollaries.lean : 3.57 GB
-  lean.exe DZTeardown\Dichotomy.lean : 3.15 GB
-  lean.exe Upstream.lean : 7.62 GB
+  lean.exe repo=unknown Audit/Replay.lean : 7.61 GB
+  lean.exe repo=this DZTeardown.lean : 7.62 GB
+  lean.exe repo=this DZTeardown\Counterexample.lean : 7.62 GB
+  leanchecker.exe repo=unknown DZTeardown.Dichotomy : 1.82 GB
+  lean.exe repo=this OMAStatements\S_dales_zelazko_conjecture.lean : 7.77 GB
+  lean.exe repo=this OMAStatements.lean : 7.59 GB
+  lean.exe repo=unknown Audit/Axioms.lean : 7.62 GB
+  lean.exe repo=this Upstream\DalesZelazkoDisproof.lean : 8.94 GB
+  lean.exe repo=this DZTeardown\Dichotomy.lean : 3.12 GB
+  lean.exe repo=this DZTeardown\Corollaries.lean : 3.73 GB
+  leanchecker.exe repo=unknown DZTeardown.CounterexampleExtras : 4.8 GB
+  leanchecker.exe repo=unknown Upstream.DalesZelazkoDisproof : 7.59 GB
+  leanchecker.exe repo=unknown DZTeardown.Corollaries : 1.64 GB
+  lean.exe repo=this DZTeardown\CounterexampleExtras.lean : 7.87 GB
+  lean.exe repo=unknown (no module name in the command line) : 7.76 GB
+  lean.exe repo=unknown Audit/AxiomsExtras.lean : 7.62 GB
+  lean.exe repo=this Upstream.lean : 7.62 GB
+  leanchecker.exe repo=unknown DZTeardown.Counterexample : 6.4 GB

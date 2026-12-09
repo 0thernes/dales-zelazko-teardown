@@ -1,23 +1,34 @@
-negative tests of scripts/check_axioms.sh, run 2026-12-09T03:28:04Z
-sha256 scripts/check_axioms.sh: d7c7d9f6aad44786af536ff47c1f6b8037f52c5c3fa352a375b83259d2903402
-sha256 scripts/negative-tests.sh: 3fbd9fc1bbef21d73b3a88a0fba9c6ebf2ecccf424deabb73b9c869e335cdca3
+negative tests of scripts/check_axioms.sh, run 2026-12-09T07:35:00Z
+sha256 scripts/check_axioms.sh: fc5b0f00623ef018dfcc523d9bfc75ef8c0dec5c0e97072462c7180ff35b103d
+sha256 scripts/negative-tests.sh: 224426c4dbde56e14ca4772649cdb311520bf06ba2972b9370ca41d0f2bc194a
 sha256 tests/check_axioms/Bad.lean.txt: 56c62b7c00a0951fecb2e1916a2e5ae3dcabda5aee96dfadabd49fa9775d5d5a
 sha256 tests/check_axioms/Cheat.lean.txt: bd1161aa62fb8f7ed72a5624a548aff30098a6159f7178659ee154f66464c7a2
-sha256 tests/check_axioms/Ok.lean.txt: 6eedc28d56319ce1fed04bae13b38be9a81983c5d69e3afc47c195215e62861a
+sha256 tests/check_axioms/Names.lean.txt: 85b2837b7815bd0ca6713623bc5f4d80f4c90b26340ca663273ea8bf13573a08
+sha256 tests/check_axioms/Ok.lean.txt: 60ad7435db06b8171f42b302fe83d69b3f13eda9daeb6910051af811c16f9417
+sha256 tests/check_axioms/Skip.lean.txt: d494f97fe8be4bfb2d406a2733be083536ee6e2fca773c1bc34c61e9f29748fd
+sha256 tests/check_axioms/Spell.lean.txt: 14885c19c66678977bc45fb1b7d27136f962cd9da6b2e1c40576fa78616d6f49
+sha256 tests/check_axioms/bracket-name.log: 48af6023119ea6da6778493f409707c333eed850c0e81150b1cd20882462c179
 sha256 tests/check_axioms/empty.log: 1b7d55abf9b69a586284e75b8ef46a14dfdf425e62ed86b74f1a4d19be97340f
+sha256 tests/check_axioms/error-line.log: 5342419ecf7ade07aef0ffee4211886bf0a64acbd19e82301a9d23d1ccff5e6e
+sha256 tests/check_axioms/extra-report.log: c58932f15cafa36eebeadb0bdb2843cbc77f3c293a083ce3ffae44e977612104
 sha256 tests/check_axioms/good.log: 05a987782749d64706bb01fcee1a95502d3267dd60ad2a2b747a7730b1452656
+sha256 tests/check_axioms/missing-report.log: b3ad83cfac94e6589c65bc26dc13b60cccebf59b753d87b0e4eaa147a2d97aea
+sha256 tests/check_axioms/names-ok.log: 9c11863874735b20132fa36511b71236f53540276abc0818c34ce9c8c8e463e7
+sha256 tests/check_axioms/report-in-list.log: 2c128aaf6215077a3c1611ddd99fc20cfde22f0a5815028dc8c9fc983a8589ec
 sha256 tests/check_axioms/sorry.log: b638a981eaf5f4f21553dec1834ad654f259ce6077b149c0718aac0750d80b00
+sha256 tests/check_axioms/unterminated.log: ccbd512a1296ca64d1bbf41478eae34d0477525e07baec16af51c72aaab34274
 sha256 tests/check_axioms/wrapped-extra.log: 4b941fe4cb856ba0073b8d5514ae8efb5c9b022c66f9b48d794ab766703ae248
 
 === input: good.log ===
 info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext, Classical.choice, Quot.sound]
 --- output ---
 == axiom reports in <tmp>/good.log (allowed: propext, Classical.choice, Quot.sound)
-ok    Audit/X.lean:1:0: 'Foo.bar': [propext, Classical.choice, Quot.sound]
+note  the log names no Audit file: the reported names are not compared with a list
+ok    Foo.bar: [propext, Classical.choice, Quot.sound]
 reports checked: 1; failures: 0
-== forbidden tokens in our own Lean sources
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
 note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
-files scanned: 1; hits in code: 0; hits only inside comments: 1
+files scanned: 2; hits in code: 0; hits only inside comments: 1
 RESULT: PASS
 as expected: good.log (exit 0)
 
@@ -25,11 +36,12 @@ as expected: good.log (exit 0)
 info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext, sorryAx, Classical.choice]
 --- output ---
 == axiom reports in <tmp>/sorry.log (allowed: propext, Classical.choice, Quot.sound)
-FAIL  Audit/X.lean:1:0: 'Foo.bar' depends on unapproved axioms: sorryAx
+note  the log names no Audit file: the reported names are not compared with a list
+FAIL  Foo.bar depends on unapproved axioms: sorryAx
 reports checked: 1; failures: 1
-== forbidden tokens in our own Lean sources
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
 note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
-files scanned: 1; hits in code: 0; hits only inside comments: 1
+files scanned: 2; hits in code: 0; hits only inside comments: 1
 RESULT: FAIL
 as expected: sorry.log (exit 1)
 
@@ -39,11 +51,12 @@ info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext,
   Quot.sound, Foo.myAxiom]
 --- output ---
 == axiom reports in <tmp>/wrapped-extra.log (allowed: propext, Classical.choice, Quot.sound)
-FAIL  Audit/X.lean:1:0: 'Foo.bar' depends on unapproved axioms: Foo.myAxiom
+note  the log names no Audit file: the reported names are not compared with a list
+FAIL  Foo.bar depends on unapproved axioms: Foo.myAxiom
 reports checked: 1; failures: 1
-== forbidden tokens in our own Lean sources
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
 note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
-files scanned: 1; hits in code: 0; hits only inside comments: 1
+files scanned: 2; hits in code: 0; hits only inside comments: 1
 RESULT: FAIL
 as expected: wrapped-extra.log (exit 1)
 
@@ -51,15 +64,129 @@ as expected: wrapped-extra.log (exit 1)
 build finished, nothing printed
 --- output ---
 == axiom reports in <tmp>/empty.log (allowed: propext, Classical.choice, Quot.sound)
+note  the log names no Audit file: the reported names are not compared with a list
 FAIL  no #print axioms report found
 reports checked: 0; failures: 1
-== forbidden tokens in our own Lean sources
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
 note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
-files scanned: 1; hits in code: 0; hits only inside comments: 1
+files scanned: 2; hits in code: 0; hits only inside comments: 1
 RESULT: FAIL
 as expected: empty.log (exit 1)
 
-=== forbidden-token scan with planted 'sorry' and 'axiom' ===
+=== input: unterminated.log ===
+'Foo.bar' depends on axioms: [propext,
+  Classical.choice,
+--- output ---
+== axiom reports in <tmp>/unterminated.log (allowed: propext, Classical.choice, Quot.sound)
+note  the log names no Audit file: the reported names are not compared with a list
+FAIL  unterminated axiom list: 'Foo.bar' depends on axioms: [propext,   Classical.choice,
+FAIL  no #print axioms report found
+reports checked: 0; failures: 2
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: unterminated.log (exit 1)
+
+=== input: bracket-name.log ===
+'Foo.«a]b»' depends on axioms: [propext,
+  Classical.choice,
+  sorryAx]
+--- output ---
+== axiom reports in <tmp>/bracket-name.log (allowed: propext, Classical.choice, Quot.sound)
+note  the log names no Audit file: the reported names are not compared with a list
+FAIL  Foo.«a]b» depends on unapproved axioms: sorryAx
+reports checked: 1; failures: 1
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: bracket-name.log (exit 1)
+
+=== input: report-in-list.log ===
+'Foo.a' depends on axioms: [propext,
+'Foo.b' depends on axioms: [propext]
+--- output ---
+== axiom reports in <tmp>/report-in-list.log (allowed: propext, Classical.choice, Quot.sound)
+note  the log names no Audit file: the reported names are not compared with a list
+FAIL  unterminated axiom list (a new report starts): 'Foo.a' depends on axioms: [propext,
+ok    Foo.b: [propext]
+reports checked: 1; failures: 1
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: report-in-list.log (exit 1)
+
+=== input: names-ok.log ===
+== lake env lean Audit/Names.lean ==
+info: Audit/Names.lean:2:0: 'Planted.foo' depends on axioms: [propext]
+'Bar.baz' does not depend on any axioms
+--- output ---
+== axiom reports in <tmp>/names-ok.log (allowed: propext, Classical.choice, Quot.sound)
+expected reports (from the #print axioms lines of the Audit files named in the log): 2
+ok    Planted.foo: [propext]
+ok    'Bar.baz' does not depend on any axioms
+reports checked: 2; failures: 0
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: PASS
+as expected: names-ok.log (exit 0)
+
+=== input: missing-report.log ===
+== lake env lean Audit/Names.lean ==
+'Planted.foo' depends on axioms: [propext]
+--- output ---
+== axiom reports in <tmp>/missing-report.log (allowed: propext, Classical.choice, Quot.sound)
+expected reports (from the #print axioms lines of the Audit files named in the log): 2
+ok    Planted.foo: [propext]
+FAIL  no report for Bar.baz, although an Audit file named in the log asks for one
+reports checked: 1; failures: 1
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: missing-report.log (exit 1)
+
+=== input: extra-report.log ===
+== lake env lean Audit/Names.lean ==
+'Planted.foo' depends on axioms: [propext]
+'Bar.baz' does not depend on any axioms
+'Planted.qux' does not depend on any axioms
+--- output ---
+== axiom reports in <tmp>/extra-report.log (allowed: propext, Classical.choice, Quot.sound)
+expected reports (from the #print axioms lines of the Audit files named in the log): 2
+ok    Planted.foo: [propext]
+ok    'Bar.baz' does not depend on any axioms
+FAIL  report for Planted.qux, which no #print axioms line of the Audit files named in the log asks for
+ok    'Planted.qux' does not depend on any axioms
+reports checked: 3; failures: 1
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: extra-report.log (exit 1)
+
+=== input: error-line.log ===
+== lake env lean Audit/Names.lean ==
+'Planted.foo' depends on axioms: [propext]
+'Bar.baz' does not depend on any axioms
+Audit/Names.lean:4:0: error: unknown constant 'Planted.gone'
+--- output ---
+== axiom reports in <tmp>/error-line.log (allowed: propext, Classical.choice, Quot.sound)
+expected reports (from the #print axioms lines of the Audit files named in the log): 2
+ok    Planted.foo: [propext]
+ok    'Bar.baz' does not depend on any axioms
+FAIL  error line: Audit/Names.lean:4:0: error: unknown constant 'Planted.gone'
+reports checked: 2; failures: 1
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 2; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: error-line.log (exit 1)
+
+=== forbidden-token scan with planted 'sorry', 'axiom', 'set_option' and other spellings ===
 --- lean/DZTeardown/Bad.lean
 -- a comment that mentions sorry is fine
 theorem bad : False := by
@@ -67,23 +194,58 @@ theorem bad : False := by
 --- lean/Audit/Cheat.lean
 /- block comment: axiom foo : False -/
 axiom cheat : False
+--- lean/DZTeardown/Skip.lean
+-- set_option in a comment is fine
+set_option debug.skipKernelTC true in
+theorem skipped : True := trivial
+--- lean/DZTeardown/Spell.lean
+-- spellings of forbidden constructs that the scan must flag (copied by scripts/negative-tests.sh)
+open Classical in axiom a2 : False
+theorem t0 : True := trivial axiom a4 : False
+@[simp, foo (x := [1])] axiom a6 : False
+theorem t1 : False := sorryAx False false
+attribute [extern "lean_x"] bar
+example : 2 + 2 = 4 := by decide +native
+set_option maxRecDepth 100 in
 --- lean/DZTeardown/Ok.lean
 theorem ok : True := trivial  -- native_decide only in a comment
+set_option pp.funBinderTypes true  -- a pretty-printer option: not flagged
 --- output ---
 == axiom reports in <tmp>/good.log (allowed: propext, Classical.choice, Quot.sound)
-ok    Audit/X.lean:1:0: 'Foo.bar': [propext, Classical.choice, Quot.sound]
+note  the log names no Audit file: the reported names are not compared with a list
+ok    Foo.bar: [propext, Classical.choice, Quot.sound]
 reports checked: 1; failures: 0
-== forbidden tokens in our own Lean sources
+== forbidden tokens in our own Lean sources and lean/lakefile.toml
+note  lean/Audit/Cheat.lean:1: (inside a comment, not counted) /- block comment: axiom foo : False -/
 FAIL  lean/Audit/Cheat.lean:2: axiom cheat : False
 note  lean/DZTeardown/Bad.lean:1: (inside a comment, not counted) -- a comment that mentions sorry is fine
 FAIL  lean/DZTeardown/Bad.lean:3:   sorry
 note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
-files scanned: 3; hits in code: 2; hits only inside comments: 2
+note  lean/DZTeardown/Skip.lean:1: (inside a comment, not counted) -- set_option in a comment is fine
+FAIL  lean/DZTeardown/Skip.lean:2: set_option debug.skipKernelTC true in
+FAIL  lean/DZTeardown/Spell.lean:2: open Classical in axiom a2 : False
+FAIL  lean/DZTeardown/Spell.lean:3: theorem t0 : True := trivial axiom a4 : False
+FAIL  lean/DZTeardown/Spell.lean:4: @[simp, foo (x := [1])] axiom a6 : False
+FAIL  lean/DZTeardown/Spell.lean:5: theorem t1 : False := sorryAx False false
+FAIL  lean/DZTeardown/Spell.lean:6: attribute [extern "lean_x"] bar
+FAIL  lean/DZTeardown/Spell.lean:7: example : 2 + 2 = 4 := by decide +native
+FAIL  lean/DZTeardown/Spell.lean:8: set_option maxRecDepth 100 in
+files scanned: 5; hits in code: 10; hits only inside comments: 4
 RESULT: FAIL
 as expected: planted sources (exit 1)
 as expected: reported 'FAIL  lean/Audit/Cheat.lean:2:'
 as expected: reported 'FAIL  lean/DZTeardown/Bad.lean:3:'
+as expected: reported 'FAIL  lean/DZTeardown/Skip.lean:2:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:2:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:3:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:4:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:5:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:6:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:7:'
+as expected: reported 'FAIL  lean/DZTeardown/Spell.lean:8:'
 as expected: not reported: 'FAIL  lean/DZTeardown/Bad.lean:1:'
+as expected: not reported: 'FAIL  lean/DZTeardown/Skip.lean:1:'
+as expected: not reported: 'FAIL  lean/DZTeardown/Spell.lean:1:'
 as expected: not reported: 'FAIL  lean/DZTeardown/Ok.lean'
 
-NEGATIVE TESTS: PASS (9 of 9 checks as expected)
+NEGATIVE TESTS: PASS (26 of 26 checks as expected)
