@@ -1,4 +1,4 @@
-"""Finite models of graded Hilbert data, for falsification tests of the paper's claims.
+"""Finite models of graded Hilbert data, for numerical consistency checks of the paper's claims.
 
 A graded Hilbert datum (paper, Section 5) is a family of subspaces H_n of V_n = (C^2)^{(x) n}
 with H_0 = C and H_{m+n} contained in H_m (x) H_n.  This module builds such families from a

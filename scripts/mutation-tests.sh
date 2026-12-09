@@ -20,7 +20,8 @@ say() { printf '%s\n' "$*" | tee -a "$LOG"; }
 # Everything the tests read, copied with relative paths (no absolute path reaches the log).
 FILES=(scripts/replay.sh scripts/check_axioms.sh scripts/check_statements.sh scripts/negative-tests.sh scripts/dev.sh
        tests experiments evidence/axioms.log
-       requirements.txt evidence/upstream.sha256 lean/lean-toolchain lean/lake-manifest.json
+       requirements.txt evidence/upstream.sha256 lean/lean-toolchain lean/lake-manifest.json lean/lakefile.toml
+       lean/OMAStatements.lean lean/Upstream.lean
        lean/Upstream/DalesZelazkoDisproof.lean lean/OMAStatements/S_dales_zelazko_conjecture.lean
        lean/DZTeardown.lean lean/DZTeardown lean/Audit)
 
@@ -35,10 +36,14 @@ sha256sum scripts/replay.sh scripts/check_axioms.sh scripts/check_statements.sh 
   experiments/graded_models.py | tee -a "$LOG"
 say ""
 
-# fresh_copy NAME: a new copy of FILES in $TMP/NAME.
+# fresh_copy NAME: a new copy of FILES in $TMP/NAME. Both sides of the tar pipe are checked: a missing entry in FILES
+# makes the archiving side fail while the extracting side still succeeds.
 fresh_copy() {
-  mkdir -p "$TMP/$1" && tar cf - --exclude=__pycache__ "${FILES[@]}" | (cd "$TMP/$1" && tar xf -) \
-    || { echo "mutation-tests: cannot copy the files" >&2; exit 2; }
+  local s
+  mkdir -p "$TMP/$1" || exit 2
+  tar cf - --exclude=__pycache__ "${FILES[@]}" | (cd "$TMP/$1" && tar xf -)
+  s=("${PIPESTATUS[@]}")
+  [ "${s[0]}" -eq 0 ] && [ "${s[1]}" -eq 0 ] || { echo "mutation-tests: cannot copy the files" >&2; exit 2; }
 }
 
 # mutate DIR FILE SED-EXPRESSION: apply the expression (extended regular expressions) to DIR/FILE. Returns 1 if the
@@ -124,14 +129,14 @@ mutant S2 scripts/replay.sh 's/if \[ "\$hash_ok" -ne 1 \]; then/if false; then/'
   t_replay "" "replay.sh ignores a hash mismatch"
 mutant S3 scripts/replay.sh 's/ \|\| finish$//' \
   t_replay "" "replay.sh runs the guards and leanchecker after a failed build"
-mutant S4 scripts/check_axioms.sh 's/allowed\["Quot\.sound"\] = 1 \}/allowed["Quot.sound"] = 1; allowed["sorryAx"] = 1 }/' \
+mutant S4 scripts/check_axioms.sh 's/allowed\["Quot\.sound"\] = 1$/allowed["Quot.sound"] = 1; allowed["sorryAx"] = 1/' \
   t_negative "" "check_axioms.sh accepts sorryAx"
 mutant S5 scripts/check_axioms.sh 's/if \(reports == 0\)/if (0)/' \
   t_negative "" "check_axioms.sh accepts a log without any axiom report"
-mutant S6 scripts/check_axioms.sh 's/\(sorry\|admit\|native_decide\)/(admit|native_decide)/' \
+mutant S6 scripts/check_axioms.sh 's/\(sorry\|sorryAx\|admit\|native_decide\)/(sorryAx|admit|native_decide)/' \
   t_negative "" "check_axioms.sh no longer looks for sorry"
-mutant S7 scripts/check_axioms.sh 's/\)\*axiom\(/)*axiomXYZ(/' \
-  t_negative "" "check_axioms.sh no longer flags axiom declarations"
+mutant S7 scripts/check_axioms.sh 's/\]\)axiom\(\[/])axiomXYZ([/' \
+  t_negative "" "check_axioms.sh no longer flags the word axiom"
 mutant S8 scripts/dev.sh 's/if \[ -n "\$want" \]; then/if false; then/' \
   t_python_choice "" "dev.sh picks the first Python 3 without checking for the pinned numpy (the defect fixed on 2026-12-09)"
 mutant S9 scripts/dev.sh 's/^LEAN_TARGETS=\(.*\)$/LEAN_TARGETS=(OMAStatements Upstream DZTeardown)/' \
@@ -140,11 +145,39 @@ mutant S10 scripts/check_statements.sh 's/if cmp -s "\$TMP\/actual" "\$GOLDEN"; 
   t_statements "" "check_statements.sh accepts any statements, so a weakened theorem would pass"
 mutant S11 scripts/dev.sh '/unknown stack/ s/; exit 2 ;;/ ;;/' \
   t_cli "" "dev.sh accepts an unknown setup stack and exits 0"
+mutant S12 scripts/check_axioms.sh 's/\(set_option\|unsafe\|/(unsafe|/' \
+  t_negative "" "check_axioms.sh no longer flags set_option, which can switch kernel checking off"
+mutant S13 scripts/replay.sh 's/if \[ ! -f "\$MATHLIB_OLEAN" \]; then/if false; then/' \
+  t_replay "" "replay.sh builds without the prebuilt Mathlib (Lake would compile Mathlib, many modules at once)"
+mutant S14 scripts/dev.sh 's/^  \[ -f "\$MATHLIB_OLEAN" \] && return 0$/  return 0/' \
+  t_lake_order "" "dev.sh builds without the prebuilt Mathlib"
+mutant S15 scripts/check_axioms.sh '/gsub\(PPOPT, " ", t\)/d' \
+  t_negative "" "check_axioms.sh flags pretty-printer options, which the Audit files need"
+mutant S16 scripts/check_axioms.sh 's/if \(n_expected > 0\) \{/if (0) {/' \
+  t_negative "" "check_axioms.sh no longer notices a missing axiom report"
+mutant S17 scripts/check_axioms.sh 's/check_errors = 1/check_errors = 0/' \
+  t_negative "" "check_axioms.sh ignores Lean error lines"
+mutant S18 scripts/check_statements.sh '/print "AFTER-REPORT " \$0/d' \
+  t_statements "" "check_statements.sh drops the output that follows the axiom reports"
+mutant S19 scripts/check_axioms.sh '/a new report starts/d' \
+  t_negative "" "check_axioms.sh lets the next report close an open axiom list"
+mutant S20 scripts/check_axioms.sh 's/if \(index\(rest, "\]"\) > 0\) finish_report\(\)/if (index($0, "]") > 0) finish_report()/' \
+  t_negative "" "check_axioms.sh ends a report at a ']' before 'depends on axioms:'"
+mutant S21 scripts/check_axioms.sh 's/buf = buf " " \$0/buf = buf/' \
+  t_negative "" "check_axioms.sh no longer joins the lines of a wrapped axiom list"
+mutant S22 scripts/check_axioms.sh 's/if \(c2 == "--"\) break/if (0) break/' \
+  t_negative "" "check_axioms.sh no longer removes line comments before the token scan"
+mutant S23 scripts/dev.sh '/unknown command/ s/exit 2 ;;/exit 0 ;;/' \
+  t_cli "" "dev.sh accepts an unknown command and exits 0"
+mutant S24 scripts/dev.sh '/usage: dev.sh release X.Y.Z/ s/exit 2/return 0/' \
+  t_cli "" "dev.sh accepts a malformed release version"
+mutant S25 scripts/dev.sh '/push failed/ s/exit 1/return 0/' \
+  t_cli "" "dev.sh release ends with exit status 0 after a failed push (the defect fixed on 2026-12-09)"
 
 say ""
 say "== mutants of the claims tested in Python (each makes the claim stronger than what is true)"
-mutant P1 experiments/test_graded_models.py 's/assert ratio >= 1 - 1e-9/assert ratio >= 1.5/' \
-  t_py test_trace_identity_and_jsr_lower_bound "Theorem 5.2 bound claimed 1.5 times larger"
+mutant P1 experiments/test_graded_models.py 's/assert ratio >= 1 - 1e-9/assert ratio >= 1.001/' \
+  t_py test_trace_identity_and_jsr_lower_bound "Theorem 5.2 bound claimed 0.1 per cent larger (the tight datum attains it)"
 mutant P2 experiments/test_graded_models.py 's/assert ratio <= math\.sqrt\(2\) \+ 1e-9, ratio/assert ratio <= 1.0 + 1e-9, ratio/' \
   t_py test_decomposition_constant_sqrt2 "Proposition 5.1 constant sqrt 2 replaced by 1"
 mutant P3 experiments/test_graded_models.py 's/mu_half = 2\.0\*\*-k \* math/mu_half = 1.0 * math/' \

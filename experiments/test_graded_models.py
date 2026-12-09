@@ -141,7 +141,10 @@ def test_trace_identity_and_jsr_lower_bound():
     (rho(x1, x2) >= 2^{-1/2}).  The identity holds for every nonzero subspace of V_n, so this test
     can only catch a defect in the code or in the stated bound (see the module docstring).
     The models have dim U = 3; with dim U = 2 the window constraint gives H_n = 0 for n >= 3, which
-    is not a graded Hilbert datum, so such models are not used.
+    is not a graded Hilbert datum, so such models are not used.  Their ratios stay at or above 1.41,
+    so the test also uses a datum that attains the bound: r = 1 and U = span{h}, h = (1, 1)/sqrt 2,
+    give H_n = C h^{(x) n} and ||P_n e_w|| = 2^{-n/2} for every word w (ratio exactly 1).  Without
+    it, a bound overstated by a factor up to sqrt 2 would still pass.
     """
     worst = math.inf
     for seed in SEEDS:
@@ -154,6 +157,15 @@ def test_trace_identity_and_jsr_lower_bound():
             ratio = math.sqrt(norms2.max()) / 2 ** (-n / 2)
             worst = min(worst, ratio)
             assert ratio >= 1 - 1e-9, (seed, n, ratio)
+    h = np.array([[1.0], [1.0]], dtype=complex) / math.sqrt(2)
+    H = fibers(h, 1, N_MAX)
+    for n in range(1, N_MAX + 1):
+        assert H[n].shape[1] == 1, (n, H[n].shape)
+        norms2 = np.real(np.diag(gm.projector(H[n])))
+        ratio = math.sqrt(norms2.max()) / 2 ** (-n / 2)
+        worst = min(worst, ratio)
+        assert ratio >= 1 - 1e-9, ("h = (1, 1)/sqrt 2", n, ratio)
+        assert abs(ratio - 1) < 1e-9, ("h = (1, 1)/sqrt 2: the bound should be attained", n, ratio)
     print(f"  smallest max_w ||P_n e_w|| / 2^(-n/2) observed: {worst:.4f}")
 
 
