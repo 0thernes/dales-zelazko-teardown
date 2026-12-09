@@ -1,12 +1,17 @@
 /-
 Axiom and statement report for the corollaries and the counterexample extras (no mathematics here).
-Run with `lake env lean Audit/AxiomsExtras.lean` after
-`lake build DZTeardown.Corollaries DZTeardown.CounterexampleExtras`.
+Run with `lake env lean Audit/AxiomsExtras.lean` after `bash scripts/dev.sh build` (one Lake target
+at a time; AGENTS.md, Known traps). The definitions of Corollaries.lean are printed in full.
 -/
 import DZTeardown.Corollaries
 import DZTeardown.CounterexampleExtras
 
 open DZTeardown
+
+-- Show the types of all binders, also those of `fun` and `∃` (for example the index type `Fin 2` of
+-- `exists_two_generators`), so that the golden check (scripts/check_statements.sh) pins them too.
+set_option pp.funBinderTypes true
+set_option pp.piBinderTypes true
 
 -- Corollaries: definitions
 #check @HasFiniteCodim
@@ -38,6 +43,10 @@ open DZTeardown
 #check @Counterexample.sum_tprod_contractRight_eq
 #check @Counterexample.exists_eq_sum_mul_single
 #check @Counterexample.exists_two_generators
+
+#print HasFiniteCodim
+#print JointlyQuasinilpotent
+#print FinitelyQuasinilpotent
 
 #print axioms HasFiniteCodim
 #print axioms JointlyQuasinilpotent
