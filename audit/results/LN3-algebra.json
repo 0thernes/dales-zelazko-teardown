@@ -1,0 +1,57 @@
+{
+  "summary": "Lines 2414-3542 faithfully formalize the left-ideal content of paper §3 and Lemma 3.3. WeightedAlg matches A_g: the same norm Σe^{g(l)}‖a_l‖₂, product a_m⊙b_{n−m}, and unit, with real Ring/NormedRing/NormedAlgebra/CompleteSpace instances and ‖1‖=1. augIdeal is J_g as a LEFT ideal, and augIdeal_fg gives J=ΣA·x_i with coefficients on the left, which is the Dales–Żelazko side. The bridge disproof_of_pow_lt_one is correct, and OMA.disproof is tied to the imported official statement via type_of%. No construct can bypass the kernel. Not formalized: the right-sided identity, the Jacobson-radical/codimension-1/right-maximal claims, and the named generators. So the paper's claim that the 'entire proof of Theorem 1.1' is machine-checked is false as written. The disproof rests entirely on dzData_exists_pow_norm_lt_one (l.8102). The first interrupted run of this assignment tried a Lean build, which failed; this run started no Lean process.",
+  "checked_ok": [
+    "GradedHilbertData (Lean l.2005) matches paper Lemma 2.3(b)(c) and Lemma 3.1(a)(b): H 0 = top (V_0 = C), H n != 0, H(m+n) <= H m (x) H n, g 0 = 0, g >= 0, g monotone, g subadditive. hMul (l.2093) = paper's u.v := P_{m+n}(u (x) v) (p.4); norm_hMul_le (l.2096) gives contractivity; hMul_assoc (l.2241) gives associativity; tprod (l.89) uses the paper's prefix/suffix convention e_u (x) e_v = e_uv (p.3).",
+    "WeightedAlg (l.2410) and norm_def (l.2698) match paper's A_g = {(a_l) in prod H_l : sum e^{g(l)} ||a_l||_2 < inf} with that norm (p.4). Each element carries its own summability proof, so the tsum is the true sum, never junk 0.",
+    "Product: mul_coeff (l.2671) / wMulCoeff (l.2460), (ab)_s = sum over p+q=s of P_s(a_p (x) b_q), is exactly the paper's convolution (a.b)_n = sum a_m . b_{n-m} (p.4). Ring axioms are fully proved in instRing (l.2563), including associativity (wMul_assoc_coeff l.2504) and unit (hOne, 0, 0, ...) (wOne l.2452). npow is not overridden, so a^n is the default repeated product.",
+    "Banach algebra structure is genuine. instNormedAddCommGroup (l.2743) uses NormedAddCommGroup.ofCore, so dist = ||a-b||. norm_mul_le_weighted (l.2746) uses g subadditive, as in the Prop 3.2 proof. instNormedRing (l.2787), instNormedAlgebra (l.2791), norm_one_eq ||1|| = 1 (l.2818) and instCompleteSpace (l.2826, standard l1 argument) together give a unital complex Banach algebra.",
+    "augIdeal (l.3018) = J_g = {a : a_0 = 0} (p.4), as a LEFT ideal. Pinned Mathlib (git HEAD 0df444a3, source read only): Ideal R := Submodule R R ('(left) ideal', Ideal/Defs.lean:40); smul_mem' there is r * x.",
+    "Which side: augIdeal_fg (l.3177) proves a = sum_i b_i * single 1 (e_i) (l.3211), with coefficients on the LEFT, so J = A g_1 + ... + A g_d. Ideal.FG := exists finite S with span S = I (pinned Finiteness/Defs.lean:107), i.e. exact algebraic generation as a left ideal with no closure. This is the Dales–Żelazko notion and the paper's first identity J_g = A_g x1 + A_g x2. The proof mirrors the paper's last-letter splitting (contractRight l.3034, reconstruct_tprodSpan_right l.3135) and the norm bound via g monotone.",
+    "not_finite_weightedAlg (l.2986): not Module.Finite C (WeightedAlg D), from linearly independent singles of nonzero u_n in H_n (uses H_ne_bot). This matches the Prop 3.2 proof ('H_n != {0}', Lemma 2.3(b)).",
+    "isUnit_one_add_of_pow_norm_lt_one (l.3236) and forall_isMaximal_fg_of_pow_lt_one (l.3264) together are paper Lemma 3.3, left part. The hypothesis is the same: for all a in J there is n >= 1 with ||a^n|| < 1. Conclusion: every maximal left ideal equals J_g and is FG. Because J is a C-subspace, this hypothesis is equivalent to every element of J being quasinilpotent, so it is not a weakening.",
+    "Bridge (l.3312, l.8182). OMA.disproof : not (type_of% @OMA.S_dales_zelazko_conjecture.main) := disproof_of_pow_lt_one dzData dzData_exists_pow_norm_lt_one. The derivation: (1) assume hdz : for all A with [NormedRing][NormedAlgebra C][CompleteSpace], (every maximal M is FG) -> Module.Finite C A; (2) specialise to A := WeightedAlg D with instances l.2787/2791/2826; (3) supply forall_isMaximal_fg_of_pow_lt_one D h; (4) obtain Module.Finite, which contradicts not_finite_weightedAlg D. In step (3), if x in M had x_0 = c.1 with c != 0, then y = c^-1 x - 1 lies in J and 1 + y = c^-1 x is a unit in M, so M = top; hence M <= J, J != top, so M = J, and augIdeal_fg applies. The checker also appends a _root_ guard 'example : not (type_of% @_root_...main) := _root_.OMA.disproof' (tools_check.sh l.144-165).",
+    "No kernel bypass and no change of meaning. The range has only private declarations, @[simp], and instances on the new type WeightedAlg D. File-wide (grep and earlier recorded scan): no set_option, attribute, macro, syntax, notation, local or scoped instance, axiom or sorry. The only instances on pre-existing types are three Prop-valued ones on D.H n (l.2016-2022). No declaration is named Ideal, FG, IsMaximal, Finite, Module, NormedRing, NormedAlgebra, CompleteSpace or main (scan_names.py re-run); the only root name is OMA.disproof. type_of% is a Lean core builtin.",
+    "pow_coeff_eq_sum_tuples (l.3398): (a^n)_s = sum over n-tuples of integers >= 1 summing to s of P_s(a_{l_1} (x) ... (x) a_{l_n}). This is the expansion used in the proof of Thm 1.1 (p.7). The factor order is consistent with pow_succ (a^n * a) and Fin.snoc in tprodList (l.3340). norm_tprodList (l.3347) and norm_projAt_le (l.3364) give the norm bound used there.",
+    "Table 1 (p.7, page image and 3x crop): Prop 3.2 -> not_finite_weightedAlg, augIdeal_fg at 2986, 3177, and Lemma 3.3 -> disproof_of_pow_lt_one at 3312. Names and line numbers match the file. The one-row shift visible in dales-zelazko-disproof.layout.txt l.629-631 is a text-extraction artifact.",
+    "Paper's Prop 3.2 proof (p.5) and Lemma 3.3 proof (p.5) are mathematically correct as written. I re-derived both, including the unformalized right-sided identity via first-letter splitting, since H_l <= H_1 (x) H_{l-1} and P_l absorbs P_1 on the left factor. The toy model scripts/toy_graded_algebra.py, re-run this session, reproduces the left and right decompositions on 6 small examples (identical output, ALL CHECKS PASSED)."
+  ],
+  "findings": [
+    {
+      "title": "Right-sided generation, Jacobson-radical/codimension-1/right-maximal claims and the named generators x1, x2 have no Lean counterpart",
+      "location": "Paper p.1 Theorem 1.1, p.5 Proposition 3.2 and Lemma 3.3; Lean l.3018 augIdeal, l.3177 augIdeal_fg, l.3264 forall_isMaximal_fg_of_pow_lt_one, l.3312",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "Several claims have no Lean counterpart. Theorem 1.1 and Prop 3.2 claim J_g = A_g x1 + A_g x2 = x1 A_g + x2 A_g with x1 = P1(e0), x2 = P1(e1) (p.4). Theorem 1.1 also says J_g is the Jacobson radical, has codimension 1, and is the unique maximal proper RIGHT ideal. Lemma 3.3 says J_g is the unique maximal proper left ideal. The Lean range proves only that augIdeal D is FG as a LEFT ideal, with generators single 1 (e_i) for an arbitrary orthonormal basis of H_1 (finrank H_1 of them), and that every maximal left ideal equals augIdeal. It never proves that augIdeal is maximal, and has nothing on right ideals, the Jacobson radical, codimension, or the specific x1, x2. None of this is needed for the Dales–Żelazko disproof, which uses left ideals only. The missing parts are mathematically fine: I re-derived the first-letter right decomposition (also confirmed numerically by the toy model), codimension 1 is immediate, and J = rad follows from the formalized radicality hypothesis.",
+      "evidence": "Grep of the whole proof file finds no jacobson, MulOpposite, TwoSided, codim, IsCoatom, spectralRadius or right ideal. IsMaximal occurs only at l.3266 and l.3315. augIdeal_fg's generators are `single D 1 (e i)` with `e := stdOrthonormalBasis ℂ (D.H 1)` (l.3180-3181).",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Paper claims the entire proof of Theorem 1.1 is machine-checked; the Lean file proves only the negation of the official Dales–Żelazko statement",
+      "location": "Paper p.1 abstract, p.2 §1.2, p.7 §6; Lean l.3312 disproof_of_pow_lt_one, l.8182 OMA.disproof",
+      "cls": "error",
+      "severity": "major",
+      "detail": "OMA.disproof states exactly not(type_of% @OMA.S_dales_zelazko_conjecture.main). Its supporting lemmas in this range cover the left-ideal facts needed for that and nothing more. The right-sided identity, the Jacobson-radical/codimension-1/unique-right-maximal statements, and the named two generators of Theorem 1.1 are not in the Lean file (see the previous finding). Corollary 1.2 (positive joint spectral radius) has no Lean statement at all. So the paper's statements that Theorem 1.1 is fully machine-checked, and that every step was formally verified, are false as written. The Lean-verified content is the Dales–Żelazko disproof only. Its validity is unaffected and rests on dzData_exists_pow_norm_lt_one (l.8102) and the central kernel replay.",
+      "evidence": "p.2 §1.2: \"the entire proof of Theorem 1.1 has been formally machine-checked\"; Lean final type at l.8182 is only ¬(type_of% @…main)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "'2-generated' in docstrings and in the Table 1 label is not what augIdeal_fg proves",
+      "location": "Lean l.10-11 (file header), l.8180-8181 (OMA.disproof docstring), l.3176-3177 augIdeal_fg; paper p.7 Table 1 row 'Proposition 3.2 (A_g inf.-dim., 2-gen. J_g)'",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The header and the OMA.disproof docstring call augIdeal dzData '2-generated'. Table 1 labels the row mapped to augIdeal_fg '2-gen. J_g'. augIdeal_fg only concludes (augIdeal D).FG, with finrank(D.H 1) generators, and its own docstring says so. No lemma fixes finrank (H_fiber 1) (H_fiber declarations l.1591-1705). The count is in fact 2 whenever the radicality hypothesis holds. The count is at most 2 because H_1 <= Vec 1 = C^2, and at least 1 by H_ne_bot. If it were 1, then H_n = span(h^{(x)n}) and z = single 1 h in J would satisfy ||z^n|| = e^{g n} >= 1 for all n, contradicting the hypothesis. So the claim is true but unstated in Lean. It is harmless for the disproof, since any finite number of generators suffices.",
+      "evidence": "l.3176 docstring: \"finitely left-generated (by `dim(D.H 1)` generators)\"; no finrank (H_fiber 1) lemma in l.1591-1705",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Duplicate definitions of tuplesOfSum, mem_tuplesOfSum and tprodList",
+      "location": "Lean l.3324, 3327, 3340 (namespace WeightedAlg) vs l.6642, 6645, 6890 (parent namespace)",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The same objects are defined twice in different namespaces. tuplesOfSum is textually identical in both places. The second tprodList uses vecCast and an explicit base vector, and is bridged to the first by weighted_tprodList_eq_tprodList (l.7601). dzData_exists_pow_norm_lt_one mixes both (l.8113, 8124, 8147). This is correct (kernel-checked equalities) but makes the file harder to audit.",
+      "evidence": "scan_names.py: 'declared more than once: tuplesOfSum [3324, 6642]', 'mem_tuplesOfSum [3327, 6645]', 'tprodList [3340, 6890]'",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\LN3-algebra\\notes.md"
+}

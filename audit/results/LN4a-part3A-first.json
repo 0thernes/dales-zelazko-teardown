@@ -1,0 +1,70 @@
+{
+  "summary": "Lines 3543-4860 (55 declarations) match the paper's Definition 4.1, Lemma 4.2(a)(b), the algebraic core of Lemma 4.3, long placements and gaps, the X_P coordinate and Proposition 4.4. Nothing in the range can bypass the kernel. No statement is weaker than the paper: evalZero_wordOp_stepOp holds for every H, M and p with p_0 = 0. clipped_contamination_ineq counts short letters, which implies inequality (3) because M_j < T_j. The differences are minor or cosmetic: the step operator is composed in the opposite order (only a fixed conjugation, harmless), the space is over C instead of C(t) (the Kronecker step is done later by polynomial evaluation), Table 1 maps Lemma 4.2 only to part (b), and comments number the inequality (1) instead of (3). Nothing fatal or major in this range.",
+  "checked_ok": [
+    "Table 1 (p.7) line numbers in my range are correct: evalZero_wordOp_stepOp is at 3909 and clipped_contamination_ineq at 4018. File sha256 is 9a4834d8...99dd, matching the brief and p.7. The earlier run's extract equals lines 3543-4860 exactly.",
+    "Base conventions (Lean 22-144) match paper section 2: Word n = Fin n -> Fin 2, Vec n = l2({0,1}^n), appendWord = Fin.append, tprod u v(w) = u(prefix)*v(suffix) (so e_u (x) e_v = e_uv), tprodSpan = span of products.",
+    "Definition 4.1 matches term by term: StateSpace H M = levels 0..M (3601); shiftOp (3619) contracts the FIRST letter, (A_c x)_b(v) = x_{b+1}(c v), and is 0 at level M; evalZero (3637) = alpha; resetOp (3646) = I + p alpha; beta = p with hp0 : p_0 = 0; wordOp (3656) applies w_0 first, i.e. Btilde_cm...Btilde_c1.",
+    "Def 4.1's 'dim S_j = sum_{l=0}^{M} dim H_l' is finrank_stateSpace (3604), stated as an equality. 'dim End(S_j)' is finrank_end_stateSpace (3608) = (sum)^2. The bound <= D_j is not in this range.",
+    "Lemma 4.2(a) is evalZero_wordOp_shiftOp (3778): alpha(A_w x) = x_m(w) if m <= M, else 0. It holds for every x and m, so it is more general than the paper. The paper's proof step 'H_{l+1} in H_1 (x) H_l' is leftContract_mem (3573), using hH 1 b. Numeric check: error 0.",
+    "Lemma 4.2(b) is evalZero_wordOp_stepOp (3909), for nonempty words (Word (m+1)) and p_0 = 0. shortParseSum (3799) equals an independent enumeration of factorizations into pieces of length 1..M (error 7e-15). Both side conditions are necessary: the empty word gives 0 vs 1, and with p_0 != 0 the identity fails (deviation 1.8).",
+    "Lemma 4.2(c)'s multiplicativity Btilde_{u w v} = Btilde_v Btilde_w Btilde_u is wordOp_append (3676) and wordOp_subword_split (4525).",
+    "Lemma 4.3 proof core: altSum_multilinear_eq_zero_of_finrank_lt (3926) and fixed_placement_altSum_eq_zero (3947). Their hypotheses match the paper: bad slots frozen, good slots multilinear through Phi, dim W < |Good|, then coset averaging over Perm Slot. No hidden restriction; numerically sane.",
+    "'Every good slot lies inside a single short gap' is LongPlacement.exists_unique_gap_of_good_interval (4411). gapStart/gapEnd (4349, 4353) define the maximal gaps correctly; the lemmas at 4356-4387 show the gaps are ordered and long-free.",
+    "X_P coordinate: longPlacementCoord (4547) = product of the long-factor coordinates times the product over gaps of shortParseSum, with an empty gap giving 1. This matches 'each gap replaced by its realized transfer tensor' (p.5).",
+    "Phi(e_w) = Btilde_w (Lemma 4.3 proof, p.6) is packetTransferOp (4554), v -> sum_u v(u) wordOp(stepOp p) u. Its domain is all of Vec B, which contains F_j, so it is more general.",
+    "The intervalOpAux family (4565-4860) states 'the slot enters only through its operator': the walk equals wordOp on w (4596), depends on w only outside the good slots (4652), and is additive and homogeneous in each slot operator (4722-4830).",
+    "Prop 4.4 geometry, constants and hypotheses match (4018-4030): packets of width B, blocks of length L = kB, D2/k, 2Bt, 2L, T = 2L. Hypothesis hgood ranges exactly over the complete aligned blocks (hphi, hc0, hrem force c0 = floor((s-phi)/L)). The proof mirrors the paper's three groups plus U*L <= S.",
+    "The window hypotheses of clipped_contamination_ineq exclude only s < phi < L. There, (3) holds trivially (n - n^> <= s < 2L), so nothing is lost.",
+    "Parameter relation: paper eq. (2) on p.3 (M_j = B_j/8, L_j = k_j B_j, T_j = 2L_j) and Lean stage data (1553-1556: B = 8M, L = kB, T = 2L) both give M < T. So short factors are never clipped, and the Lean S_clip equals the paper's S_j for the real long placements.",
+    "No kernel bypass and no meaning-changing constructs in 3543-4860: no set_option, attribute, macro, syntax, notation, elab, extern, implemented_by, unsafe, partial, native_decide, sorry or axiom. The whole file has none of these either; the only 'admit' match (5988) is docstring prose. The one instance (4011, DecidablePred for the new predicate isLong) shadows nothing. intervalOpAux (4583-4586) uses standard well-founded recursion. Only 'open scoped BigOperators InnerProductSpace' and 'noncomputable section' are in scope.",
+    "No statement in the range is vacuous: all hypotheses are satisfiable, e.g. H = the full-space family satisfies hH, and B = k = 1, phi = 0 for the contamination inequality."
+  ],
+  "findings": [
+    {
+      "title": "Prop 4.4 is formalized as a letter-count inequality, not as inequality (3)",
+      "location": "Lean 4018-4030 (clipped_contamination_ineq); paper p.6 Prop 4.4 eq. (3); Table 1 p.7",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "The Lean left side counts short LETTERS, #{x<s : not long}; the paper's left side counts short FACTORS, n - n_j^>. Lean's S_clip = #short letters + sum_r min(len_r, 2L), while the paper's S_j = sum_i min(l_i, T_j). LongPlacement is any family of disjoint intervals; nothing requires length > M_j. The Lean statement implies (3): each short factor has length >= 1, so n - n^> <= #short; and S_clip = S_j because every short l_i <= M_j < T_j (paper eq. (2) on p.3; Lean 1553-1556). So the Lean result is stronger, not weaker. But (3) itself and these two conversion steps are never stated. The Lean chain stays coherent because it uses the letter form throughout: the bucket theorem's hviol (6002-6005) and the Lemma 5.1 analog's conclusion (6318-6320).",
+      "evidence": "Lean 4029: shortSet.card <= (D2/k)*S_clip + 2*B*t + 2*L; paper (3): n - n_j^> <= (D_j^2/k_j) S_j + 2B_j n_j^> + 2L_j",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Table 1 maps all of Lemma 4.2 to a declaration that states only part (b)",
+      "location": "paper p.7 Table 1 row 'Lemma 4.2'; Lean 3909, 3778, 3676, 4525, 4554, 4596-4860, 3608",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "evalZero_wordOp_stepOp (3909) is Lemma 4.2(b) only. Part (a) is evalZero_wordOp_shiftOp (3778). Part (c) ('the slot enters solely through Btilde_{w_slot}') has no single Lean statement. Its content is spread over wordOp_append (3676), wordOp_subword_split (4525), packetTransferOp (4554) and intervalOpAux_eq_wordOp/_congr_word/_indep/_update_add/_update_smul (4596-4830), and is assembled in gapMultilinear (4875, outside my range). The parenthetical 'a space of dimension <= D_j^2' appears here only as the equality finrank_end_stateSpace (3608); the <= D_j^2 bound enters later as a hypothesis (hdim 4989, hD2 5996). The content exists, but the paper's mapping is incomplete.",
+      "evidence": "Table 1: 'Lemma 4.2 (short realization) | evalZero_wordOp_stepOp | 3909'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Step operator is composed in the opposite order to Definition 4.1",
+      "location": "Lean 3650-3653 (stepOp); paper p.5 Definition 4.1",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "Paper: Btilde_c := A_c (I + beta alpha), reset first, then shift. Lean: stepOp p c := resetOp p o shiftOp c = (I + p alpha) A_c, shift first, then reset. Let R = I + beta alpha; since alpha(beta) = 0, R^{-1} = I - beta alpha. Then R Paper_w = R A_cm R ... A_c1 R = Lean_w R, so Lean_w = R Btilde_w R^{-1}. A numeric check confirmed this (error 4e-15). Consequently alpha(. beta) is identical (Lemma 4.2(b) holds in both orders, error 4e-15) and the operator spans have the same dimension, so nothing downstream changes. Still, Lean's word operators are not literally the paper's Btilde_w.",
+      "evidence": "Lean 3653: (resetOp p).comp (shiftOp hH M c); paper: Btilde_c := A_c(I + beta alpha)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "No field extension K = C(t): state space and transfer operators are over C",
+      "location": "Lean 3601-3602 (StateSpace), 4547 (longPlacementCoord); paper p.5 Def 4.1 and p.6 paragraph before Thm 4.5",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The paper builds S_j = (+)(H_l (x)_C K) with K = C(t) and puts X_P in V_s (x) K. Lean's StateSpace is a C-space and its coordinates are C-valued. The Kronecker variable appears later as a complex number w_var (markedState 5375-5378), followed by Polynomial.funext and coefficient extraction (6040-6166). This substitute is sound: the pairing vanishes for every complex w_var, so the polynomial identity holds and its coefficients vanish, and the dimensions are unchanged. It is a different route from the paper's 'identically in K' argument.",
+      "evidence": "Lean 3601: abbrev StateSpace ... := forall b : Fin (M + 1), H b",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lean comments number the contamination inequality (1); the paper's (1) is a different formula",
+      "location": "Lean 3998, 4014, 5988, 8017; paper p.3 eq. (1), p.6 eq. (3)",
+      "cls": "error",
+      "severity": "cosmetic",
+      "detail": "The section header and docstrings cite the contamination inequality as '(1)' from an external file, growing-exterior-radicality.md. In the paper this inequality is (3); the paper's (1) is the stage condition m_j >= 2T_{j-1}, m_j >= L^6 2^{4L} (j+1)^3. The mismatch is only a wrong cross-reference in comments.",
+      "evidence": "Lean 4014: 'Exact clipped contamination inequality `(1)` from `growing-exterior-radicality.md`'",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\LN4a-part3A-first\\notes.md"
+}

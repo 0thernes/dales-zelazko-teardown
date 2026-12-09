@@ -1,0 +1,64 @@
+\section{Limitations}\label{sec:limitations}
+
+\begin{itemize}
+  \item The kernel replay used the official Lean kernel twice (compilation and
+        \lean{leanchecker}), as did every other replay we know of; we did not use an independent
+        kernel such as nanoda or lean4lean, and we trusted the prebuilt Mathlib cache for the
+        pinned commit (findings T01, T03). The pinned Lean~4.33.1 lacks three runtime fixes of
+        version~4.34.1, which its release notes rate as exploitable only with very large inputs
+        or memory (T02).
+  \item The algebra certified by the kernel is the Lean file's instance of the construction, whose
+        stage parameters differ from the printed ones (C01); our Lean results are about that
+        algebra.
+  \item Our audit of the informal preprint was carried out by AI reviewers coordinated by the
+        author, not by human referees. Its findings about bibliographic facts were checked against
+        primary sources; its findings about the mathematics were cross-checked by independent
+        reviewers, but a finding is not a proof of its negation. Its provenance findings describe
+        the public record on 8 December 2026.
+  \item The constant $2^{-1/2}$ of Theorem~\ref{thm:jsr}, Proposition~\ref{prop:radfg} (and with
+        it the finite generation of $\rad A$ in Theorem~\ref{thm:semilocal}), the classical
+        implication (a)$\Rightarrow$(b) of that theorem, Remarks~\ref{rem:pw}
+        and~\ref{rem:uniform}, and the tensor-product argument of
+        Section~\ref{sec:consequences} are paper proofs only; Remark~\ref{rem:uniform} rests on
+        reading the structure of the preprint's proof. The results listed in
+        Table~\ref{tab:lean} are kernel-checked.
+  \item We claim novelty for none of the techniques. The dichotomy uses only the open mapping
+        theorem and Riesz's lemma. Its principal case also follows from semi-Fredholm theory
+        (Remark~\ref{rem:fredholm}); Peters and Wogen prove the central principal case
+        \cite[Proposition~2.2]{PW99}; the commutative local case follows from~\cite{FT78}
+        (see~\cite[Example~3.4]{DZ12}); Proposition~\ref{prop:radfg} is due to Dales and
+        \.Zelazko. Our literature reviewers did not find Theorem~A for two or more
+        non-commuting generators, or Theorem~B, in the sources they read; sources they could
+        not read include Dixon's 1991 paper on topologically nilpotent algebras and
+        factorization and the note of Dixon and M\"uller~\cite{DM92}.
+\end{itemize}
+
+\subsection*{What would prove us wrong}
+A Banach algebra satisfying the hypotheses of Theorem~A that is infinite-dimensional and has
+$\mu_k(x)<C^{-k}$ for some $k$ would refute Theorem~A; a Lean proof of \lean{False} from our
+imports, or a failure of the replay commands of the repository on the pinned toolchain, would
+refute our verification claims.
+For Theorem~\ref{thm:jsr}, a graded Hilbert datum with $\dim H_1=2$ and a $k$ with
+$\|P_ke_w\|_2<2^{-k/2}$ for every word $w$ of length $k$ would be a counterexample; this is
+impossible because $\sum_w\|P_ke_w\|_2^2=\dim H_k\ge1$, and the repository contains a randomized
+numerical test of this inequality.
+
+\section*{Use of AI tools}
+This paper, the audit and the Lean development were produced with substantial help from AI
+systems (Anthropic Claude models), directed by the author. The AI systems drafted proofs, Lean
+code and text, searched and read the literature, and reviewed one another's work. Every
+statement marked \textsc{Lean} was checked by the Lean kernel; every other mathematical statement
+is a paper proof that has been reviewed by AI reviewers and has not been refereed by a human
+mathematician. Bibliographic statements were checked against the sources cited. The audited
+preprint was itself produced with AI systems, according to its author list.
+
+\section*{Data and code availability}
+The Lean development, the verbatim upstream files with their hashes, the replay logs, the audit
+reports and the numerical tests are in the repository \texttt{dales-zelazko-teardown}
+(to be made public by the author together with an archival copy and a DOI).
+The audited preprint has no stated licence and is not redistributed; the repository records its
+SHA-256 hash.
+
+\section*{Acknowledgements}
+We thank the authors of the preprint and of its Lean file for making their work public, which made
+an independent check possible.

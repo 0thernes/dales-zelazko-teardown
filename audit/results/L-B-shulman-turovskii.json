@@ -1,0 +1,215 @@
+{
+  "answer": "(1) The question is real, but it is not from 1998 and not from the cited paper. It was in print by 1994. Müller (Banach Center Publ. 30, p.262) calls it an open problem and credits Turovskii 1985. Shulman, in the same volume, asks whether every radical Banach algebra is finitely quasinilpotent. Their joint statements are Funct. Anal. Appl. 35:4 (2001, received Oct 2000), which says it is unknown, and Topological Radicals I (2005): \"It is an open problem if in a radical Banach algebra each finite\". In every source it is an open question; no source calls it a conjecture. The cited [ST98] is JFA 177 (2000, received Dec 1999), whose title names Wojtyński, and it contains no such question.\n\n(2) Positive results cover: compact-operator algebras (1984), Volterra semigroups (1999), Berger–Wang-type formulas for precompact sets (2000, 2002, 2012), the hypocompact and commutative cases (2001), and BW-algebras (2020). Earlier negative examples were all in weaker settings:\n- two operators whose generated algebra is not radical (Guinand 1982; Rosenthal–Sołtysiak 1995);\n- incomplete normed algebras (Turovskii 1985; Dixon);\n- infinite bounded sets (Dixon–Müller 1992; Müller 1994).\n\nI found no earlier radical Banach algebra with a finite subset of positive joint spectral radius. The authors still called the problem open in 2005, 2011 and 2014.\n\n(3) The paper gets the date, the source, the reference title and the 'conjecture' label wrong. Crediting Shulman and Turovskii is fair. The novelty claim holds if Theorem 1.1 is true. Corollary 1.2 does follow from Theorem 1.1 (I checked an open-mapping proof), but the paper's own proof does not hold as written, and Corollary 1.2 is not covered by the Lean file.",
+  "facts": [
+    {
+      "claim": "The paper's [ST98] is J. Funct. Anal. 177 (2000), no. 2, 383-441. Its true title ends 'a Problem of W. Wojtyński', not Żelazko. It was received 13 Dec 1999 and accepted 10 Apr 2000.",
+      "source_title": "Shulman & Turovskii, Joint Spectral Radius, Operator Semigroups, and a Problem of W. Wojtyński, JFA 177 (2000)",
+      "url": "https://doi.org/10.1006/jfan.2000.3640",
+      "confidence": "verified-primary",
+      "year": "2000",
+      "note": "Crossref record and ScienceDirect open-archive full text; checked again in this run"
+    },
+    {
+      "claim": "JFA 177 defines finitely quasinilpotent sets (Def. 2.8), but nowhere asks whether radical Banach algebras are finitely quasinilpotent. Its only open question is when the formula rho(M)=max rho(a) (2.3) holds. 'Conjecture' appears only in a reference title.",
+      "source_title": "Shulman & Turovskii, JFA 177 (2000), full text",
+      "url": "https://doi.org/10.1006/jfan.2000.3640",
+      "confidence": "verified-primary",
+      "year": "2000",
+      "note": "Searched the full text for question, conjecture, unknown, whether and '?'"
+    },
+    {
+      "claim": "Müller states the problem as open: is every radical Banach algebra finitely quasinilpotent, i.e. r(F)=0 for every finite F? He cites it to Turovskii 1985 (Baku), notes it holds for commutative algebras and for compact operators, and shows a countable bounded version fails.",
+      "source_title": "V. Müller, Nil, nilpotent and PI-algebras, Banach Center Publ. 30 (1994) 259-265, p.262",
+      "url": "https://users.math.cas.cz/~muller/nil.pdf",
+      "confidence": "verified-primary",
+      "year": "1994",
+      "note": "Author copy downloaded again and searched in this run; DOI 10.4064/-30-1-259-265"
+    },
+    {
+      "claim": "Shulman alone asks whether every radical Banach algebra is finitely quasinilpotent. An editorial footnote points to Müller p.262. The same paper asks the tensor-product radicality question (Question 14) and quotes the theorem that radical algebras of compact operators are finitely quasinilpotent.",
+      "source_title": "V. S. Shul'man, Invariant subspaces and spectral mapping theorems, Banach Center Publ. 30 (1994) 313-325",
+      "url": "https://doi.org/10.4064/-30-1-313-325",
+      "confidence": "verified-primary",
+      "year": "1994",
+      "note": "Read in the first session from a full-text rendering with scrambled paragraph order; the question number is illegible (probably 15)"
+    },
+    {
+      "claim": "The first joint statement of the question is Turovskii & Shulman (2001, received 27 Oct 2000). They say it is unknown whether every radical Banach algebra is compactly, or at least finitely, quasinilpotent. This is a question, not a conjecture.",
+      "source_title": "Turovskii & Shulman, Radicals in Banach algebras and some problems in the theory of radical Banach algebras, Funkts. Anal. Prilozh. 35:4 (2001) 88-91",
+      "url": "https://www.mathnet.ru/eng/faa277",
+      "confidence": "verified-primary",
+      "year": "2001",
+      "note": "Russian original read; Zbl 1045.46033"
+    },
+    {
+      "claim": "Topological Radicals I (2005) calls the finite and precompact joint quasinilpotence of radical Banach algebras an open problem. Sect. 4.4 asks whether R_f coincides with Rad on Banach algebras.",
+      "source_title": "Shulman & Turovskii, Topological radicals I, Banach Center Publ. 67 (2005) 293-333",
+      "url": "https://arxiv.org/abs/1208.4573",
+      "confidence": "verified-primary",
+      "year": "2005",
+      "note": "Exact wording found again in the arXiv HTML in this run"
+    },
+    {
+      "claim": "The only 1998-dated candidate is Turovskii's JFA 162 (1999), received 30 Apr 1998. It has a single author and poses no such question. It proves that Volterra semigroups are finitely quasinilpotent.",
+      "source_title": "Yu. V. Turovskii, Volterra semigroups have invariant subspaces, JFA 162 (1999) 313-323",
+      "url": "https://doi.org/10.1006/jfan.1998.3368",
+      "confidence": "verified-primary",
+      "year": "1999"
+    },
+    {
+      "claim": "The authors still treated the problem as open later. TR II (2011) says tensor radicality of radical Banach algebras is still open. TR V (2014, arXiv p.19) says it is a problem whether R_t = Rad on Banach algebras. KST 2020 claims no solution.",
+      "source_title": "Shulman & Turovskii TR II (OTAA 212), TR V (OTAA 233); Kissin, Shulman & Turovskii 2020",
+      "url": "https://arxiv.org/abs/1208.4609",
+      "confidence": "verified-primary",
+      "year": "2011-2020",
+      "note": "Also arXiv 1208.4576 and 2005.02743; searched the full texts"
+    },
+    {
+      "claim": "Guinand constructed two operators whose generated semigroup consists of nilpotents of index 3, while their sum is not quasinilpotent. So the pair has rho >= rho(A+B)/2 > 0 while every word is nilpotent, but the algebra they generate is not radical.",
+      "source_title": "P. S. Guinand, On quasinilpotent semigroups of operators, PAMS 86 (1982) 485-486",
+      "url": "https://www.ams.org/journals/proc/1982-086-03/S0002-9939-1982-0671220-5",
+      "confidence": "verified-secondary",
+      "year": "1982",
+      "note": "Abstract read through a search-engine snippet; the AMS site's bot check was not bypassed. Zbl 0503.47038"
+    },
+    {
+      "claim": "Rosenthal and Sołtysiak built on Guinand's example to show that the Berger-Wang formula fails already for two-element sets of bounded operators.",
+      "source_title": "Rosenthal & Sołtysiak, PAMS 123 (1995) 2705-2708, as reported in JFA 177 Sect. 7",
+      "url": "https://zbmath.org/868206",
+      "confidence": "verified-secondary",
+      "year": "1995"
+    },
+    {
+      "claim": "Dixon and Müller give a noncommutative Banach algebra that is uniformly topologically nil (hence radical) but not topologically nilpotent. So its unit ball, an infinite set, has positive joint spectral radius. This is not a finite-set example.",
+      "source_title": "Dixon & Müller, A note on topologically nilpotent Banach algebras, Studia Math. 102 (1992) 269-275",
+      "url": "https://doi.org/10.4064/sm-102-3-269-275",
+      "confidence": "verified-secondary",
+      "year": "1992",
+      "note": "Content taken from Müller 1994 p.3 and Peters-Wogen 1999 p.408; the IMPAN PDF is behind a bot check"
+    },
+    {
+      "claim": "Müller's countable example: the l1-algebra on x1, x2, ... with x_i x_j = 0 unless j = i+1. It is radical (||a^n|| <= ||a||^n/n!) and M = {x_i} has r(M) = 1. Every finite subset lies in a finite-dimensional nilpotent subalgebra, so the algebra is finitely quasinilpotent.",
+      "source_title": "Müller 1994, p.262, plus my own check",
+      "url": "https://users.math.cas.cz/~muller/nil.pdf",
+      "confidence": "verified-primary",
+      "year": "1994"
+    },
+    {
+      "claim": "Turovskii 1985, Theorem 3.7: for each n there is an algebra that is n-quasinilpotent but not (n+1)-quasinilpotent. JFA 177 Def. 2.11 says this algebra is normed, not complete.",
+      "source_title": "Turovskii, Spektr. Teor. Oper. Prilozh. 6 (1985) 144-181; zbMATH review",
+      "url": "https://zbmath.org/4030259",
+      "confidence": "verified-secondary",
+      "year": "1985",
+      "note": "Zbl 0633.46052"
+    },
+    {
+      "claim": "Read (J. LMS 56, 1997) gives a radical Banach algebra that is not topologically radical. It is generated by one quasinilpotent operator, so it is commutative and finitely quasinilpotent, and is not a counterexample.",
+      "source_title": "zbMATH review of Turovskii & Shulman 2001",
+      "url": "https://zbmath.org/1729076",
+      "confidence": "verified-secondary",
+      "year": "1997"
+    },
+    {
+      "claim": "Corollary 1.2 follows from Theorem 1.1 as stated. The open mapping theorem gives y = a1x1 + a2x2 with ||a1|| + ||a2|| <= C||y||. Splitting a_i = lambda_i + j_i and iterating, rho({x1,x2}) < 1/(2C) would put the unit ball of J_g in a compact set, so dim J_g would be finite. Hence rho >= 1/(2C) > 0.",
+      "source_title": "Own derivation, notes.md sect. 12",
+      "url": "file:///I:/Dales-Zelazko-Teardown/audit/work/L-B-shulman-turovskii/notes.md",
+      "confidence": "verified-primary",
+      "note": "Checked: own proof, verified by hand"
+    },
+    {
+      "claim": "Tensor radical implies finitely quasinilpotent: in A ⊗̂ l1(free semigroup), ||(Σ a_i⊗e_i)^n|| = Σ_{|w|=n} ||a_w|| >= max_w ||a_w||. So a valid J_g would make J_g ⊗̂ l1(F2+) non-radical, which would also settle the tensor-radicality question.",
+      "source_title": "Own derivation, notes.md sect. 13",
+      "url": "file:///I:/Dales-Zelazko-Teardown/audit/work/L-B-shulman-turovskii/notes.md",
+      "confidence": "verified-primary",
+      "note": "Checked: own proof"
+    },
+    {
+      "claim": "I found no source before Dec 2026 giving a radical Banach algebra with a finite subset of positive joint spectral radius. The names 'finite quasinilpotence conjecture' and 'Shulman-Turovskii conjecture' appear nowhere except the preprint.",
+      "source_title": "arXiv API, zbMATH API and web searches (this run)",
+      "url": "http://export.arxiv.org/api/query",
+      "confidence": "unverified",
+      "note": "This is an absence of evidence. No MathSciNet access."
+    },
+    {
+      "claim": "Peters and Wogen (1999) already suspected that radical algebras finitely generated as an ideal in their unitization are finite-dimensional. Prop. 2.2 proves this for a single central generator.",
+      "source_title": "Peters & Wogen, Commutative radical operator algebras, J. Operator Theory 42 (1999) 405-424",
+      "url": "https://www.theta.ro/jot/archive/1999-042-002/1999-042-002-009.pdf",
+      "confidence": "verified-primary",
+      "year": "1999",
+      "note": "Relevant to the history of the local Dales-Żelazko case; for the DZ-status and prior-art auditors"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Year '1998' for the Shulman–Turovskii question has no source",
+      "location": "Paper p.1, abstract (last sentence of first paragraph); p.2, sentence before Corollary 1.2 that begins 'In 1998'; p.8, reference key [ST98]",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "No 1998 publication by Shulman and Turovskii poses the question. The cited item appeared in 2000 (received Dec 1999). The only 1998-dated candidate, Turovskii's JFA 162 (received Apr 1998), has a single author and does not ask it. The question was in print in 1994: Müller, crediting Turovskii 1985, and Shulman, both in Banach Center Publ. 30. Joint statements are FAA 35:4 (2001, received Oct 2000) and Topological Radicals I (2005).",
+      "evidence": "JFA 177 first page: received 13 Dec 1999, accepted 10 Apr 2000; JFA 162: received 30 Apr 1998, single author",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Cited source [ST98] (JFA 177, 2000) does not contain the finite-quasinilpotence question",
+      "location": "Paper p.2 citation [ST98]; p.8 reference [ST98]",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "A full-text search of JFA 177 finds the definition of finitely quasinilpotent sets (Def. 2.8) and the remark that formula (2.3) implies rad A is finitely quasinilpotent, but no question about radical Banach algebras. The correct citations are Turovskii–Shulman, Funkts. Anal. Prilozh. 35:4 (2001); Shulman–Turovskii, Banach Center Publ. 67 (2005); and, for the first appearance, Shulman and Müller, Banach Center Publ. 30 (1994), with Turovskii 1985.",
+      "evidence": "The paper's only open question concerns when rho(M)=max rho(a) holds (after eq. 2.3)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Reference [ST98] misstates the title and has a key that does not match its year",
+      "location": "Paper p.8, reference list entry [ST98]",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "The entry ends the title with 'a problem of W. Żelazko'. The real title names W. Wojtyński (his problem on Lie algebras of Volterra operators, solved in that paper). The wrong name makes the reference look connected to Żelazko and the Dales–Żelazko topic. The key says 98 but the printed year is 2000.",
+      "evidence": "Crossref/ScienceDirect title for DOI 10.1006/jfan.2000.3640 names Wojtyński",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "An open question is relabelled as a 'conjecture', so 'refuting' overstates its status",
+      "location": "Paper p.1 abstract and keywords; p.2, paragraph before Corollary 1.2 and the Corollary 1.2 heading",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "Every source states the problem as open: Turovskii–Shulman 2001 (unknown whether), Topological Radicals I 2005 (open problem, plus 'The following questions are important'), Shulman 1994 (a question), Müller 1994 (an open problem). No source predicts a positive answer. The names 'finite quasinilpotence conjecture' and 'Shulman–Turovskii conjecture' appear nowhere else. The paper itself says the authors 'asked whether' and then calls it a conjecture. A correct phrasing would be 'answers negatively an open question of Turovskii and Shulman'.",
+      "evidence": "TR I (2005): \"It is an open problem if in a radical Banach algebra each finite\"",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "The written proof of Corollary 1.2 does not follow, though the corollary is true given Theorem 1.1",
+      "location": "Paper p.2, proof of Corollary 1.2",
+      "cls": "bug",
+      "severity": "minor",
+      "detail": "The proof says that if sup over words of length k is below theta^k for some theta<1, then the map from the unweighted free l1 algebra onto J_g is compact and surjective. Surjectivity is never shown. Under that hypothesis it fails whenever J_g is infinite-dimensional, because a compact operator cannot map onto an infinite-dimensional Banach space; concretely, a degree-k element needs l1 coefficient mass of at least ||y_k||/max_w||w||. The threshold theta<1 is not justified, and if the argument worked it would give rho>=1, not the 'more sharply' bound rho>=1/2 stated next. A correct proof uses finite generation plus the open mapping theorem: with y=a1x1+a2x2 and ||a1||+||a2||<=C||y||, iterating shows that rho<1/(2C) would make the unit ball of J_g relatively compact. So rho(F)>=1/(2C)>0 follows from Theorem 1.1 as stated.",
+      "evidence": "Remainder after n steps <= (2C)^n ||y|| max_{|w|=n}||w||, which tends to 0 if rho < 1/(2C)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Corollary 1.2 (the Shulman–Turovskii 'refutation') is not machine-checked",
+      "location": "Paper p.7 Table 1 (no Corollary 1.2 row); Sects. 1.2 and 6 (only Theorem 1.1 claimed); Lean file dales-zelazko-conjecture.proof.lean (8,185 lines)",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "The spectral-theory claim rests only on the informal four-line proof, which has the defect above. The abstract says every step of the proof was verified in Lean, and readers may take that to include Corollary 1.2. It does not. The corollary is still a valid consequence of Theorem 1.1 (see the bug finding).",
+      "evidence": "Search of the Lean file: no 'spectral', 'quasinil', 'Shulman' or 'Turovsk'; 'joint' appears only in 'Disjoint'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Unstated consequence: a valid J_g would also settle the tensor-radicality problem negatively",
+      "location": "Paper p.2 (discussion of Corollary 1.2); not addressed anywhere in the paper",
+      "cls": "blindspot",
+      "severity": "minor",
+      "detail": "Tensor radical implies finitely quasinilpotent. For F={a_i}, the element Σ a_i⊗e_i in A ⊗̂ l1(free semigroup) has spectral radius at least rho(F). So Theorem 1.1 would make J_g ⊗̂ l1(F2+) non-radical, answering negatively the old question of whether projective tensor products of a radical Banach algebra are radical (Aupetit 1979; Shulman 1994 Question 14; Shulman–Turovskii 2005, 2011, 2014). The claim therefore resolves two long-open problems at once. That raises the burden of proof and gives a concrete test of the construction.",
+      "evidence": "||(Σ a_i⊗e_i)^n|| = Σ_{|w|=n}||a_w|| >= max_{|w|=n}||a_w||, hence its spectral radius >= rho(F)",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\L-B-shulman-turovskii\\notes.md",
+  "open_questions": [
+    "Exact question number and wording in Shulman 1994 (Banach Center Publ. 30, 313-325): the full-text extraction was scrambled; it is probably Question 15.",
+    "I did not read the full texts of Guinand 1982, Rosenthal–Sołtysiak 1995 or Dixon–Müller 1992, because the AMS and IMPAN bot checks were not bypassed. Their content comes from abstracts, zbMATH and citing papers (JFA 177 Sect. 7, Müller 1994, Peters–Wogen 1999).",
+    "Novelty depends on Theorem 1.1 being true (other auditors) and on a negative literature search (arXiv API, zbMATH API, web; no MathSciNet). An unindexed or non-English prior counterexample cannot be ruled out.",
+    "Peters–Wogen 1999 (J. Operator Theory 42, pp. 405-406) already suspected that radical algebras finitely generated as an ideal in their unitization are finite-dimensional. This bears on the history and prior art of the local Dales–Żelazko case and is passed to the DZ-status and prior-art auditors.",
+    "A consistency test of the construction: if Theorem 1.1 holds, J_g ⊗̂ l1(free semigroup on 2 letters) must fail to be radical, with the element x1⊗e1 + x2⊗e2 having spectral radius >= rho({x1,x2}) > 0."
+  ]
+}

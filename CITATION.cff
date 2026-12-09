@@ -1,0 +1,27 @@
+# Citation metadata, Citation File Format 1.2.0. Validate with: cffconvert --validate -i CITATION.cff
+# scripts/dev.sh release sets version and adds date-released when a release is made.
+# License: this file names the code licence only. Text, the paper and the documentation are CC BY 4.0
+# (LICENSE-docs). A list of licences here may be read as a choice between them, so only one is given.
+# No affiliation is given: there is no company or other entity.
+# TODO(coordinator): run cffconvert --validate -i CITATION.cff (cffconvert was not installed when this file was written).
+# TODO(coordinator): add repository-code: "https://github.com/0thernes/dales-zelazko-teardown" once the repository exists on GitHub.
+# TODO(coordinator): add the Zenodo DOI (doi:) and the SWHID (identifiers:) once they exist.
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "dales-zelazko-teardown"
+abstract: "Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds."
+type: software
+authors:
+  - given-names: "Alexander S."
+    family-names: "Donahue"
+    alias: "0thernes"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+version: "0.1.0"
+license: Apache-2.0
+keywords:
+  - "Dales–Żelazko conjecture"
+  - "Banach algebras"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "kernel replay"

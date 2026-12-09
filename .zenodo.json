@@ -1,0 +1,21 @@
+{
+  "title": "dales-zelazko-teardown",
+  "upload_type": "software",
+  "description": "<p>Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds.</p>",
+  "creators": [
+    {
+      "name": "Donahue, Alexander S.",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Dales–Żelazko conjecture",
+    "Banach algebras",
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "kernel replay"
+  ],
+  "notes": "<p>Licences: code (Lean sources written for this project, scripts, workflows) Apache-2.0 (LICENSE); text, paper and documentation CC BY 4.0 (LICENSE-docs); verbatim third-party files keep their own licences (THIRD_PARTY_NOTICES.md).</p><p>TODO(coordinator): replace this paragraph with the owner's AI-use disclosure and CRediT roles before any Zenodo release (Zenodo requires disclosure and accepts AI only as a tool; see docs/paper-requirements.md).</p>"
+}

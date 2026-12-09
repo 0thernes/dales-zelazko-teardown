@@ -1,0 +1,47 @@
+start 2026-12-08T22:18:27Z
+platform: MINGW64_NT-10.0-29704 x86_64
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd *Upstream/DalesZelazkoDisproof.lean
+4c93c815550614cafe139a02ba4c0b1849dd639af2ad44fb1d535c3ee276b498 *OMAStatements/S_dales_zelazko_conjecture.lean
+== lake build OMAStatements Upstream ==
+✖ [0/2] Running job computation
+error: OMAStatements: some modules have bad imports
+error: Upstream: some modules have bad imports
+Some required targets logged failures:
+- job computation
+error: build failed
+
+real	0m4.535s
+user	0m0.015s
+sys	0m0.062s
+build exit=1
+== replay guards: lake env lean Audit/Replay.lean ==
+Audit/Replay.lean:9:0: error: unknown module prefix 'Upstream'
+
+No directory 'Upstream' or file 'Upstream.olean' in the search path entries:
+I:\Dales-Zelazko-Teardown\lean\.lake\packages\Cli\.lake\build\lib\lean
+I:\Dales-Zelazko-Teardown\lean\.lake\packages\batteries\.lake\build\lib\lean
+I:\Dales-Zelazko-Teardown\lean\.lake\packages\Qq\.lake\build\lib\lean
+I:\Dales-Zelazko-Teardown\lean\.lake\packages\aesop\.lake\build\lib\lean
+I:\Dales-Zelazko-Teardown\lean\.lake\packages\proofwidgets\.lake\build\lib\lean
+I:\Dales-Zelazko-Teardown\lean\.lake\packages\importGraph\.lake\build\lib\lean
+I:\Dales-Zelazko-Teardown\lean\.lake\packages\LeanSearchClient\.lake\build\lib\lean
+I:\Dales-Zelazko-Teardown\lean\.lake\packages\plausible\.lake\build\lib\lean
+I:\Dales-Zelazko-Teardown\lean\.lake\packages\mathlib\.lake\build\lib\lean
+I:\Dales-Zelazko-Teardown\lean\.lake\build\lib\lean
+c:\Users\<user>\.elan\toolchains\leanprover--lean4---v4.33.1\lib\lean
+e:\.devcache\elan\toolchains\leanprover--lean4---v4.33.1\lib\lean
+
+real	0m5.042s
+user	0m0.031s
+sys	0m0.015s
+replay exit=1
+== leanchecker on the upstream module ==
+uncaught exception: Could not find any oleans for: Upstream.DalesZelazkoDisproof
+
+real	0m27.930s
+user	0m0.000s
+sys	0m0.062s
+leanchecker exit=1
+end 2026-12-08T22:19:05Z

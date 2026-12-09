@@ -1,0 +1,75 @@
+{
+  "summary": "Read every definition/theorem statement in Lean 6172-7578 (Part3B: harmonic band, Kronecker encoding, concavity loss, exponential-decay finisher; Part3C: window-fiber, placement and tuple bridges) against paper pages 3-7 and traced their use in the final assembly. Lemma 5.2 is formalized faithfully and more generally. Lemma 5.1 is formalized as an abstract variant with different constants (4, 192, 8; band from J0+1) and with (3)'s left side counting short letters instead of short factors; its hypotheses are discharged with real stage data (7923-7973), so it is not vacuous. The low/high-cost split and finisher match the paper. No kernel-bypass constructs in range. Gap: the paper's r_g(a)=0/radicality is never formalized. No fatal or major finding.",
+  "checked_ok": [
+    "Lemma 5.2 (p7) <-> concavity_product_loss (Lean 6587-6591): same inequality sum g(min(l_i,T)) - g(nT) <= sum g(l_i) - g(sum l_i); Lean needs only g0=0, monotone, discrete concave, and drops l_i>=1 and T>=1 (strictly more general). Both proof cases and n=0/T=0 edge cases re-derived by hand; 20000 random trials with a gWeight-like g: 0 violations (logs/sanity_part3B.log).",
+    "Paper's proof of Lemma 5.1 (p6) re-derived: S_j <= jG <= jCn; (D_j^2/k_j)S_j <= Cn/j^2 <= n/6; 2L_j <= n/6; (2B_j+1)n^> >= 2n/3 and B_j>=8 give n^> >= n/(5B_j); B_j/(16j)*n/(5B_j) = n/(80j); (1/90)sum > C implies (n/80)sum > Cn. Correct.",
+    "exists_violating_stage_of_low_cost (Lean 6300-6448) follows the same chain with its own constants: long_factor_charge (6178, N/2 <= (1+2P)t <= 3Pt so N <= 6Pt), harmonic_charge (6186, N <= 192*width*t), disjoint_interval_charges (6222, exchange of sums). All three statements checked by hand.",
+    "Lemma 5.1 hypotheses are discharged with real data, not vacuous (Lean 7923-7973): B_j <= 32(M_j - T_{j-1}) from stageData_stage_bounds (1572); D_j^2/k_j <= j^-3 from stageData_succ_bounds (1552); min(l,T_j) <= j g(min(l,T_{J1})) from gWeight_ge_div_stage (1828); harmonic interval charges from gWeight_telescope_sum (7636); J0 = max 1 (ceil(4C)+1) gives 4C <= J0^2 (7720-7729).",
+    "harmonic_band (Lean 6205): for every J and B there is k with B < sum_{i<k} 1/(J+i+1); matches the existence of J1 in Lemma 5.1 (harmonic divergence); used at 7730 with B = 192C.",
+    "Kronecker encoding (p6, paragraph before Thm 4.5) <-> kroneckerCode (6495) and kroneckerCode_sum_inj (6524): equal code sums force equal digit sums when digits <= bound, lists have length <= s, and s*bound < Base. Base = max 2 (s*bound+1) at 7780 depends on s, as the paper's 'for fixed degree s'. Common denominator Q <-> denom = prod of denominators of g(0..T) (7743, via gWeight_rational). Brute force: no collision at Base=7; 1404 collisions at Base = s*bound = 6, so the hypothesis is needed.",
+    "Low/high-cost split (p7: buckets with G <= Cn contribute 0; surviving tuples have G > Cn) <-> Lean 8123-8166 plus dzData_low_cost_proj_zero (7711): disjoint <= Cn / > Cn filters with the same T = T_{J1}; the low part's projection is 0; the high part is bounded via norm_sum_le, norm_projAt_le and norm_tprodList by sum over S_hi of prod ||a_{l_i}||. Buckets of low-cost lists contain only low-cost lists of length n (7861-7911); the violation transfers from the representative to every bucket member via digits 2+3r+{0,1,2} and Bridge 2 (8017-8098).",
+    "Exponential-decay finish (p7: ||a^n||_g <= e^{-Cn+g(nT)}||a||_g^n with g(nT)/n -> 0) <-> tsum_weighted_pow_le_exp_decay (6755) plus tsum_tuplesOfSum_prod (6711, total tuple mass = (sum w)^n; checked numerically for n = 0..4). The choice C = log(W+1)+2 gives a bound <= e^{-n} < 1 (re-derived). g(nT)/n -> 0 is supplied by gWeight_mul_div_tendsto_zero (7617); concavity by gWeight_step_antitone (7612).",
+    "tuplesOfSum (6642) and mem_tuplesOfSum (6645) are the correct index set (n-tuples with entries >= 1 and sum s) for (a^n)_s = sum over l_1+...+l_n = s.",
+    "extractLongs_stats_eq (Bridge 2, 7454): for the long placement of L, #longs = n_j^>, #short letters = sum of short lengths, and #short letters + sum min(len, T_j) = S_j. Correct bridge between Prop 4.4's placement statistics and the tuple statistics.",
+    "inner_windowFiber_extSpace_eq_zero (Bridge 1, 7010) states orthogonality to windowFiber(extSpace F k, s) from vanishing against block-alternating test vectors; this matches the 'any test vector psi in H_s^[j]' step of the Theorem 4.5 proof (p6).",
+    "Table 1 (p7) line numbers verified in the file: Lemma 3.3 -> 3312, Prop 4.4 -> 4018, Thm 4.5 -> 5991, Lemma 5.1 -> 6300, Lemma 5.2 -> 6587, Thm 1.1 -> 8102 and 8182.",
+    "Kernel-bypass scan of 6172-7578: no attributes, set_option, macro/syntax/elab/notation, instance, axiom, opaque, unsafe, implemented_by, extern, native_decide or sorry; only private lemmas, one noncomputable def and an open of Finset.HasAntidiagonal. File-wide, the single 'admit' hit is a doc comment at 5988."
+  ],
+  "findings": [
+    {
+      "title": "Paper's radicality conclusion r_g(a)=0 (quasinilpotence of J_g) is never formalized",
+      "location": "Paper p7, proof of Thm 1.1 ('Since C>0 is arbitrary, r_g(a)=0'); Lean 6755-6766 (tsum_weighted_pow_le_exp_decay conclusion), 8102-8103",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "Section 5's conclusion, and Theorem 1.1's claim that J_g is the Jacobson radical, rest on every a in J_g being quasinilpotent. The Lean finisher only proves that for each a in augIdeal there is some n >= 1 with sum_s e^{g(s)} ||(a^n)_s|| < 1, i.e. ||a^n|| < 1. No Lean declaration anywhere states spectral radius 0, quasinilpotence or a Jacobson-radical property. Mathematically r(a)=0 follows by applying the Lean result to lambda*a (r(a) = inf ||a^n||^{1/n} < 1/|lambda| for every lambda), and the Dales-Zelazko refutation does not need it. But the deduction is not formalized, so the paper's statement (p7, section 6) that the entire proof of Theorem 1.1 is machine-checked overstates Lean's coverage of this clause.",
+      "evidence": "Lean 6765: conclusion is only 'exists n, 1 <= n and the weighted tsum < 1'; grep -i 'spectralRadius|quasinil|jacobson' over the 8185-line file gives 0 hits.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lemma 5.1 is verified with different constants and band than the paper states",
+      "location": "Paper p6, Lemma 5.1; Lean 6300-6316 (exists_violating_stage_of_low_cost hypotheses), 7720-7733 (instantiation)",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "Paper: C/J0^2 <= 1/6, (1/90) sum_{j=J0}^{J1} 1/j > C, n >= 12 L_{J1}, and (via Lemma 2.2(b)) B_j <= 16(M_j - T_{j-1}). Lean: 4C <= J0^2, 192C < sum_{j=J0+1}^{J0+k} 1/j (band starts at J0+1), n >= max 1 (8 L_{J1}), B_j <= 32(M_j - T_{j-1}). Neither statement implies the other. With the paper's parameters Lean's band hypothesis can fail: for C=1, J0=3, the minimal paper J1 gives sum_{j=4}^{J1} 1/j ~ 89.7 < 192. So Table 1's mapping of Lemma 5.1 to this declaration is not literal. The paper's own proof checks out by hand and the final assembly picks Lean-consistent parameters, so nothing downstream breaks.",
+      "evidence": "Lean 6302-6303: hJ0_sq: 4*C <= J0^2; hband: 192*C < sum 1/((J0+i)+1). Paper: C/J0^2 <= 1/6, 1/90.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Inequality (3) uses #short letters in Lean but #short factors in the paper; buckets differ",
+      "location": "Paper p6, Prop 4.4 eq. (3), Thm 4.5, bucket b=(n,(n_j^>,S_j),QG); Lean 6318-6320, 4018-4029, 5991-6005, 7766-7778",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "The paper's (3) has left side n - n_j^> (number of short factors). Lean's Lemma 5.1 conclusion (6318) and the Part3A predicate it feeds (clipped_contamination_ineq 4018, bucket_pairing_eq_zero_of_violates 5991) use the number of short letters, equal to the sum of short lengths (Bridge 2, 7454). Since each l_i >= 1, Lean's Lemma 5.1 conclusion is weaker than the paper's, and Lean's Prop 4.4 is correspondingly stronger (it bounds what the paper's proof of Prop 4.4 actually bounds). Because the short-letter sum is not determined by the paper's bucket statistics, Lean's Kronecker digits add, per band stage, the statistic [x <= M_j]*x (7777). The scaled cost is digit 1. Internally consistent, but the Table 1 correspondence for Lemma 5.1, Prop 4.4 and Thm 4.5 is not literal.",
+      "evidence": "Lean 6318: LHS is ((L_list.filter (fun x => x <= M j)).sum); paper (3): n - n_j^>.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lean proves j^3 D_j^2 <= k_j, not the paper's (j+1)^3 D_j^2 <= k_j (Lemma 2.2(b))",
+      "location": "Paper p3, Lemma 2.2(b) and eq. (1); Lean 1474-1486 (stageMult_spec), 1552-1557 (stageData_succ_bounds); consumed at 7943-7956",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "stageMult j s builds stage j+1 and guarantees (j+1)^3 D^2 <= k for that stage. So for stage J, Lean has J^3 D_J^2 <= k_J, an index shift weaker than the paper's (J+1)^3 D_J^2 <= k_J (Table 1 maps Lemma 2.2 to stageMult_spec at 1474). This is exactly the D_j^2/k_j <= j^-3 bound that hD2 of exists_violating_stage_of_low_cost needs, and that the paper's own Lemma 5.1 proof quotes. Harmless downstream; noted here because it feeds my range. Primary owner is the stage-hierarchy auditor.",
+      "evidence": "Lean 1557: (j + 1) ^ 3 * (stageData (j + 1)).D ^ 2 <= (stageData (j + 1)).k",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Duplicate definitions of tuplesOfSum, mem_tuplesOfSum and tprodList in two namespaces",
+      "location": "Lean 3324, 3327, 3340 (namespace WeightedAlg) vs 6642, 6645, 6890 (root namespace); bridges at 7601-7610, 7816, 8149",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "tuplesOfSum and mem_tuplesOfSum are defined twice with textually identical bodies (diff of 3324-3337 vs 6642-6655 is empty). tprodList is defined twice with different base cases (hOne D vs WithLp.toLp 2 (fun _ => 1)). The final assembly links them explicitly (weighted_tprodList_eq_tprodList by rfl at the base case; simp with both mem lemmas). No soundness risk, but the duplication is fragile and confusing for readers mapping paper objects to Lean.",
+      "evidence": "Lean 7603: WeightedAlg.tprodList (D := dzData) l v = tprodList l v",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "inner_windowFiber_extSpace_eq_zero_large is dead code",
+      "location": "Lean 7247-7280",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The large-window specialization (requiring 2kB <= s, so that every phase has at least one complete block) is never used. The final assembly (7995) applies the general inner_windowFiber_extSpace_eq_zero, whose hypothesis also covers phases with zero complete blocks. That is harmless because a nonempty bucket forces s >= n >= 8 L_{J1}. The unused declaration adds noise to the correspondence.",
+      "evidence": "grep -w inner_windowFiber_extSpace_eq_zero_large: only its own declaration line 7247.",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\LN5-part3BC\\notes.md"
+}

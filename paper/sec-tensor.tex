@@ -1,0 +1,64 @@
+% Section 6: consequences for the radical theory of Shulman and Turovskii (paper proofs).
+
+\section{Consequences for radical Banach algebras}\label{sec:consequences}
+
+Let $J=J(\mathtt{dzData})$ be the augmentation ideal of the counterexample.
+It is a closed ideal of a Banach algebra all of whose elements are quasinilpotent
+(Theorem~\ref{thm:formal}(a)), hence a radical Banach algebra.
+
+\begin{corollary}[Finite quasinilpotence fails]\label{cor:fqn}
+There is a radical Banach algebra that is not finitely quasinilpotent: $J$ contains two elements
+with joint spectral radius at least $2^{-1/2}$.
+\end{corollary}
+
+This is Theorem~\ref{thm:formal}(c) together with Theorem~\ref{thm:jsr}; the qualitative
+statement is kernel-checked.
+The question whether every radical Banach algebra is finitely quasinilpotent is recorded as an
+open problem by M\"uller~\cite{Muller94} (who attributes it to Turovskii~\cite{Turovskii85}) and by
+Shul'man~\cite{Shulman94}, and again in~\cite{TS01,ST05}; see Section~\ref{sec:history} for the
+history.
+
+\begin{proposition}\label{prop:tensor}
+Let $R$ be a Banach algebra and $x=(x_1,\dots,x_m)$ a family in $R$.
+Let $S_m$ be the free semigroup on generators $s_1,\dots,s_m$ and let $\ell^1(S_m;R)$ be the
+Banach algebra of functions $f\colon S_m\to R$ with $\|f\|=\sum_{s}\|f(s)\|<\infty$ under
+convolution, $(f*h)(s)=\sum_{uv=s}f(u)h(v)$.
+Then the element $T=\sum_ix_i\delta_{s_i}$ satisfies
+\[
+  \|T^n\|=\sum_{|w|=n}\|x_w\|\ \ge\ \mu_n(x)\quad(n\ge1),
+  \qquad\text{so}\qquad r(T)\ \ge\ \rho(x) .
+\]
+\end{proposition}
+
+\begin{proof}
+Every element of $S_m$ of length $n$ is $s_w=s_{i_1}\cdots s_{i_n}$ for exactly one word
+$w=i_1\cdots i_n$, and a product of two elements has a unique factorisation with a prefix of given
+length. Induction on $n$ gives $T^n=\sum_{|w|=n}x_w\delta_{s_w}$, whose norm is
+$\sum_{|w|=n}\|x_w\|$.
+\end{proof}
+
+Recall that $\ell^1(S_m;R)$ is isometrically isomorphic, as a Banach algebra, to the projective
+tensor product $\ell^1(S_m)\mathbin{\widehat\otimes}R$.
+
+\begin{corollary}[Tensor radicality fails]\label{cor:tensor}
+The projective tensor product of a radical Banach algebra with a Banach algebra need not be
+radical: $\ell^1(S_2)\mathbin{\widehat\otimes}J$ contains an element of spectral radius at least
+$2^{-1/2}$.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:tensor} with $R=J$ and the generators of Theorem~\ref{thm:jsr}.
+An element of positive spectral radius does not lie in the Jacobson radical.
+\end{proof}
+
+The radicality of such tensor products is known when one factor is commutative
+(Aupetit~\cite{Aupetit79}) and was asked in general in~\cite{Shulman94,TS01,ST05}.
+It is also known that a radical Banach algebra all of whose projective tensor products with
+Banach algebras are radical is finitely quasinilpotent~\cite{TS01,ST05}, so
+Corollary~\ref{cor:tensor} follows from Corollary~\ref{cor:fqn} through that general theory;
+Proposition~\ref{prop:tensor} merely makes the offending element explicit.
+We therefore present Corollary~\ref{cor:tensor} as an immediate consequence, not as an
+independent result.
+It depends on the preprint's main theorem only through the kernel-checked facts of
+Theorem~\ref{thm:formal}; the passage to the tensor product is the short paper proof above and
+is not formalized.

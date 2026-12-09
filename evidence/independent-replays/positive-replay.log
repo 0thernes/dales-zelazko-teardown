@@ -1,0 +1,35 @@
+UTC 2026-12-08T22:39:53Z
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib cache /root/dz-audit-20261208/mathlib
+Workspace Mathlib pin 0df444a360eaa60ab8c11dca51a86af692955474
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+01e930fb328c1c25038ea041d8d242071b8fe7a41c6ec086991d977cfd91236f  lake-manifest.json
+696229b40daeba4df7bc2cedf5c1c16523846dae9b7cd206c1c0289157f80c08  DZTeardown/Dichotomy.lean
+2ae0ebd4e6a786686a23da7f01b23d1e4ee96ddb938fabefa5a2c6a4887a687b  /mnt/i/Dales-Zelazko-Teardown/evidence/positive-axioms.lean
+1c1d9e8a2c66edbd3a03a49540c1740aeb0b6091e83b388fd174bcf4b0091070  /mnt/i/Dales-Zelazko-Teardown/evidence/positive-replay.sh
+ef8cb0917c66d938fa544640fbf96502fbab970d45f771cc257044435f2ea728  /root/dz-audit-20261208/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/FiniteDimension.olean
+c39f75b3c4981fe74c393d6d6c74fa4f7c434d29652b9d519f534025eab49550  /root/dz-audit-20261208/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Banach.olean
+6752c5e411ce2c61ef178d5819a9904ef52819a0f2fdb52a39f1753f16f37481  /root/dz-audit-20261208/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean
+583e8777c6d988fea3567c2b80aa467fb45271e9d989d96346c3c59c983c1e36  /root/dz-audit-20261208/mathlib/.lake/build/lib/lean/Mathlib/Tactic/WLOG.olean
++ /root/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o /mnt/i/Dales-Zelazko-Teardown/evidence/positive-build/DZTeardown/Dichotomy.olean DZTeardown/Dichotomy.lean
++ /root/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker -v DZTeardown.Dichotomy
+replaying DZTeardown.Dichotomy
++ /root/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true --stdin
+DZTeardown.eq_top_of_forall_exists_norm_sub_le: [propext, Classical.choice, Quot.sound]
+DZTeardown.finrank_iSup_le_sum: [propext, Classical.choice, Quot.sound]
+DZTeardown.wordProducts: []
+DZTeardown.wordProducts_zero: []
+DZTeardown.mem_wordProducts_succ: []
+DZTeardown.wordProducts_finite: [propext, Classical.choice, Quot.sound]
+DZTeardown.wordProducts_const: [propext, Quot.sound]
+DZTeardown.HasLeftDecomposition: [propext, Classical.choice, Quot.sound]
+DZTeardown.exists_tail_decomposition: [propext, Classical.choice, Quot.sound]
+DZTeardown.finiteDimensional_of_wordProducts_small: [propext, Classical.choice, Quot.sound]
+DZTeardown.exists_hasLeftDecomposition: [propext, Classical.choice, Quot.sound]
+DZTeardown.exists_pos_forall_finiteDimensional: [propext, Classical.choice, Quot.sound]
+DZTeardown.exists_pos_forall_exists_wordProduct_le_norm: [propext, Classical.choice, Quot.sound]
+DZTeardown.finiteDimensional_of_principal: [propext, Classical.choice, Quot.sound]
+Axiom check passed for 14 declarations.
++ set +x
+988f54d43a1505bc1fa8c593b9751dd8f9552177c9ba63ca7c69cf74cae598b6  /mnt/i/Dales-Zelazko-Teardown/evidence/positive-build/DZTeardown/Dichotomy.olean
+PASS: source compilation, compiled-module kernel replay, and transitive axiom audit.

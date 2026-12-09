@@ -1,0 +1,78 @@
+{
+  "summary": "Section 5 holds, assuming Theorem 4.5, the contractive product and Lemma 3.3. I re-derived every constant in Lemma 5.1: the proof gives 1/80, and the statement's 1/90 is only a stronger hypothesis. Lemma 5.2 is correct. The quantifier order C → J0, J1, T → n → s is sound. An infinite series is handled by finite convolution plus Tonelli, and r_g(a)=0 follows. No adversarial element breaks the estimate; I confirmed independently that degree-1 elements are nilpotent. All defects are expository or in the paper-to-Lean correspondence: Lean's Lemma 5.1 has different constants and a sum-of-lengths inequality, and Lean proves only that some n has ‖a^n‖<1. Unremarked by the paper: the argument makes J_g uniformly topologically nil, and radicality of finite-degree elements rests entirely on Theorem 4.5. Nothing breaks Theorem 1.1.",
+  "checked_ok": [
+    "Lemma 5.1 (p.6) re-derived step by step. Lemma 3.1(d) gives S_j <= j*sum g(min(l_i,T_j)) <= jG, since T_j <= T_{J1} = T and g is monotone. (D_j^2/k_j)S_j <= j^-3 * jCn = Cn/j^2 <= Cn/J0^2 <= n/6. 2L_j <= 2L_{J1} <= n/6 follows from n >= 12L_{J1}. So (3) gives (2B_j+1)n_j^> >= 2n/3, hence n_j^> >= 2n/(6B_j+3) >= n/(5B_j); this needs only B_j >= 3/4, and the paper's B_j >= 8 is true. M_j - T_{j-1} >= M_j/2 = B_j/16. Then G >= sum_j (B_j/16j)(n/5B_j) = (n/80) sum 1/j > (n/90) sum 1/j > Cn.",
+    "Slope intervals (p.4, p.6): [T_{j-1},M_j) lies inside [T_{j-1},T_j) because M_j < T_j, so the intervals are pairwise disjoint, lie in [0,T_{J1}), and the slope on each is exactly 1/j.",
+    "Lemma 3.1(c),(d),(e) (p.4) re-derived from: s is nonincreasing, s = 1/j on [T_{j-1},T_j), and T_0 = 0. In particular g(1) = 1.",
+    "Lemma 2.2(b) (p.3) re-derived: (j+1)^3 D_j^2 = (j+1)^3 (M_j+1)^4 L^2 2^{4L} q^{2m_j} <= m_j (m_j+1)^4 q^{2m_j} <= 2^{2m_j} q^{2m_j} <= q^{4m_j} = k_j, using (m+1)^4 <= 2^m for m >= 17. Also M_j = m_j L >= 2T_{j-1} and M_j = B_j/8.",
+    "Lemma 5.2 (p.7) re-derived: adding 1 to x_k changes Delta by s(x_k) - s(sum x) >= 0, so Delta(l) >= Delta(min(l,T)) >= G - g(nT). Lean concavity_product_loss (l.6587-6591) states the same thing for an abstract monotone, discretely concave g, with T : Nat.",
+    "Theorem 4.5 and Lemma 5.1 fit together (p.6). Whether (3) fails depends only on (n, n_j^>, S_j), which are bucket statistics, and G is itself part of the bucket. So every bucket with G <= Cn violates (3) at some stage in [J0,J1].",
+    "The paper's own proof of Prop 4.4 (p.6) first bounds the number of short letters, i.e. the sum of short lengths, and only then weakens this to n - n_j^>. So Lean's (3'), in clipped_contamination_ineq (l.4018-4030, LHS = shortSet.card), is the paper's own intermediate inequality.",
+    "Final proof quantifiers (p.7): C → (J0, J1, T = T_{J1}) → n >= 12L_{J1} → s → buckets. Nothing depends on a. Lean matches (dzData_low_cost_proj_zero, l.7711-7734), and the Kronecker base is chosen after s (l.7780).",
+    "Infinite series (p.4, p.7): (a^n)_s is a finite sum over compositions of s (convolution product, a_0 = 0). Contractivity ‖u⊙v‖_2 <= ‖u‖_2‖v‖_2 (p.4) and Tonelli on nonnegative terms then bound the sum over surviving tuples by e^{-Cn+g(nT)}‖a‖_g^n.",
+    "Limit step (p.7): for fixed T, g(nT)/n = T·g(nT)/(nT) → 0 by Lemma 3.1(c). Hence limsup ‖a^n‖^{1/n} <= e^{-C}‖a‖_g, and since C is arbitrary, r_g(a) = 0 and ‖a^n‖ < 1 eventually.",
+    "Lean constant chain in exists_violating_stage_of_low_cost (l.6300-6448): (D2/k)S <= CN/J0^2 <= N/4, 2L_j <= N/4, N - t <= N/2 + 2Pt gives N <= 6Pt, and G >= (N/192) sum 1/j > CN. Self-consistent, since 32·6 = 192.",
+    "Adversarial case, single generator and all of H_1: the only tuple is (1^n), with G = n. Independent check: v^n = P_n(v0^{⊗n}), and for n >= 2L_1-1 every window contains a full aligned E_1-block on which the pairing with an alternating tensor in Λ^{k_1}F_1 is 0. So v^n = 0, consistent with (3) failing at j = 1.",
+    "Adversarial case, homogeneous element of huge degree l >= T: G = n·g(T) > Cn (g(T) >= T/J1, far larger than C), so the tuple survives, and Lemma 5.2 gives n·g(l) - g(nl) >= n·g(T) - g(nT). The bound holds. For C > g(l), T(C) > l automatically and the bucket vanishes.",
+    "Adversarial case, series with nonzero components in all degrees: the bound holds term by term over tuples; no failure.",
+    "Toy numerical check (audit/work/P6-radicality/scripts/sec5_toy_check.py, exact arithmetic, on a small stage table satisfying exactly the relations Lemma 5.1 uses): Lemma 5.2 held in 176,276 cases. The Lemma 5.1 chain was non-vacuous in 2,183 of 4,000 random tuples (J0 = 3, J1 = 4, C = 1.5) and every implication held. Lemma 3.1(d), (e) and the multi-stage sum also held.",
+    "Lemma 5.1 is vacuous for C < 1 because G >= n·g(1) = n. In effect J0 >= 3. This is harmless."
+  ],
+  "findings": [
+    {
+      "title": "Lean's 'Lemma 5.1' is a different statement from the printed Lemma 5.1",
+      "location": "Paper p.6 Lemma 5.1 and p.7 Table 1 row 'Lemma 5.1'; Lean exists_violating_stage_of_low_cost, l.6300-6320",
+      "cls": "conflict",
+      "severity": "minor",
+      "detail": "Table 1 presents exists_violating_stage_of_low_cost as the machine-checked Lemma 5.1, but the statements differ. The band is [J0+1, J0+k_band], not [J0, J1]. The hypotheses are 4C <= J0^2 (paper: 6C <= J0^2), 192C < sum 1/j (paper: 90C), n >= max 1 (8 L_{J1}) (paper: 12 L_{J1}), and B_j <= 32(M_j - T_{j-1}) (paper: 16). Lemma 3.1(d) and a multi-stage Lemma 3.1(e) appear as explicit hypotheses (hg_trunc, hg_sum). Most importantly, the inequality whose failure is concluded has as its left side the sum of the lengths of the short factors, not the count n - n_j^> as in (3). The two statements are incomparable: the paper has some stronger hypotheses, one weaker hypothesis and a stronger conclusion. So the printed Lemma 5.1 is not literally what was checked. The Lean chain is internally consistent and matches the paper's own proof of Prop 4.4, which bounds short letters first. Exposition and correspondence only; Theorem 1.1 is not affected.",
+      "evidence": "Lean l.6302-6303, l.6314, l.6318: 4*C <= J0^2; 192*C < sum; n >= max 1 (8*L); LHS (L_list.filter (x <= M j)).sum.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "The proof gives an unstated uniform bound, and radicality of finite-degree elements rests entirely on Theorem 4.5",
+      "location": "Paper p.7, proof of Theorem 1.1; Lean dzData_low_cost_proj_zero, l.7711-7734",
+      "cls": "blindspot",
+      "severity": "minor",
+      "detail": "J0, J1, T and the threshold 12L_{J1} depend only on C, so the bound is uniform: sup over a in J_g with ‖a‖ <= 1 of ‖a^n‖^{1/n} is at most e^{-C+g(nT)/n}. J_g would therefore be uniformly topologically nil, which the paper does not state. Second, for any a in H_1+...+H_m, choosing C > g(m) makes every bucket violate (3), so a^n = 0 for n >= 12L_{J1(C)}: finite-degree elements are nilpotent with an index depending only on m. Third, for homogeneous a in H_l, g(nl)/n → 0, so the weight contributes nothing to r_g(a). Radicality of all polynomial elements thus comes from Theorem 4.5 alone; the weight and Lemma 5.2 only control infinite tails. This contradicts nothing I could find. Müller's survey (lit/muller_nil_survey.txt l.78-125) records the Dixon–Müller example of a uniformly topologically nil algebra that is not topologically nilpotent, and lists finite quasinilpotence of radical algebras as open. I independently confirmed v^n = 0 for v in H_1 and n >= 2L_1-1, using alternation in Λ^{k_1}F_1. These strong consequences should be used as test cases by whoever audits Theorem 4.5.",
+      "evidence": "Lean l.7720-7733 builds J0, k_band, T and N0 from C alone; argument _ha is never used.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lemma 3.1(e) covers one stage but is cited for a sum over stages",
+      "location": "Paper p.6, last sentence of the proof of Lemma 5.1; p.4 Lemma 3.1(e); Lean hypothesis hg_sum, l.6310-6313",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "Lemma 5.1 needs g(min(l_i,T)) >= sum over j in [J0,J1] with l_i > M_j of (M_j - T_{j-1})/j. Lemma 3.1(e) gives this for a single j only. The multi-stage bound does hold. The stages with l_i > M_j form an initial segment; min(l_i,T) >= M_{j*}; and g(u) >= g(M_{j*}) >= the sum of [g(M_j) - g(T_{j-1})] over those stages, because the omitted increments are nonnegative by monotonicity. The paper compresses this into 'Lemma 3.1(e) gives'. Lean states the multi-stage fact as a separate hypothesis (hg_sum), which confirms that it is a distinct fact. Correct; exposition only.",
+      "evidence": "3.1(e): g(u)-g(T_{j-1}) >= (M_j-T_{j-1})/j for u >= M_j. That is one j; the proof sums over j.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lemma 5.1 is stated with 1/90 but its proof gives 1/80",
+      "location": "Paper p.6, statement and displayed final inequality of Lemma 5.1",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The proof yields G >= (n/80) sum_{J0..J1} 1/j, while the hypothesis is (1/90) sum > C. The statement assumes more than the proof needs, so it is harmless but inconsistent. Similarly, 'since B_j >= 8' is used where B_j >= 3/4 suffices: 2n/(6B_j+3) >= n/(5B_j) holds exactly when B_j >= 3/4. Lean is self-consistent with 32·6 = 192.",
+      "evidence": "sum (B_j/16j)(n/5B_j) = (n/80) sum 1/j; and (1/90) sum > C implies (1/80) sum > C.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lean never states r_g(a)=0; it proves only that some n has ‖a^n‖<1",
+      "location": "Paper p.7, last three lines of the proof of Theorem 1.1; Lean tsum_weighted_pow_le_exp_decay l.6755-6776 and dzData_exists_pow_norm_lt_one l.8102-8103",
+      "cls": "gap",
+      "severity": "cosmetic",
+      "detail": "The paper concludes limsup ‖a^n‖^{1/n} <= e^{-C}‖a‖_g for every C, hence r_g(a) = 0. Lean uses a single C = log(W+1)+2, with W = ‖a‖_g, and proves only that some n >= 1 has ‖a^n‖ < 1. That is all Lemma 3.3 needs. r = 0 then follows afterwards, because an ideal of quasi-invertible elements lies in the radical. The quasinilpotence claim as printed is therefore not formalised, though nothing depends on it.",
+      "evidence": "Lean l.6765-6766 and l.6772: ∃ n, 1 ≤ n ∧ ... < 1, with C := log(W+1)+2.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Overloaded notation on page 7: s, x_i and the type of T",
+      "location": "Paper p.7, Lemma 5.2 statement and proof, and proof of Theorem 1.1 (also offset s in Definition 2.1, p.3)",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "On page 7, s is the slope function in the proof of Lemma 5.2 and the output degree a few lines later in e^{g(s)}; on p.3 it is also a window offset. In the proof of Lemma 5.2, x_1..x_n are real variables, while x1, x2 are the algebra's generators. Lemma 5.2 allows 'any cutoff T >= 1', but g is defined on N only, so T must be a positive integer (Lean: T : Nat). No mathematical consequence.",
+      "evidence": "Proof of 5.2: Delta changes by s(x_k) - s(sum x_i); proof of 1.1: e^{g(s)}, s >= 1 the degree.",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\P6-radicality\\notes.md"
+}

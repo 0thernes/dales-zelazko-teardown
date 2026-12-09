@@ -1,0 +1,1 @@
+info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext, Classical.choice, Quot.sound]

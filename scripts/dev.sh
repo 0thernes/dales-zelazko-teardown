@@ -1,0 +1,206 @@
+#!/usr/bin/env bash
+# Developer commands for dales-zelazko-teardown (adapted from the Build Standard for LLMs v1.2.0 template).
+# Usage: scripts/dev.sh <command> [argument]
+#   detect | setup [lean|python|latex] | build | test | axioms | experiments | lint | bench | paper
+#   reproduce | llms | clean | release X.Y.Z
+# Stack: lean (the Lake workspace in lean/), python (tests in experiments/), latex (paper/, built with tectonic).
+# Lean steps run strictly one at a time: never two Lean processes that import Mathlib at once (AGENTS.md, known traps).
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+
+ACTION="${1:-help}"; shift || true
+STATUS=0
+PY=""
+
+has() { command -v "$1" >/dev/null 2>&1; }
+note() { printf '[dev] %s\n' "$*"; }
+skip() { note "skip $1: $2"; }
+utc() { date -u +%Y-%m-%dT%H:%M:%SZ; }
+run() { note "\$ $*"; "$@" || { note "failed ($?): $*"; STATUS=1; }; }
+in_lean() { note "\$ (cd lean && $*)"; ( cd lean && "$@" ) || { note "failed ($?): (cd lean && $*)"; STATUS=1; }; }
+
+# A working Python 3. On Windows, python3 can be an app-store alias that does not run, so try each candidate.
+pick_python() {
+  local c
+  [ -n "$PY" ] && return 0
+  for c in python3 python; do
+    if has "$c" && "$c" -c 'import sys; sys.exit(0 if sys.version_info[0] == 3 else 1)' >/dev/null 2>&1; then
+      PY="$c"; return 0
+    fi
+  done
+  return 1
+}
+
+detect_one() {
+  case "$1" in
+    lean) [ -f lean/lakefile.toml ] ;;
+    python) compgen -G 'experiments/test_*.py' >/dev/null 2>&1 ;;
+    latex) [ -f paper/main.tex ] ;;
+    *) return 1 ;;
+  esac
+}
+
+# ---------- setup ----------
+setup_lean() {
+  if ! has elan && ! has lake; then
+    note "elan not found: install it from https://github.com/leanprover/elan; it then installs the toolchain pinned in lean/lean-toolchain"
+    STATUS=1
+    return
+  fi
+  in_lean lake exe cache get
+}
+setup_python() {
+  pick_python || { skip python "no working Python 3 found"; return; }
+  if [ -f requirements.txt ]; then run "$PY" -m pip install -r requirements.txt; fi
+}
+setup_latex() {
+  if has tectonic; then note "tectonic found: $(tectonic --version 2>/dev/null | head -n 1)"
+  else skip latex "tectonic not installed (needed only for: just paper)"; fi
+}
+
+# ---------- build and checks ----------
+build_lean() {
+  has lake || { note "lake not found: run just setup"; STATUS=1; return; }
+  in_lean lake build
+}
+
+experiments() {
+  if ! compgen -G 'experiments/test_*.py' >/dev/null 2>&1; then skip python "no experiments/test_*.py"; return; fi
+  pick_python || { note "no working Python 3 found"; STATUS=1; return; }
+  local f
+  for f in experiments/test_*.py; do run "$PY" -I "$f"; done
+}
+
+test_all() {
+  run bash scripts/replay.sh
+  run bash scripts/check_axioms.sh
+  run bash scripts/negative-tests.sh
+  experiments
+}
+
+# Our own theorems: build DZTeardown, print the axioms of every reported declaration, then check them.
+axioms() {
+  has lake || { note "lake not found: run just setup"; STATUS=1; return; }
+  local log="evidence/axioms.log" rc
+  mkdir -p evidence
+  printf 'start %s\n' "$(utc)" | tee "$log"
+  # The exact sources this log is about.
+  ( cd lean && sha256sum DZTeardown.lean DZTeardown/*.lean Audit/Axioms.lean Audit/AxiomsExtras.lean ) 2>&1 | tee -a "$log"
+  # One module at a time, in dependency order. A plain `lake build DZTeardown` compiles Corollaries and
+  # Counterexample in parallel, and two Lean processes that import Mathlib can exhaust memory.
+  note "\$ (cd lean && lake build each module in dependency order && lake env lean Audit/Axioms.lean && lake env lean Audit/AxiomsExtras.lean)"
+  (
+    cd lean || exit 1
+    for m in DZTeardown.Dichotomy DZTeardown.Corollaries DZTeardown.Counterexample DZTeardown.CounterexampleExtras DZTeardown; do
+      echo "== lake build $m =="
+      lake build "$m" || exit $?
+    done
+    echo "== lake env lean Audit/Axioms.lean =="
+    lake env lean Audit/Axioms.lean || exit $?
+    echo "== lake env lean Audit/AxiomsExtras.lean =="
+    lake env lean Audit/AxiomsExtras.lean
+  ) 2>&1 | tee -a "$log"
+  rc=${PIPESTATUS[0]}
+  printf 'exit=%s\nend %s\n' "$rc" "$(utc)" | tee -a "$log"
+  [ "$rc" -eq 0 ] || { note "failed ($rc): build or axiom report of our own theorems"; STATUS=1; }
+  run bash scripts/check_axioms.sh "$log"
+}
+
+lint() {
+  # Report-only: findings are printed, never turned into a failing exit status.
+  if has shellcheck; then note "\$ shellcheck scripts/*.sh"; shellcheck scripts/*.sh || note "shellcheck reported findings (report-only)"
+  else skip lint "shellcheck not installed"; fi
+  if has ruff; then note "\$ ruff check experiments scripts"; ruff check experiments scripts || note "ruff reported findings (report-only)"
+  else skip lint "ruff not installed"; fi
+  if has mypy; then note "\$ mypy experiments"; mypy experiments || note "mypy reported findings (report-only)"
+  else skip lint "mypy not installed"; fi
+  note "Lean: the core linters (for example unused variables) print warnings during lake build; read the build output."
+}
+
+bench() {
+  note "no benchmarks apply: the project states no speed, memory or efficiency claim (repo.yaml: perf false, B26 n/a)."
+  note "The durations that scripts/replay.sh writes to evidence/replay.log are information, not benchmarks."
+}
+
+paper() {
+  has tectonic || { note "tectonic not installed: see https://tectonic-typesetting.github.io"; STATUS=1; return; }
+  note "\$ (cd paper && tectonic --keep-logs --outdir build main.tex)"
+  ( cd paper && mkdir -p build && tectonic --keep-logs --outdir build main.tex ) || { note "failed: paper build"; STATUS=1; }
+}
+
+reproduce() {
+  note "reproduce: clean replay end to end; logs go to evidence/replay.log and evidence/axioms.log"
+  note "removing the compiled output of this workspace, lean/.lake/build (the Mathlib cache in lean/.lake/packages stays)"
+  rm -rf lean/.lake/build
+  setup_lean
+  if [ "$STATUS" -ne 0 ]; then note "reproduce: setup failed; stopping"; return; fi
+  setup_python
+  test_all
+  axioms
+  if [ "$STATUS" -eq 0 ]; then note "reproduce: every step passed"; else note "reproduce: at least one step failed (see above)"; fi
+}
+
+# llms-full.txt = AGENTS.md, two blank lines, a rule of 78 dashes, a blank line, docs/build-standard.md.
+llms() {
+  if [ ! -f AGENTS.md ] || [ ! -f docs/build-standard.md ]; then note "AGENTS.md or docs/build-standard.md is missing"; STATUS=1; return; fi
+  local rule
+  rule="$(printf '%078d' 0 | tr 0 -)"
+  { cat AGENTS.md; printf '\n\n%s\n\n' "$rule"; cat docs/build-standard.md; } > llms-full.txt
+  note "llms-full.txt regenerated from AGENTS.md and docs/build-standard.md"
+}
+
+clean() { run rm -rf lean/.lake/build paper/build experiments/__pycache__ .pytest_cache .ruff_cache .mypy_cache; }
+
+# ---------- release ----------
+release() {
+  local v="${1:-}" d f
+  [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]] || { note "usage: dev.sh release X.Y.Z"; exit 2; }
+  if git rev-parse -q --verify "refs/tags/v$v" >/dev/null 2>&1; then note "tag v$v already exists"; exit 2; fi
+  grep -Eq "^## \[$v\]" CHANGELOG.md || { note "CHANGELOG.md has no '## [$v]' section; move the Unreleased notes under '## [$v] - $(date +%F)' first"; exit 2; }
+  if grep -E "^## \[$v\]" CHANGELOG.md | grep -q 'TODO'; then note "the CHANGELOG.md heading for $v still holds a TODO; write the release date (YYYY-MM-DD) first"; exit 2; fi
+  d="$(date +%F)"
+  printf '%s\n' "$v" > VERSION
+  if [ -f CITATION.cff ]; then
+    sed -i.bak -E "s/^version: .*/version: \"$v\"/" CITATION.cff && rm -f CITATION.cff.bak
+    if grep -q '^date-released:' CITATION.cff; then
+      sed -i.bak -E "s/^date-released: .*/date-released: \"$d\"/" CITATION.cff && rm -f CITATION.cff.bak
+    else
+      printf 'date-released: "%s"\n' "$d" >> CITATION.cff
+    fi
+  fi
+  if [ -f codemeta.json ]; then sed -i.bak -E "s/^(  \"version\": )\"[^\"]*\"/\1\"$v\"/" codemeta.json && rm -f codemeta.json.bak; fi
+  for f in VERSION CITATION.cff codemeta.json CHANGELOG.md; do [ -f "$f" ] && git add -- "$f"; done
+  git commit -m "Release v$v" || true
+  git tag -a "v$v" -m "v$v"   # plain annotated tag: this script never asks for a signature
+  if git remote get-url origin >/dev/null 2>&1; then
+    git push origin HEAD:main --follow-tags
+  else
+    note "no remote named origin: the commit and tag v$v exist only locally; nothing was pushed"
+  fi
+}
+
+case "$ACTION" in
+  detect) for s in lean python latex; do if detect_one "$s"; then echo "$s=true"; else echo "$s=false"; fi; done ;;
+  setup)
+    case "${1:-all}" in
+      lean) setup_lean ;;
+      python) setup_python ;;
+      latex) setup_latex ;;
+      all) setup_lean; setup_python; setup_latex ;;
+      *) note "unknown stack '$1' (lean, python or latex)"; exit 2 ;;
+    esac ;;
+  build) build_lean ;;
+  test) test_all ;;
+  axioms) axioms ;;
+  experiments) experiments ;;
+  lint) lint ;;
+  bench) bench ;;
+  paper) paper ;;
+  reproduce) reproduce ;;
+  llms) llms ;;
+  clean) clean ;;
+  release) release "${1:-}" ;;
+  help|-h|--help) sed -n '2,7p' "$0"; exit 0 ;;
+  *) sed -n '2,7p' "$0" >&2; note "unknown command '$ACTION'"; exit 2 ;;
+esac
+exit "$STATUS"

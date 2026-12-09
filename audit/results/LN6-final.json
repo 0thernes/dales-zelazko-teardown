@@ -1,0 +1,84 @@
+{
+  "summary": "Lines 7579-8185 assemble the disproof faithfully. dzData is the paper's A_g data: H_n = ⋂_j H_n^{[j]}, and g has slope 1/j on [T_{j−1}, T_j). dzData_low_cost_proj_zero is the step \"buckets with G ≤ Cn vanish\". OMA.disproof proves exactly the negation of the official statement, and no construct in the file changes its meaning. What is proved about powers: for every a in augIdeal dzData there is some n ≥ 1 with ‖aⁿ‖ < 1, in the weighted ℓ¹ norm. For one element this only gives r(a) < 1. Over the whole ideal it is equivalent to r(a) = 0 (apply it to c·a for every scalar c), but neither r_g(a) = 0 nor that scaling step is formalized. The main defect: the paper says all of Theorem 1.1 is machine-checked, yet the Jacobson-radical, codimension, right-ideal and two-sided generation clauses, and Corollary 1.2, have no Lean counterpart.",
+  "checked_ok": [
+    "dzData (L7586-7595) has the paper's data: H := H_fiber with H_fiber n = ⨅ j, windowFiber (stageData j).E n (L1590-1592), which is Lemma 2.3(b)'s H_n = ⋂_j H_n^{[j]}. The fields H_zero, H_ne_bot and H_mul are Lemma 2.3(a-c); g := gWeight with g_zero, g_nonneg, g_mono, g_subadd is Lemma 3.1(a),(b) (p.4).",
+    "gWeight (L1800) is Σ_{i<n} stepSlope i, and stepSlope = 1/j on [T_{j−1}, T_j) with T_0 = 0. This is exactly the paper's s(u) and g(n) = Σ_{u<n} s(u) (p.4 §3).",
+    "WeightedAlg (L2410) and norm_def (L2698): ‖a‖ = Σ' e^{g(n)}‖a_n‖₂. The product is (ab)_s = Σ_{p+q=s} P_{H_s}(a_p ⊗ b_q) (L2093, L2460), the unit is 1 ∈ Vec 0, and scalars act coefficientwise. This matches p.4: u⊙v = P_{m+n}(u⊗v), the convolution product and ‖a‖_g. The algebra lives in Type, as `∀ (A : Type)` requires.",
+    "augIdeal (L3018) = {a | a.coeff 0 = 0}, which is the paper's J_g = {a_0 = 0} (p.4).",
+    "disproof_of_pow_lt_one (L3312) takes exactly Lemma 3.3's hypothesis, '∀ a ∈ J_g ∃ n ≥ 1 with ‖aⁿ‖ < 1' (p.5). Its conclusion restates the official `main` verbatim. OMA.disproof (L8182) applies it to dzData and dzData_exists_pow_norm_lt_one with fully qualified names.",
+    "dzData_exists_pow_norm_lt_one (L8102) proves ∀ a ∈ augIdeal dzData, ∃ n ≥ 1, ‖aⁿ‖ < 1. Its chain is pow_coeff_eq_sum_tuples (L3398), then low-cost tuples vanish (L7711), then ‖P x‖ ≤ ‖x‖ and ‖tprodList‖ = Π‖a_{l_i}‖ (L3347), then tsum_weighted_pow_le_exp_decay (L6755). That finisher uses concavity_product_loss (Lemma 5.2) at L6809, so the paper's bound ‖aⁿ‖ ≤ e^{−Cn+g(nT)}‖a‖ⁿ (p.7) is reproduced.",
+    "The exported statement over all a ∈ augIdeal is logically equivalent to 'every element of augIdeal is quasinilpotent'. Reason: c•a ∈ augIdeal; ‖(c•a)ⁿ‖ = |c|ⁿ‖aⁿ‖ (rawNorm_smul, L2729, is an equality); ‖1‖ = 1 (L2818), so r(a) ≤ ‖aⁿ‖^{1/n}. Hence r(a) < 1/|c| for every c, and the converse follows from Gelfand's formula. Nothing is lost for Lemma 3.3.",
+    "dzData_low_cost_proj_zero (L7711) is not vacuous where it is used. g(1) = 1 (stageEndIndex 0 = 1), so every n-tuple costs at least n. For C < 1 the statement is vacuous, but for C ≥ 1 the all-ones tuple is low-cost, and the finisher uses C = log(‖a‖+1)+2 ≥ 2 (L6772). Its cutoff T = T_{J₁} and the cost Σ g(min(l_i,T)) ≤ Cn match Lemma 5.1. N₀ and T are chosen before s. The unused hypothesis `_ha` only makes the statement stronger.",
+    "The bucket assembly at L7766-8098 is correct. The Kronecker digits encode length, denom·g(min(x,T)), and for each stage (#{x > M_j}, Σ_{x≤M_j} x, Σ min(x,T_j)). Base exceeds s·bound, so the encoding is injective. Bucket members share length and cost, so each bucket lies inside the low-cost set. The violation predicate is rewritten through extractLongs_stats_eq using L_j = k_j B_j and T_j = 2L_j. Test vectors y ∈ H_s ⊆ H_s^{[j]} come from H_fiber_le_windowFiber, as in the proof of Theorem 4.5 (p.6).",
+    "gWeight_step_antitone (L7612) is Lemma 3.1(a) concavity. gWeight_mul_div_tendsto_zero (L7617) is 'Lemma 3.1(c) gives g(nT)/n → 0' (p.7). gWeight_telescope_sum (L7636) is the per-factor form of Lemma 3.1(e) plus disjointness of the intervals [T_{j−1}, M_j) used in Lemma 5.1. The helpers castVec_eq_vecCast, weighted_tprodList_eq_tprodList and orthogonalProjection_eq_zero_of_inner_zero are correct bridges. The duplicate definitions tuplesOfSum (L3324/L6642) and tprodList (L3340/L6890) are reconciled correctly (L7601, L8147).",
+    "Item 4, whole file: there is no set_option, attribute command, macro/syntax/notation/elab, axiom, opaque/unsafe/partial/implemented_by/extern, #eval/#exit, sorry or native_decide; the only attributes are @[simp]. The instances are Prop-valued on D.H n, plus the instance tower on the new type WeightedAlg D; none can shadow a Mathlib instance. The statement comes from `import OMAStatements.S_dales_zelazko_conjecture`. `type_of%` inlines only main's type, so the sorry in main's body is not referenced. The checker's root-qualified guard (tools_check.sh L144-165) rules out name shadowing.",
+    "Table 1 (p.7 image) line numbers for my range are correct: dzData_exists_pow_norm_lt_one at 8102 and OMA.disproof at 8182. The other Table 1 line numbers also match the declarations. The .layout.txt misaligns Table 1's rows; the image is authoritative.",
+    "§6 file identity: SHA-256 9a4834d84035…d33c99dd and 8,185 lines match the paper (wc -l, sha256sum)."
+  ],
+  "findings": [
+    {
+      "title": "Paper says all of Theorem 1.1 is machine-checked; Lean proves only its ¬DZ consequence",
+      "location": "Paper p.1 abstract, p.2 §1.2, p.7 Table 1 row 'Theorem 1.1'; Lean L8182-8185, L3312-3317, L3177",
+      "cls": "error",
+      "severity": "major",
+      "detail": "OMA.disproof states only ¬(official DZ statement), which is the 'In particular' clause of Theorem 1.1 (p.1). None of the following is stated in any Lean declaration: J_g is the Jacobson radical; J_g has codimension 1; J_g is the unique maximal proper right ideal; J_g = x1 A_g + x2 A_g (right generation); J_g is generated by the two specific elements x1 = P_1(e_0), x2 = P_1(e_1). augIdeal_fg states only `(augIdeal D).FG`, as a left ideal. Even Lemma 3.3's conclusion 'J_g is the unique maximal proper left ideal' exists only as an internal step (hM_eq, L3299), not as an exported theorem. A whole-file grep finds no spectralRadius, jacobson, MulOpposite or right-ideal construct. The DZ disproof itself is unaffected; the coverage claim is overstated.",
+      "evidence": "p.2: \"the entire proof of Theorem 1.1 has been formally machine-checked\" vs L8182 `¬ (type_of% @OMA.S_dales_zelazko_conjecture.main)`",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Quasinilpotence r_g(a)=0 and the limsup bound are not stated in Lean",
+      "location": "Paper p.7 proof of Theorem 1.1 (last 3 lines) and p.2 §1.1; Lean L8102-8103, L6762-6776",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "Lean exports only ∀ a ∈ augIdeal, ∃ n ≥ 1, ‖aⁿ‖ < 1. The proof establishes the tail bound for every C (L8112) but then discards it: the finisher fixes the single value C = log(‖a‖+1)+2 (L6772) and returns one n. For a single element this certifies only r(a) < 1. The paper's 'limsup ‖aⁿ‖^{1/n} ≤ e^{−C}‖a‖_g', 'r_g(a) = 0' and '‖aⁿ‖_g < 1 for sufficiently large n' have no Lean counterpart. They follow from the Lean statement only through an unformalized scaling argument (apply it to c·a ∈ augIdeal). This is enough for Lemma 3.3 and ¬DZ, but the 'radical' property that Corollary 1.2 and the PR body ('r_g(a) = 0', 'J_g = Jac(A_g)') rely on is not machine-checked as stated.",
+      "evidence": "L8103 `∃ n : ℕ, 1 ≤ n ∧ ‖a ^ n‖ < 1`; L6772 `C := Real.log (W + 1) + 2`",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Corollary 1.2 (ρ({x1,x2}) > 0) has no Lean counterpart",
+      "location": "Paper p.2 Corollary 1.2 and p.1 abstract; Lean file (whole), Table 1 p.7",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "The claimed refutation of the Shulman–Turovskii finite quasinilpotence conjecture is not formalized. The Lean file has no joint spectral radius, no named generators x1 and x2, and no statement that augIdeal is a radical algebra (see the r_g(a) = 0 finding). Table 1 has no row for Corollary 1.2. The abstract says every step of the proof has been formally verified. Corollary 1.2 rests on paper-only arguments.",
+      "evidence": "Whole-file grep for joint|spectral|quasinil: no matches beyond docstrings; Table 1 lists no Corollary 1.2 row",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lean's harmonic-band constants differ from the paper's Lemma 5.1 and proof of Theorem 1.1",
+      "location": "Lean L7720-7733, L6302-6306, L6314; Paper p.6 Lemma 5.1 and its proof, p.7 proof of Thm 1.1",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "Lean chooses 4C ≤ J₀² (paper: C/J₀² ≤ 1/6), requires harmonic mass > 192C over [J₀+1, J₀+k] (paper: (1/90)Σ_{j=J₀}^{J₁} 1/j > C over [J₀, J₁]), uses N₀ = max 1 (8L_{J₁}) (paper: n ≥ 12L_{J₁}), and assumes B_j ≤ 32(M_j − T_{j−1}) (paper: M_j − T_{j−1} ≥ B_j/16). Both sets are internally consistent: in Lean, n/4 + n/4 gives n_j^> ≥ n/(6B_j) and 192 = 32·6; in the paper, 80 = 16·5. Because N₀ and T are existential in dzData_low_cost_proj_zero (L7713), the final theorem is unaffected. Still, Table 1's pairing of Lemma 5.1 with exists_violating_stage_of_low_cost is not literal.",
+      "evidence": "L7733 `N₀ := max 1 (8 * (stageData J₁).L)`; L7730 `harmonic_band J₀ (192 * C)` vs p.6 'n ≥ 12L_{J1}'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lean's inequality (3) and bucket statistic differ from the paper's",
+      "location": "Lean L6318-6320, L6004-6005, L7766-7778, L8051-8097; Paper p.6 Prop 4.4 (3), Theorem 4.5",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "Lean's violation predicate has the short-letter total Σ_{l_i ≤ M_j} l_i on its left side. The paper's (3) has n − n_j^>, the number of short factors. To keep that left side constant on a bucket, Lean adds a per-stage coordinate Σ_{x ≤ M_j} x (digit rem = 1) that the paper's bucket b = (n, (n_j^>, S_j), G) lacks. Since every l_i ≥ 1, Σ_{l_i≤M_j} l_i ≥ n − n_j^>, so failure of the paper's (3) implies failure of Lean's version. Lean's Lemma 5.1 counterpart therefore concludes a weaker violation, and its Theorem 4.5 counterpart needs only that weaker violation. The paper's own proof of Prop 4.4 bounds short letters, so the Lean variant is what the argument supports and the chain is sound. Table 1's pairings for Prop 4.4, Theorem 4.5 and Lemma 5.1 are therefore not literal.",
+      "evidence": "L6318 `((L_list.filter (fun x => x ≤ M j)).sum : ℝ) ≤ ...` vs p.6 (3) n − n_j^> ≤ (D_j²/k_j)S_j + 2B_j n_j^> + 2L_j",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Proof file size given as 399.0 KiB; actual 398.9 KiB",
+      "location": "Paper p.7 §6 first bullet (also p.2 §1.2)",
+      "cls": "error",
+      "severity": "cosmetic",
+      "detail": "The file whose SHA-256 and 8,185-line count match the paper is 408,470 bytes. 408,470 / 1024 = 398.90 KiB, which does not round to 399.0.",
+      "evidence": "wc -c = 408470; sha256 9a4834d84035…d33c99dd matches the paper",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "OMA.disproof docstring claims uniqueness and 2-generation that no statement proves",
+      "location": "Lean L8178-8181; L3177 augIdeal_fg",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The docstring says the algebra's unique maximal left ideal is the 2-generated augmentation ideal. No exported theorem states uniqueness or a two-element generating set: augIdeal_fg concludes only `(augIdeal D).FG`. Docstrings are not checked by the kernel.",
+      "evidence": "L8181 \"its unique maximal left ideal is the 2-generated augmentation ideal\" vs L3177 `(augIdeal D).FG`",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\LN6-final\\notes.md"
+}

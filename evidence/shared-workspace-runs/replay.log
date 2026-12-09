@@ -1,0 +1,34 @@
+start 2026-12-08T22:30:30Z
+platform: MINGW64_NT-10.0-29704 x86_64
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd *Upstream/DalesZelazkoDisproof.lean
+4c93c815550614cafe139a02ba4c0b1849dd639af2ad44fb1d535c3ee276b498 *OMAStatements/S_dales_zelazko_conjecture.lean
+== lake build OMAStatements Upstream ==
+⚠ [8706/8711] Built OMAStatements.S_dales_zelazko_conjecture (426s)
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+✔ [8707/8711] Built OMAStatements (83s)
+✔ [8709/8711] Built Upstream.DalesZelazkoDisproof (84s)
+✔ [8710/8711] Built Upstream (22s)
+Build completed successfully (8711 jobs).
+
+real	9m27.402s
+user	0m0.015s
+sys	0m0.047s
+build exit=0
+== replay guards: lake env lean Audit/Replay.lean ==
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Replay.not_dalesZelazko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Replay.exists_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m36.054s
+user	0m0.015s
+sys	0m0.046s
+replay exit=0
+== leanchecker on the upstream module ==
+
+real	1m48.627s
+user	0m0.000s
+sys	0m0.046s
+leanchecker exit=0
+end 2026-12-08T22:42:23Z

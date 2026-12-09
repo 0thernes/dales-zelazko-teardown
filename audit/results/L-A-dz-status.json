@@ -1,0 +1,266 @@
+{
+  "answer": "First appearance: Dales–Żelazko, Studia Math. 212 (2012) 173–193, Conjecture p.177: a unital complex Banach algebra whose maximal left ideals are all algebraically finitely (or singly) generated is finite-dimensional. Paper and Lean statement match (checked OK). Żelazko had posed it as Problem II (Commun. Math. Appl. 3 (2012), Jan 2012); the 'conjecture' wording appears in DKKKL arXiv v1 (Aug 2012) and DZ12.\n\nProved for: commutative algebras (Ferreira–Tomassini 1978; DZ12); C*-algebras (asserted DZ12 p.177, proved Blecher–Kania 2014); B(E) for c0, ℓp, Lp, C(K), injective E (DKKKL13; paper's examples checked OK) and reflexive E (White 2018); all group algebras, monoid and weighted algebras in many cases (White 2017); ℓ1(G,ω) for virtually soluble or virtually free G (White 2023).\n\nMisattributions: the C*-case and 'various semisimple algebras' are not DKKKL13's; [Z05] does not exist; [Z90] is an unrelated 1994 paper; [ST98] has the wrong title and year; the '1998 Shulman–Turovskii conjecture' is an open problem from Turovskii 1985.\n\nNo source singles out the paper's two 'obstructions'. Named open cases: B(E) for general E (primitive, nonzero socle), ℓ1(M), general Beurling algebras, White's Grigorchuk-type hard cases. For dim A/rad A < ∞ only DZ12 Lemma 2.9 and the commutative local case were known; own derivation: this class reduces exactly to local algebras, and a counterexample forces ρ(generators) ≥ 1/C > 0.\n\nNo earlier claimed proof or counterexample found; Kania–Laustsen (Aug 2026) still call it open. The printed proof of Corollary 1.2 is invalid as written, but its conclusion follows from Theorem 1.1.",
+  "facts": [
+    {
+      "claim": "The Conjecture is stated on p.177: a unital Banach algebra over C in which all maximal left ideals are finitely (or even singly) generated is finite-dimensional; 'finitely generated' is algebraic, M = A#a1+...+A#an ((1.1), p.174).",
+      "source_title": "H. G. Dales and W. Żelazko, Generators of maximal left ideals in Banach algebras, Studia Math. 212(2) (2012) 173–193",
+      "url": "https://eprints.lancs.ac.uk/id/eprint/64456/1/dales_zelazko_studia_final.pdf",
+      "confidence": "verified-primary",
+      "year": "2012",
+      "note": "DOI 10.4064/sm212-2-5; received 11 Sep 2012; arXiv:1209.3530 (17 Sep 2012). Same paper: commutative case via Ferreira–Tomassini; C*-case asserted 'rather easily' without proof (p.177); Lemma 2.9, Thm 2.10, Ex. 3.4 (commutative local case). Credits no earlier Żelazko question."
+    },
+    {
+      "claim": "Żelazko posed the question earlier as 'Problem II' (p.112): does the left (right) version of the Ferreira–Tomassini theorem hold?",
+      "source_title": "W. Żelazko, Around the Grauert and Remmert Theorem, Commun. Math. Appl. 3(1) (2012) 109–119",
+      "url": "https://www.journals.rgnpublications.com/index.php/cma/article/view/149",
+      "confidence": "verified-primary",
+      "year": "2012",
+      "note": "Published 29 Jan 2012; DOI 10.26713/cma.v3i1.149. Cites Studia Math. 112 (1994) only for an unrelated example (Ex. 4.1)."
+    },
+    {
+      "claim": "DKKKL arXiv v1 (23 Aug 2012) states the conjecture, crediting Dales–Żelazko 'in preparation'; v1 has no C*-algebra sentence.",
+      "source_title": "Dales, Kania, Kochanek, Koszmider, Laustsen, arXiv:1208.4762v1",
+      "url": "https://arxiv.org/abs/1208.4762v1",
+      "confidence": "verified-primary",
+      "year": "2012"
+    },
+    {
+      "claim": "DKKKL13 proves results only for B(E): DZ holds for E = c0, ℓp (1≤p<∞), Lp[0,1] (1≤p<∞), C(K) for every infinite compact metric K (so C[0,1]), injective spaces such as ℓ∞, among others. It reports the C*-case only as 'known', with the proof deferred to Blecher–Kania (then in preparation).",
+      "source_title": "H. G. Dales, T. Kania, T. Kochanek, P. Koszmider, N. J. Laustsen, Maximal left ideals of the Banach algebra of bounded operators on a Banach space, Studia Math. 218(3) (2013) 245–286",
+      "url": "https://arxiv.org/abs/1208.4762",
+      "confidence": "verified-primary",
+      "year": "2013",
+      "note": "Read v3 (journal version). Acknowledgements credit Blecher and Rørdam for the C*-case."
+    },
+    {
+      "claim": "C*-algebras satisfy the Dales–Żelazko conjecture.",
+      "source_title": "D. P. Blecher and T. Kania, Finite generation in C*-algebras and Hilbert C*-modules, Studia Math. 224(2) (2014) 143–151",
+      "url": "https://arxiv.org/abs/1402.4411",
+      "confidence": "verified-primary",
+      "year": "2014",
+      "note": "DOI 10.4064/sm224-2-3."
+    },
+    {
+      "claim": "DZ holds for all group algebras, for M(G,ω) with G non-discrete, for weakly right cancellative monoids, for radial weights, and for every weight when [G:G'] is infinite. It remains open for B(E) with arbitrary E, for ℓ1(M) with M an arbitrary monoid, and for arbitrary weighted group algebras.",
+      "source_title": "J. T. White, Finitely-generated left ideals in Banach algebras on groups and semigroups, Studia Math. 239(1) (2017) 67–99",
+      "url": "https://arxiv.org/abs/1612.05915",
+      "confidence": "verified-primary",
+      "year": "2017",
+      "note": "DOI 10.4064/sm8743-1-2017. Journal data corroborated by White 2023's reference list."
+    },
+    {
+      "claim": "A unital dual Banach algebra with a proper weak*-dense left ideal satisfies DZ, so B(E) satisfies DZ for every reflexive E. The conjecture remains open for arbitrary E.",
+      "source_title": "J. T. White, Banach algebras on groups and semigroups, PhD thesis, Lancaster University (2018), Lemma 2.2.6 and Cor. 2.2.7",
+      "url": "https://eprints.lancs.ac.uk/id/eprint/125490/",
+      "confidence": "verified-primary",
+      "year": "2018"
+    },
+    {
+      "claim": "If G is infinite and virtually soluble or virtually free, then for any weight ℓ1(G,ω) has a non-finitely-generated maximal left ideal of finite codimension. For f.g. infinite simple groups and just-infinite branch groups (e.g. Grigorchuk, Gupta–Sidki) with ω = 2^|t|, every finite-codimension left ideal is f.g.; the author calls these hard cases and leaves them unresolved. No counterexample was known.",
+      "source_title": "J. T. White, On the Dales–Żelazko conjecture for Beurling algebras on discrete groups, arXiv:2206.13989v2; Proc. Edinb. Math. Soc. 66(3) (2023) 613–624",
+      "url": "https://arxiv.org/abs/2206.13989",
+      "confidence": "verified-primary",
+      "year": "2023",
+      "note": "Content checked in arXiv v2. Journal volume and pages come only from a Cambridge Core listing (secondary)."
+    },
+    {
+      "claim": "Kania–Laustsen (21 Aug 2026) say the general problem remains open, and expressly do not claim to have solved the general conjecture or B(E) for arbitrary E. They treat the right-sided version, which is equivalent via the opposite algebra.",
+      "source_title": "T. Kania and N. J. Laustsen, Maximal right ideals of the Banach algebra of bounded operators on a Banach space, arXiv:2608.21335v1",
+      "url": "https://arxiv.org/abs/2608.21335",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "Dales (2019) says no counterexample is known, and asks whether infinite pseudo-finite semigroups could give one.",
+      "source_title": "H. G. Dales, York Algebra Seminar slides on maximal left ideals, 20 Feb 2019",
+      "url": "https://www-users.york.ac.uk/~varg1/Yorkmaxleftideals.pdf",
+      "confidence": "verified-primary",
+      "year": "2019"
+    },
+    {
+      "claim": "Dales (2014) calls it 'a conjecture of Żelazko' and says it holds for all commutative Banach algebras, all C*-algebras and B(E) for very many E.",
+      "source_title": "H. G. Dales, talk abstract, University of Sussex, 27 Oct 2014",
+      "url": "http://users.sussex.ac.uk/~gk207/APDE_abs_dales.pdf",
+      "confidence": "verified-primary",
+      "year": "2014"
+    },
+    {
+      "claim": "The paper's [ST74] and [FT78] carry the same bibliographic data as in DZ12's reference list: Sinclair–Tullo, Math. Ann. 211 (1974) 151–153; Ferreira–Tomassini, Ann. Sc. Norm. Sup. Pisa (4) 5 (1978) 471–488.",
+      "source_title": "DZ12 reference list [8], [13]",
+      "url": "https://eprints.lancs.ac.uk/id/eprint/64456/1/dales_zelazko_studia_final.pdf",
+      "confidence": "verified-primary",
+      "year": "2012",
+      "note": "EuDML gives 151–154 for ST74. Not material."
+    },
+    {
+      "claim": "Banach Center Publ. 67 (2005) contains no article titled 'Banach algebras whose maximal ideals are finitely generated'. Pages 369–384 are Trapani's article, and Żelazko's only article is pp.405–411, 'A characterization of characters in complex m-pseudoconvex algebras'. The volume does contain Shulman–Turovskii, 'Topological radicals, I', pp.293–333.",
+      "source_title": "IMPAN, Banach Center Publications vol. 67 (Topological Algebras, their Applications, and Related Topics, eds. Jarosz and Sołtysiak, 2005), table of contents",
+      "url": "https://www.impan.pl/en/publishing-house/banach-center-publications/all/67",
+      "confidence": "verified-primary",
+      "year": "2005",
+      "note": "Re-fetched 8 Dec 2026."
+    },
+    {
+      "claim": "The paper's [Z90] is Żelazko, 'On topologization of countably generated algebras', Studia Math. 112 (1994) 83–88. It is about topologizing countably generated algebras, not about finitely generated maximal ideals.",
+      "source_title": "Studia Math. 112 (1994) 83–88, DOI 10.4064/sm-112-1-83-88",
+      "url": "https://eudml.org/doc/216139",
+      "confidence": "verified-secondary",
+      "year": "1994",
+      "note": "Bibliographic records seen via search; EuDML returned 403. Its use in Żelazko 2012 (Ex. 4.1) was checked directly."
+    },
+    {
+      "claim": "The paper's [ST98] is really 'Joint spectral radius, operator semigroups, and a problem of W. Wojtyński', J. Funct. Anal. 177 (2000) 383–441.",
+      "source_title": "V. S. Shulman and Yu. V. Turovskii, J. Funct. Anal. 177 (2000), DOI 10.1006/jfan.2000.3640",
+      "url": "https://doi.org/10.1006/jfan.2000.3640",
+      "confidence": "verified-secondary",
+      "year": "2000",
+      "note": "Title confirmed by the authors' own reference [19] in Topological radicals I (2005) and by the MaRDI/zbMATH record (Zbl 0980.47008). ScienceDirect returned 403."
+    },
+    {
+      "claim": "Müller (1994) states as an open problem, citing Turovskii (Baku, 1985), whether every radical Banach algebra is finitely quasinilpotent (r(F) = 0 for every finite F). A positive answer is known for commutative algebras and for algebras of compact operators (Shulman 1984).",
+      "source_title": "V. Müller, Nil, nilpotent and PI-algebras, Banach Center Publ. 30 (1994) 259–265",
+      "url": "https://users.math.cas.cz/~muller/nil.pdf",
+      "confidence": "verified-primary",
+      "year": "1994"
+    },
+    {
+      "claim": "Shulman–Turovskii (2005) call joint quasinilpotence of finite (or precompact) sets in radical Banach algebras an open problem. They do not call it a conjecture.",
+      "source_title": "V. S. Shulman and Yu. V. Turovskii, Topological radicals, I, Banach Center Publ. 67 (2005) 293–333",
+      "url": "https://arxiv.org/abs/1208.4573",
+      "confidence": "verified-primary",
+      "year": "2005"
+    },
+    {
+      "claim": "The Lean target is ∀ A [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A], (∀ M : Ideal A, M.IsMaximal → M.FG) → Module.Finite ℂ A. In Mathlib, Ideal A = Submodule A A (left ideals) and FG is algebraic finite generation, so this matches DZ12's finitely generated form.",
+      "source_title": "upstream/pr/dales-zelazko-conjecture.statement.lean (read only; nothing compiled)",
+      "url": "file:///I:/Dales-Zelazko-Teardown/upstream/pr/dales-zelazko-conjecture.statement.lean",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "Kania's homepage lists the Dales–Żelazko problem under Open Problems as posed by Dales and Żelazko in 2012 and known for commutative and C*-algebras. It does not mention a counterexample or Grigorchuk.",
+      "source_title": "T. Kania, homepage, Open Problems section",
+      "url": "https://users.math.cas.cz/~kania/",
+      "confidence": "verified-secondary",
+      "year": "2026",
+      "note": "Seen only through a fetch summarizer on 8 Dec 2026. An earlier fetch the same day did not show this entry."
+    },
+    {
+      "claim": "A news-tracker issue (8 Dec 2026) reports the claimed disproof as an unmerged, unrefereed PR, and says Kania posed the problem as a challenge on X on 5 Dec 2026.",
+      "source_title": "GitHub issue jaredec/todayinai#64",
+      "url": "https://github.com/jaredec/todayinai/issues/64",
+      "confidence": "verified-secondary",
+      "year": "2026",
+      "note": "From Exa metadata: PR #227766 is open, author faddat, created 2026-12-08T14:09:23Z."
+    },
+    {
+      "claim": "Kania's X posts of 5–8 Dec 2026 are known only from search snippets: a challenge to AI models, a bet on a counterexample of the form ℓ1(Grigorchuk group, some weight), and a 6 Dec reply 'Lovely but this seems really hard'.",
+      "source_title": "X posts by T. Kania (@mathsy_pl), quoted in N. Marotta's post (status 2129551412749045991)",
+      "url": "https://x.com/mathsy_pl/status/2130310168751800354",
+      "confidence": "unverified",
+      "year": "2026",
+      "note": "x.com returned HTTP 402."
+    }
+  ],
+  "findings": [
+    {
+      "title": "[Z05] is a nonexistent citation",
+      "location": "p.8 References [Z05]; cited p.1 §1 para 1 ('following earlier questions of Żelazko [Z90, Z05]')",
+      "cls": "error",
+      "severity": "major",
+      "detail": "The paper cites W. Żelazko, 'Banach algebras whose maximal ideals are finitely generated', Banach Center Publ. 67 (2005) pp.375–379. The BCP 67 table of contents (eds. Jarosz and Sołtysiak, 2005) has no such article. Pages 369–384 are Trapani's survey of C*-seminorms on partial *-algebras, and Żelazko's only article is pp.405–411, 'A characterization of characters in complex m-pseudoconvex algebras'. An exact-title web search found no such paper anywhere, and DZ12's reference list has no such item. The same volume does contain Shulman–Turovskii, 'Topological radicals, I' (pp.293–333), which states the joint-quasinilpotence problem, a possible source of the confusion. The reference should be removed, and the real precursor cited instead: Żelazko 2012, Commun. Math. Appl. 3, Problem II.",
+      "evidence": "IMPAN BCP 67 contents: pp.369–384 Trapani; Żelazko only pp.405–411; no such title.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "[Z90] is unrelated and mis-keyed; the real earlier question is uncited",
+      "location": "p.1 §1 para 1; p.8 References [Z90]",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "[Z90] is Żelazko, 'On topologization of countably generated algebras', Studia Math. 112 (1994) 83–88. It is about complete locally convex topologies on countably generated algebras and poses no question about finitely generated maximal ideals; the key's '90' does not match 1994. The claim of 'earlier questions of Żelazko' is true in substance, but the actual source is Żelazko, 'Around the Grauert and Remmert Theorem', Commun. Math. Appl. 3(1) (2012) 109–119, published 29 Jan 2012. Its Problem II on p.112 asks for the left/right version of the Ferreira–Tomassini theorem, and it cites the 1994 paper only for an unrelated example. DZ12 itself credits no earlier Żelazko question; Dales (2014) calls it 'a conjecture of Żelazko'.",
+      "evidence": "Żelazko 2012, p.112: 'Is it true the left (right) version of the Theorem 2.2?'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "C*-algebras and 'various semisimple Banach algebras' misattributed to DKKKL13",
+      "location": "p.1 §1 para 2 ('Substantial partial evidence ... as well as all C*-algebras and various semisimple Banach algebras')",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "DKKKL13 (Studia Math. 218 (2013) 245–286) proves results only for B(E): c0, ℓp, Lp[0,1], C(K) for infinite compact metric K, injective spaces, and so on. The paper's B(X) examples ℓp, c0 and C[0,1] are therefore correctly attributed. For C*-algebras, DKKKL13 only reports the result as known and defers the proof to Blecher–Kania, then 'in preparation' (acknowledging Blecher and Rørdam); the sentence is absent from arXiv v1. The C*-case was first asserted without proof in DZ12 p.177 and proved in Blecher–Kania, Studia Math. 224 (2014) 143–151. The other semisimple classes (group, measure and Beurling algebras) are due to White (2017, 2018, 2023), not DKKKL13.",
+      "evidence": "DKKKL13 p.4: 'The conjecture is also known to be true for C*-algebras' (proof: [6], in preparation)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "'Two fundamental obstructions remained open' is unsourced and misstates the open cases",
+      "location": "p.1 §1 para 2, last sentence",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "No source I found names 'zero-socle primitive semisimple' algebras or 'local algebras with finitely generated radical' as the remaining obstructions. The literature names these open cases instead: B(E) for arbitrary E (White 2017; White thesis 2018; Kania–Laustsen 2026); ℓ1(M) for arbitrary monoids and arbitrary weighted group algebras (White 2017); Beurling algebras on infinite simple or just-infinite branch groups such as Grigorchuk's, flagged as 'hard cases' (White 2023); and pseudo-finite semigroup algebras (Dales 2019). B(E) is primitive and semisimple with nonzero socle (the finite-rank operators), so it lies in neither of the paper's classes, and the claimed dichotomy is not a known reduction. My own derivation shows what does hold. A counterexample A yields a semisimple counterexample A/rad A, or, when dim A/rad A < ∞, a local counterexample (rad A)# = C1 ⊕ rad A. The semisimple side is not reduced to zero socle. This does not affect Theorem 1.1 itself.",
+      "evidence": "White 2017: 'the conjecture remains open for an arbitrary Banach space E'; socle of B(E) is F(E) ≠ 0.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "[ST98] has the wrong title and the wrong year",
+      "location": "p.8 References [ST98]; p.2 para 1 ('In 1998, V. S. Shulman and Yu. V. Turovskii [ST98] asked...')",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "The reference reads '...and a problem of W. Żelazko', J. Funct. Anal. 177 (2000) 383–441. The real title is 'Joint spectral radius, operator semigroups, and a problem of W. Wojtyński' (DOI 10.1006/jfan.2000.3640), as confirmed by the authors' own citation in Topological radicals I (2005) and by the MaRDI/zbMATH record. The key and the text date it 1998, while the reference itself gives 2000, so the paper is internally inconsistent. I could not check whether the JFA paper itself poses the finite-quasinilpotence question, or its received date; it is paywalled.",
+      "evidence": "Shulman–Turovskii 2005, ref [19]: '...and a problem of W. Wojtyński', J. Funct. Anal. 177 (2000).",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "'1998 Shulman–Turovskii finite quasinilpotence conjecture' is misdated and misnamed",
+      "location": "p.1 Abstract and Keywords; p.2 para 1 and the title of Corollary 1.2",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "Whether every finite subset of a radical Banach algebra is jointly quasinilpotent is called an open problem by Müller (Banach Center Publ. 30, 1994, pp.259–265), who attributes it to Turovskii (Elm, Baku, 1985). Müller also notes positive answers for commutative algebras and for algebras of compact operators (Shulman 1984). Shulman–Turovskii (Topological radicals I, 2005) again call it an open problem, and Kissin–Shulman–Turovskii use no 'conjecture' wording either. None of the sources I checked calls it a conjecture or dates it to 1998. It is a long-standing open problem posed by Turovskii no later than 1985.",
+      "evidence": "Müller 1994: 'An interesting open problem (see [22]) is'; [22] = Turovskii, Baku 1985.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Theorem 1.1 would also settle a separate long-open problem, so it needs extra verification",
+      "location": "p.1 Abstract ('As an immediate corollary'); p.2 Corollary 1.2",
+      "cls": "concern",
+      "severity": "minor",
+      "detail": "Own derivation. Suppose J is infinite-dimensional and J = J#x1 + ... + J#xn algebraically, and let C be the open-mapping constant of (a_i) ↦ Σ a_i x_i. Iterating gives y = Σ_{|w|≤m} c_w x_w + Σ_{|w|=m} r_w x_w with Σ_{|w|=k}|c_w| ≤ C^k‖y‖. If ρ({x_i}) < 1/C, J would be a compact surjective image of a weighted ℓ1 space of words, hence finite-dimensional; so ρ({x_i}) ≥ 1/C > 0. Corollary 1.2 therefore does follow from Theorem 1.1, and the claimed counterexample also answers in the negative the finite-quasinilpotence problem, open since 1985. Conversely, combined with the reduction to (rad A)# when dim A/rad A < ∞, a positive answer to that problem would have proved DZ for every algebra with finite-dimensional A/rad A. The two claims stand or fall together. The known positive cases force J_g to be noncommutative and not an algebra of compact operators. That is consistent with the construction, but it raises the bar for checking. I found no earlier statement of this link in the literature.",
+      "evidence": "ρ < s < 1/C ⇒ remainder ≤ C^m·s^m·‖y‖ → 0 ⇒ compact surjection from weighted ℓ1 ⇒ dim J < ∞.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "The printed proof of Corollary 1.2 is invalid as written",
+      "location": "p.2, proof of Corollary 1.2",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "The proof gets 'compact and surjective' for the map from the unweighted free ℓ1 algebra onto J_g from the fact that H_n is spanned by words, but spanning only gives dense range. A counter-test: for the closed algebra generated by the Volterra operator V, the map c ↦ Σ c_k V^k from ℓ1 is compact with dense range, yet the algebra is infinite-dimensional; the same inference would make it finite-dimensional. Surjectivity needs the algebraic generation of Theorem 1.1 plus the open-mapping theorem, and then only on a weighted ℓ1 space, which gives ρ ≥ 1/C (see the previous finding). Also, because g(l) = o(l), the weight e^{g(l)} does not change ρ for homogeneous words. So 'ρ ≥ 1/2 weighted' and 'ρ = 1 unweighted' describe the same number, and 'more sharply' gives a weaker bound than the ρ ≥ 1 that the contrapositive asserts. The conclusion ρ(F) > 0 still follows from Theorem 1.1. Corollary 1.2 is not part of the Lean-checked statement.",
+      "evidence": "Paper p.2: 'hence compact and surjective, forcing dim_C J_g < ∞, a contradiction'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Key literature on the conjecture and on joint quasinilpotence is not cited",
+      "location": "p.8 References (7 entries)",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "Missing references: Blecher–Kania 2014 (the C*-case); White 2017 (group, measure and semigroup algebras); White 2018 thesis (reflexive E); White 2023 (Beurling algebras and the flagged hard cases); Kania–Laustsen 2026 (current status and the right-sided version); Żelazko 2012, CMA (the actual earlier question); Müller 1994 and Turovskii 1985, plus Shulman–Turovskii 2005 (origin and status of the quasinilpotence problem). A claimed resolution should place its example against White 2023's hard cases and the Grigorchuk-type candidates.",
+      "evidence": "Reference list: DKKKL13, DZ12, FT78, ST98, ST74, Z90, Z05 only.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Some 2026 social-media context and two bibliographic details could not be checked at source",
+      "location": "Audit process (x.com, ScienceDirect, zbMATH, EuDML)",
+      "cls": "problem",
+      "severity": "cosmetic",
+      "detail": "x.com returned HTTP 402, and ScienceDirect, zbMATH and EuDML returned 403. Three items are therefore only secondary or unverified: Kania's 5–8 Dec 2026 posts (the challenge and the Grigorchuk bet); the received date of the JFA 2000 paper and whether it poses the quasinilpotence question; and White 2023's journal volume and pages. None of the findings above depends on them.",
+      "evidence": "x.com: HTTP 402; ScienceDirect/zbMATH/EuDML: HTTP 403.",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\L-A-dz-status\\notes.md",
+  "open_questions": [
+    "Does Shulman–Turovskii, J. Funct. Anal. 177 (2000), itself pose the finite-quasinilpotence question, and is there a 1998 preprint or received date that would justify '1998'? (paywalled)",
+    "What is the exact wording of Kania's 5–8 Dec 2026 X posts? Only search snippets were seen (x.com 402).",
+    "Is J_g singly generated as a left ideal? With two generators, the weaker 'singly generated' variant mentioned in DZ12 is not refuted, although the Lean target (the finitely generated version) is.",
+    "Is there any unpublished treatment of noncommutative local Banach algebras with finitely generated radical? None was found.",
+    "White 2023's journal DOI and pages were seen only in a Cambridge Core listing snippet.",
+    "Kania–Laustsen 2017 (B(Z), maximal ideal M2 not finitely generated as a left ideal): whether this gives a DZ case depends on M2's codimension, which I did not check."
+  ]
+}

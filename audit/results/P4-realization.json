@@ -1,0 +1,92 @@
+{
+  "summary": "Definition 4.1, Lemma 4.2 and Lemma 4.3 hold, and nothing in this scope breaks Theorem 1.1. I re-derived the transfer realisation by hand for words of length 1, 2 and 3. Exact tests confirmed Lemma 4.2(a) and (b) on every word up to length 10 (M = 1..5) and Lemma 4.2(c) by rank tests. Lemma 4.3 held in its Lean form on scaled-down models. The Lean declarations (lines 3778, 3909, 4976) state the same or more general facts, over C only. The vanishing needs five hypotheses: one short polynomial at every position; each gap summed over all its short factorisations; complete good packets; an outer part that never reads the good packets; and more good packets than (dim S_j)^2. The paper states these explicitly or through how X_P is defined. Its omissions are the empty-gap value 1 and the tensors on long factors. Eight defects found, all exposition only.",
+  "checked_ok": [
+    "Def 4.1 (p.5): S_j, A_c, alpha, beta and Bt_c are well defined. A_c maps S_j into itself because H_{l+1} is contained in H_1 (x) H_l (Lemma 2.3(c) with m=1, n=l). The claim dim_K S_j = sum_{l=0}^{M_j} dim H_l <= D_j matches Lemma 2.4 (p.4), which states exactly sum_{l<=M_j} dim H_l <= (M_j+1) D_j^fib = D_j. K is a field (p.5 preamble), so the exterior-power vanishing argument applies.",
+    "Off-by-one checks (p.5-6): (A_c v)_M = 0 with 0 <= l < M; the range 1 <= m <= M in 4.2(a); the strict inequality '> D_j^2' in 4.3 (Lean 4989 also uses strict '<'). All consistent. For any x, (A_{c_m}...A_{c_1} x)_l(u) = x_{l+m}(c_1...c_m u) when l+m <= M, and 0 otherwise. Lean evalZero_wordOp_shiftOp (3778) states this for arbitrary x.",
+    "Lemma 4.2(b) (p.5), re-derived by hand with R = I + beta alpha (so R beta = beta since beta_0 = 0). |w|=1 gives p1(c1). |w|=2 gives p2(c1c2) + p1(c1)p1(c2). |w|=3 gives p3(c1c2c3) + p1(c1)p2(c2c3) + p2(c1c2)p1(c3) + p1(c1)p1(c2)p1(c3). For general m, the m-1 internal resets correspond to the compositions of m, and parts longer than M vanish by truncation. Exact checks: symbolic for M = 1..4 and |w| <= 3; exhaustive for M = 1..5 over all 2046 words with |w| <= 10, with 0 mismatches in both the paper's and Lean's operator order (work/P4-realization/t1_lemma42.py and its .out.txt). Controls: beta_0 != 0 breaks (b), and the empty word gives alpha(beta) = 0, not 1.",
+    "Lean evalZero_wordOp_stepOp (3909) matches Lemma 4.2(b): it requires w : Word (m+1), i.e. a nonempty word, and hp0 : evalZero p = 0, i.e. beta_0 = 0. shortParseSum (3799) is the sum over compositions with parts <= M, and the empty word gives 1.",
+    "Lemma 4.2(c) (p.5): parse(u w v) = alpha(Bt_v Bt_w Bt_u beta). Exact rational rank tests (t2_lemma42c.py) show that every linear relation among the Bt_w also kills the operator-free gap matrix, and that rank <= (dim S)^2. Tested in generic and rank-one models and in a toy window-fibre tower E = Lambda^2(C^2) with dims H_0..H_5 = 1,2,4,4,5,4. The tests are non-vacuous: there are more slot words than (dim S)^2.",
+    "Lemma 4.3 proof (p.5-6) is correct. The good packets enter through one map Phi into End_K(S_j); psi is antisymmetric in the packets of the chosen block; and |G| > D_j^2 >= dim_K End_K(S_j), which forces vanishing. 'Every good slot lies inside a single short gap' matches Lean exists_unique_gap_of_good_interval (4411). The step 'averaging over cosets of S_G in S_{k_j}' is exactly the hfiber/htot argument in Lean fixed_placement_altSum_eq_zero (3947-3996).",
+    "Lemma 4.3 tested numerically in its exact Lean form, without operators (t3b, t3c, t4b). The pairing is 0 whenever #good > r, including layouts with an empty first gap, several gaps, a long factor straddling two slots (partially contaminated slots) and outer weights that read bad slots. Controls are nonzero when #good = r (t3c S5, 6/6), when houter is violated (t3b V7x, 8/8), and when the generic p_2 has gap rank 7 > #good (8/8).",
+    "Hypotheses the vanishing needs, and whether the paper states them. (1) One short polynomial p at every position of every gap: needed (with a different element in every factor, t3c Part 2 is nonzero for all k = 3..8; t4b DIFF-POS 4/4 nonzero). The paper states this implicitly: p is fixed in the Sec. 4 preamble, X_P is built from it, and Theorem 4.5 marks each component by t^{e(l)}, which depends on l only. Lean states it explicitly (one p at 4976; markedState at 5376 depends on b only). (2) Each gap is summed over all its short factorisations: needed (t4b ONE-SLOT, 4/4 nonzero when one cut inside a good slot is forbidden). Stated in the X_P paragraph. (3) Good packets are complete width-B_j packet slots of a complete block and meet no long factor. Stated. Partially contaminated packets are harmless if held fixed (t3b V8 gives 0). (4) Nothing outside may read the good packets: needed (t3b V7x). Automatic for psi in E_j^{(x)m}; Lean states it as houter. (5) psi is antisymmetric in the block's packets: stated. (6) #good > (dim S_j)^2 <= D_j^2: stated.",
+    "Sharpness: the D_j^2 threshold is sufficient but not sharp. When the good slots are split across several gaps, the exact threshold is the operator-free gap rank r (t3c: nonzero at #good = r, zero at r+1). Inside a single gap, the Amitsur-Levitzki identity already forces vanishing at 2*d_min consecutive slots (t3a; t4, where d_min = 2). The paper is not wrong here; its bound just has slack.",
+    "With a single p, the alternation vanishes separately for each number of tiles (t3a: 0 of 10 subsets nonzero; t3c Part 2: 0 nonzero for k = 4..8). This is what the t-coefficient extraction in Theorem 4.5 needs, and the marking t^{e(l)} preserves the same-element hypothesis.",
+    "Lean fixed_placement_pairing_eq_zero (4976) implies paper Lemma 4.3 for K = C, and is more general: any H with H(m+n) <= H m (x) H n; packets anywhere in Vec B; arbitrary long tensors q; arbitrary outer weights that do not read the good packets. Its threshold (sum_{b<=M} finrank H b)^2 < #good is sharper than D_j^2. Empty gaps are correctly valued 1 (shortGapVal / gapMultilinear, line 4888).",
+    "Table 1 (p.7) gives the correct names and line numbers for Lemma 4.2 (evalZero_wordOp_stepOp, 3909) and Lemma 4.3 (fixed_placement_pairing_eq_zero, 4976); confirmed by grep. Context only: I:\\Dales-Zelazko-Teardown\\evidence\\replay.log reports leanchecker exit=0 and axioms [propext, Classical.choice, Quot.sound] for OMA.disproof."
+  ],
+  "findings": [
+    {
+      "title": "A_w is undefined and the product order is implicit in Lemma 4.2",
+      "location": "p.5, Lemma 4.2(a) statement and proof of (b); Def 4.1",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "Lemma 4.2(a) uses alpha(A_w beta), but Definition 4.1 defines only the word operators Bt_{c_1...c_m} := Bt_{c_m}...Bt_{c_1}; A_w is never defined. The proof writes Bt_w = Prod_{r=1}^m A_{c_r}(I+beta alpha), which is correct only if the product is read with r decreasing from left to right. Read in the opposite order, both statements describe the reversed word. Lean fixes the order: wordOp applies the first letter first (3655-3659), matching the intended reading.",
+      "evidence": "t1_lemma42.out.txt: with the operator order reversed, alpha(. beta) gives parse(reversed w) for 254/254 words, and this differs from parse(w) for 208/254.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Paper's step operator differs from Lean's: A_c R versus R A_c",
+      "location": "p.5 Def 4.1 versus Lean line 3653 (stepOp)",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The paper defines Bt_c = A_c(I+beta alpha); Lean's stepOp is (resetOp p).comp(shiftOp c) = (I+beta alpha) A_c. Since alpha R = alpha and R beta = beta (as beta_0 = 0), both orders give the same scalars alpha(word-operator beta). The operators are conjugate, St_w = R Bt_w R^{-1}, so the map Phi and the dimension count in 4.2(c)/4.3 are unaffected, but Lean formalizes the conjugate operator, not the paper's.",
+      "evidence": "St_c R = R A_c R = R Bt_c. t1: the operators differ for all 126 words of length <= 6, yet X_lean R = R X_paper for all of them; the alpha-values agree exhaustively.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "X_P does not say which tensors sit on the long factors",
+      "location": "p.5, paragraph between Lemma 4.2 and Lemma 4.3",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "A long placement P fixes only the number, positions, lengths and order of the long factors; the definition of X_P never says what tensor occupies each long interval. Lemma 4.3 holds for arbitrary long tensors, and Lean quantifies over arbitrary q r in Vec(P.len r) in longPlacementCoord (4547) and at 4979. Theorem 4.5 needs t^{e(l)} a_l there. Only the exposition is incomplete.",
+      "evidence": "P is described as 'their disjoint subintervals in [0, s), their lengths, and their order'; no long-factor tensor is named.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Empty gaps are not covered by 'realized transfer tensor from Lemma 4.2'",
+      "location": "p.5, paragraph defining X_P; Lemma 4.2 'For every nonempty word'",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "Adjacent long factors, or a long factor touching 0 or s, create empty gaps. Lemma 4.2 covers only nonempty words, and its formula would give alpha(Bt_empty beta) = alpha(beta) = 0, whereas the sum over factorisations of an empty gap is 1. The literal phrase 'summing over all short factorizations' gives the correct 1, but 'replaces each gap by its realized transfer tensor from Lemma 4.2' does not. Lean is correct: shortParseSum on length 0 is 1 (3801), and gapMultilinear uses 'if gapStart = gapEnd then 1' (4888). This does not affect the vanishing.",
+      "evidence": "t1 control: alpha(beta) = 0, but the empty factorisation sum is 1. Lean lines 3801 and 4888 assign 1.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lemma 4.3 statement: wording and a tensor-valued pairing called a scalar",
+      "location": "p.5, Lemma 4.3 statement",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "'Let psi in E_j^{(x)m} be an aligned tensor power' should say psi is an element of the aligned tensor power. psi has mL_j coordinates while X_P has s, so <psi, X_P> is a partial contraction over the window. Its value is a tensor on the exterior coordinates, yet the lemma says it is '= 0 identically in K'. The proof implicitly fixes the exterior ('Hold fixed all exterior blocks'). Theorem 4.5 uses slices psi in H_s^{[j]}, which is consistent with this reading. Lean avoids the issue by taking the window [0,s) and an outerWeight : Word s -> C.",
+      "evidence": "Lean 4976-4998: a full contraction over Word s with outerWeight; the paper pairs a length-mL_j psi with a length-s X_P.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Phi is specified on basis vectors e_w that are not in F_j",
+      "location": "p.6, proof of Lemma 4.3, first line",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The proof defines Phi : F_j -> End_K(S_j) by Phi(e_w) = Bt_w with w in {0,1}^{B_j}. For j >= 2, F_j = E_{j-1}^{(x) r_j} consists of block-antisymmetric tensors and contains no basis vector e_w, so the map must be defined on V_{B_j} and then restricted to F_j. Lean does exactly that: packetTransferOp (4554) maps Vec B -> End.",
+      "evidence": "E_{j-1} = Lambda^{k}F_{j-1} with k >= 2, and a pure basis tensor is never antisymmetric, so e_w is not in F_j for j >= 2.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lemma 4.2(c) covers one slot; Lemma 4.3 needs joint multilinearity",
+      "location": "p.5 Lemma 4.2(c); p.6 proof of Lemma 4.3",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "Lemma 4.2(c) is stated for a single subword inside a gap, but the proof of 4.3 needs the pairing to be jointly multilinear in the operators of all good slots, several of which can lie in the same gap. This follows from the same multiplicativity, Bt_{u w1 m w2 v} = Bt_v Bt_w2 Bt_m Bt_w1 Bt_u, but the paper does not state it. Lean proves it: gapMultilinear (4875), intervalOpAux_update_add/smul (4758, 4818).",
+      "evidence": "t3b layout V7 has two good slots in one gap; the vanishing still holds (0/8), so this is an exposition gap only.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Table 1 overstates what the Lean declarations for 4.2 and 4.3 cover",
+      "location": "p.7 Table 1, rows for Lemma 4.2 and 4.3; Lean 3778, 3909, 3923, 4976, 5376",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "Line 3909 states only Lemma 4.2(b). Part (a) is evalZero_wordOp_shiftOp (3778), and part (c) has no standalone declaration; it lives inside the proof of 4976. The paper states Lemma 4.3 for any field extension K of C (with K = C(t)), but 4976 is stated over C; the Kronecker variable appears in Lean as a complex number w_var (markedState, 5376). The application only needs the C-version at every t, so correctness is unaffected, but the K-statement itself is not formalized.",
+      "evidence": "Lean 3923: '... Alternation Vanishing Over ℂ'; p : StateSpace H M over ℂ. Paper p.5: 'K is any field extension of ℂ'.",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\P4-realization\\notes.md"
+}

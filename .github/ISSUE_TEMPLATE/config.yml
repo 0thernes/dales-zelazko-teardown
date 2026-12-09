@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/0thernes/dales-zelazko-teardown/security/advisories/new
+    about: Report privately. Never open a public issue for security problems.
+# TODO(coordinator): this link resolves only after the repository exists on GitHub and private vulnerability reporting is enabled.
+# TODO(coordinator): if GitHub Discussions are enabled, add a "Questions and ideas" link to
+#   https://github.com/0thernes/dales-zelazko-teardown/discussions (the question form covers questions until then).

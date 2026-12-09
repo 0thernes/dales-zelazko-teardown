@@ -1,0 +1,15 @@
+start 2026-12-08T23:17:33Z
+python 3.9.13 numpy 2.0.2
+0d76e36fb2746fe7ca7313616f1abd033b23bc5a0e92fac3db283377c2c362f4 *experiments/graded_models.py
+170acc65bea5c5dc8130dd53645c4a62bb954e6075420f82fc5b7266d3d8f916 *experiments/test_graded_models.py
+PASS test_axiom_inclusion
+  largest sum||a_i|| / ||y|| observed: 1.4142 (bound sqrt 2 = 1.4142)
+PASS test_decomposition_constant_sqrt2
+PASS test_exact_rational_trace_identity
+PASS test_printed_corollary_argument_proves_too_much
+PASS test_projection_compatibility
+  smallest max_w ||P_n e_w|| / 2^(-n/2) observed: 1.4142
+PASS test_trace_identity_and_jsr_lower_bound
+6/6 passed
+exit=0
+end 2026-12-08T23:19:40Z

@@ -1,0 +1,61 @@
+start 2026-12-08T22:22:16Z
+platform: MINGW64_NT-10.0-29704 x86_64
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd *Upstream/DalesZelazkoDisproof.lean
+4c93c815550614cafe139a02ba4c0b1849dd639af2ad44fb1d535c3ee276b498 *OMAStatements/S_dales_zelazko_conjecture.lean
+== lake build OMAStatements Upstream ==
+error: failed to read file 'c:\Users\<user>\.elan\toolchains\leanprover--lean4---v4.33.1\lib\lean\Init\Data\Ord\UInt.olean'
+
+real	0m10.958s
+user	0m0.015s
+sys	0m0.156s
+build exit=1
+== replay guards: lake env lean Audit/Replay.lean ==
+/usr/bin/bash: line 9: /c/Users/<user>/.elan/bin/lake: File too large
+
+real	0m1.229s
+user	0m0.000s
+sys	0m0.094s
+replay exit=126
+== leanchecker on the upstream module ==
+      0 [main] bash 2541 dofork: child -1 - forked process 211144 died unexpectedly, retry 0, exit code 0xC000012D, errno 11
+/usr/bin/bash: fork: retry: Resource temporarily unavailable
+
+thread '<unnamed>' (203892) panicked at C:\Users\runneradmin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\curl-0.4.47\src\lib.rs:103:13:
+assertion `left == right` failed
+  left: 2
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread '<unnamed>' (203892) panicked at /rustc/88d9e12ae178fab0fb5cc050a94da85685d449ea/library\core\src\panicking.rs:225:5:
+panic in a function that cannot unwind
+stack backtrace:
+   0:     0x7ff642c8c879 - <unknown>
+   1:     0x7ff642ca0e41 - <unknown>
+   2:     0x7ff642c93804 - <unknown>
+   3:     0x7ff642c70245 - <unknown>
+   4:     0x7ff642c830f8 - <unknown>
+   5:     0x7ff642c834d3 - <unknown>
+   6:     0x7ff642c70354 - <unknown>
+   7:     0x7ff642c6df4f - <unknown>
+   8:     0x7ff642c70c6e - <unknown>
+   9:     0x7ff642d95007 - <unknown>
+  10:     0x7ff642d94f81 - <unknown>
+  11:     0x7ff642d9513a - <unknown>
+  12:     0x7ff642c1f843 - <unknown>
+  13:     0x7ff642d65ea0 - <unknown>
+  14:     0x7ff642d65787 - <unknown>
+  15:     0x7ffc68006586 - RtlCaptureContext2
+  16:     0x7ff642c1f823 - <unknown>
+  17:     0x7ff642d752fa - <unknown>
+  18:     0x7ff642d62732 - <unknown>
+  19:     0x7ffc663aee63 - BaseThreadInitThunk
+  20:     0x7ffc67f6cd90 - RtlUserThreadStart
+thread caused non-unwinding panic. aborting.
+
+real	0m17.167s
+user	0m0.031s
+sys	0m0.062s
+leanchecker exit=127
+end 2026-12-08T22:22:48Z

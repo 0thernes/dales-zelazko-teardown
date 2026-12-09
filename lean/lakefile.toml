@@ -1,0 +1,24 @@
+# Lean workspace for the Dales-Zelazko teardown.
+# Pins match the platform checker: formal-conjectures 9097e2f90e66 -> Lean v4.33.1, Mathlib 0df444a3.
+name = "dzteardown"
+defaultTargets = ["OMAStatements", "Upstream", "DZTeardown"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# Verbatim upstream formal statement (sha256 4c93c815...), module OMAStatements.S_dales_zelazko_conjecture.
+[[lean_lib]]
+name = "OMAStatements"
+
+# Verbatim upstream proof file (sha256 9a4834d8...), module Upstream.DalesZelazkoDisproof.
+[[lean_lib]]
+name = "Upstream"
+
+# Our own theorems and audits.
+[[lean_lib]]
+name = "DZTeardown"
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false

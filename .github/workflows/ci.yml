@@ -1,0 +1,144 @@
+# Informational CI: runs on every push to main and reports. It is never a required check and gates nothing.
+# Every job has continue-on-error: true. A red run is a finding to fix in a follow-up commit, never a barrier (R1, R3).
+# This workflow has not run yet: the repository has no remote.
+# TODO(coordinator): pin every action by full commit SHA once the SHA is verified (major tags are used for now).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"   # weekly, catches drift in downloaded tools and caches
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: Lean replay and axiom check (Linux)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 150
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+      - name: Install elan (the toolchain itself comes from lean/lean-toolchain)
+        run: |
+          # TODO(coordinator): pin elan-init.sh to a release tag or commit and check its SHA-256.
+          curl -sSfL -o elan-init.sh https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm -f elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache for the pinned commit
+        run: bash scripts/dev.sh setup lean
+      - name: Kernel replay of the upstream proof (writes evidence/replay.log)
+        run: bash scripts/replay.sh
+      - name: Axiom reports and forbidden tokens
+        if: success() || failure()
+        run: bash scripts/check_axioms.sh
+      - name: Our own theorems, build and axiom check (writes evidence/axioms.log)
+        if: success() || failure()
+        run: bash scripts/dev.sh axioms
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v7   # TODO(coordinator): pin by SHA
+        with:
+          name: lean-logs
+          path: |
+            evidence/replay.log
+            evidence/axioms.log
+          if-no-files-found: warn
+
+  lean-windows:
+    # Manual runs only: Windows minutes cost more on private repositories, and each Lean process that imports
+    # Mathlib commits about 6 GB on Windows (AGENTS.md, known traps). Start it with "Run workflow".
+    name: Lean replay (Windows, manual runs only)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    continue-on-error: true
+    timeout-minutes: 180
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+      - name: Install elan
+        shell: pwsh
+        run: |
+          # TODO(coordinator): pin elan-init.ps1 to a release tag or commit and check its SHA-256.
+          curl.exe -sSfL -o elan-init.ps1 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.ps1
+          echo 1 | powershell -ExecutionPolicy Bypass -File elan-init.ps1
+          Remove-Item elan-init.ps1
+          "$env:USERPROFILE\.elan\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Fetch the Mathlib cache for the pinned commit
+        run: bash scripts/dev.sh setup lean
+      - name: Kernel replay of the upstream proof
+        run: bash scripts/replay.sh
+      - name: Axiom reports and forbidden tokens
+        if: success() || failure()
+        run: bash scripts/check_axioms.sh
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v7   # TODO(coordinator): pin by SHA
+        with:
+          name: lean-logs-windows
+          path: evidence/replay.log
+          if-no-files-found: warn
+
+  experiments:
+    name: Python falsification tests and lint (report-only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+      - uses: actions/setup-python@v7   # TODO(coordinator): pin by SHA
+        with: { python-version: "3.9" }   # the interpreter series recorded in evidence/experiments.log
+      - run: bash scripts/dev.sh setup python
+      - run: bash scripts/dev.sh experiments
+      - name: Lint (report-only)
+        if: success() || failure()
+        run: bash scripts/dev.sh lint
+
+  standard:
+    name: Build Standard audit (report-only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+        with: { fetch-depth: 0 }
+      - name: Audit
+        run: bash scripts/audit-repo.sh --json audit.json --markdown "$GITHUB_STEP_SUMMARY" || true
+      - name: llms-full.txt is in sync with AGENTS.md and docs/build-standard.md (report-only)
+        run: |
+          bash scripts/dev.sh llms
+          git diff --quiet -- llms-full.txt || echo "::warning::llms-full.txt is stale: run just llms and commit the result"
+      - uses: actions/upload-artifact@v7   # TODO(coordinator): pin by SHA
+        with: { name: build-standard-audit, path: audit.json }
+
+  security:
+    name: Security scan (report-only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+        with: { fetch-depth: 0 }
+      - name: gitleaks (secrets in full history)
+        run: |
+          curl -sSfL -o gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tgz" | sha256sum -c -   # from the release's checksums.txt
+          tar xzf gitleaks.tgz gitleaks
+          ./gitleaks detect --source . --redact --no-banner --exit-code 0 --report-format json --report-path gitleaks.json
+          echo "gitleaks findings: $(grep -c '"RuleID"' gitleaks.json || true)" >> "$GITHUB_STEP_SUMMARY"
+      - name: osv-scanner (known-vulnerable dependencies)
+        run: |
+          curl -sSfL -o osv-scanner https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  osv-scanner" | sha256sum -c -   # from the release's SHA256SUMS
+          chmod +x osv-scanner
+          ./osv-scanner --recursive . > osv.txt 2>&1 || true
+          { echo '### osv-scanner'; echo '```'; tail -n 40 osv.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7   # TODO(coordinator): pin by SHA
+        with: { name: security-reports, path: "gitleaks.json\nosv.txt" }

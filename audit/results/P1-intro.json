@@ -1,0 +1,87 @@
+{
+  "summary": "Theorem 1.1 as stated follows from Prop 3.2, Lemma 3.3 and the Section 5 radicality proof. I checked the right-sided identity and the Jacobson-radical and right-ideal clauses by hand and they are correct, but none of them is in the Lean file, so the claim that the entire proof of Theorem 1.1 is machine-checked is false. Corollary 1.2 is true if radicality holds: a trace identity gives 2^{-1/2} <= rho <= 1, and the value does not depend on the weight. The paper's own proof of it is invalid. The map from the 'unweighted free l1 algebra' cannot be a bounded surjection onto J_g, because the two norms are provably inequivalent. The parenthetical claims about rho are unproved or concern a different algebra. The Shulman–Turovskii citation has the wrong year and the wrong name in its title. None of these breaks Theorem 1.1.",
+  "checked_ok": [
+    "Theorem 1.1 (p.1) follows structurally from Prop 3.2 (p.5), Lemma 3.3 (p.5) and the Section 5 radicality proof (p.7). Its only non-routine input is radicality, which is outside my scope.",
+    "Prop 3.2 left identity (p.5): a_l in H_l <= H_{l-1}(x)H_1 splits uniquely by last letter with ||u||^2+||v||^2 = ||a_l||^2. Because g is nondecreasing, ||u||_g, ||v||_g <= ||a||_g, so a = u x1 + v x2. Re-derived.",
+    "Right-sided identity (p.5, 'First letters give the right-sided identity'): Lemma 2.3(c) with (m,n) = (1,l-1) gives H_l <= H_1(x)H_{l-1}; the first-letter split with the same estimate gives a = x1 u' + x2 v'. Correct, though stated tersely.",
+    "Lemma 2.3(c) (p.4): contracting the last n letters of a length-(m+n) window slice gives a length-m slice, so H^[j]_{m+n} <= H^[j]_m (x) H^[j]_n; take j beyond the three stabilisation indices. Correct.",
+    "Section 3 (p.4): u.v = P(u(x)v) is associative (by Lemma 2.3(c)) and contractive. ||.||_g is submultiplicative because g is subadditive, and ||1||_g = 1. Correct.",
+    "Lemma 3.3 (p.5): if ||(ba)^n|| < 1 then sum_k ||(ba)^k|| <= n * max_{r<n} ||ba||^r * sum_q ||(ba)^n||^q < infinity, so 1+ba is invertible. Every c outside J_g is then invertible, so A_g is local and J_g is the unique maximal left and right ideal and the Jacobson radical. Applying the hypothesis to lambda*a for every scalar lambda gives r(a) = 0, so the hypothesis is equivalent to radicality.",
+    "Thm 1.1 parenthetical (p.1): codim 1 plus J_g = rad implies J_g is the unique maximal proper left and right ideal. Valid.",
+    "Cor 1.2 statement (p.2) is TRUE given Thm 1.1. Trace identity: sum_w ||P_n e_w||^2 = dim H_n >= 1 and g >= 0, so sup_{w in F^n} ||w||_g >= 2^{-n/2}; by Fekete, rho >= 2^{-1/2} = 0.7071. Also ||P_n e_w|| <= 1 and g(n)/n -> 0 give rho <= 1.",
+    "Cor 1.2 proof sentence 1 (p.2): every H_n is nonzero and spanned by the words x_w = P_n e_w (induction from H_{n+1} <= H_n (x) H_1). Correct.",
+    "Parenthesis on p.2, 'rho(F) >= 1/2 in the weighted norm': true (in fact >= 1/sqrt2). 'rho = 1' is true for the l1(words)-quotient norm, since max_w ||x_w||_q = 1 for every n by l1/l-infinity duality (LP cross-check in sanity_checks.out.txt Part C and cor12_checks.out.txt T3).",
+    "rho_g({x1,x2}) = inf_n mu_n^{1/n}, with mu_n = max_w ||P_n e_w|| = max{||h||_inf : h in H_n, ||h||_2 = 1}. The value is the same for every weight g with g(n)/n -> 0, including g = 0.",
+    "g(1) = s(0) = 1 (p.4) and H_1 = C^2 (H_1 is a nonzero GL_2-invariant subspace of C^2), so ||x_i||_g = e. Lean agrees: stepSlope 0 = 1 and gWeight is defined at proof.lean:1778-1801.",
+    "Lean artefact: SHA-256 9a4834d8...c99dd matches p.7; 8,185 lines; all Table 1 line numbers (p.7) match the file (nextStage is at line 1490).",
+    "The Lean reduction is sound in design. augIdeal_fg (3177), forall_isMaximal_fg_of_pow_lt_one (3264), not_finite_weightedAlg (2986), disproof_of_pow_lt_one (3312) and OMA.disproof (8182) need only 'exists n>=1, ||a^n|| < 1' on augIdeal. Ideal A means left ideals, matching the conjecture as stated on p.1.",
+    "Informal overview (p.2), checked against Sections 3 and 5: slope 1/j on [T_{j-1}, T_j); the intervals [T_{j-1}, M_j] are pairwise disjoint because M_j < T_j; each scale contributes at least n/(80j); the final bound is e^{-Cn+g(nT)} ||a||^n. Consistent.",
+    "[DZ12] details (Studia Math. 212 (2012) 173-193) match the IMPAN record. The question cited in the abstract is a genuine open problem: Shulman-Turovskii, 'Topological radicals, I' (Banach Center Publ. 67 (2005); arXiv:1208.4573), Introduction, states it as open. If Thm 1.1 holds, Cor 1.2 answers it negatively."
+  ],
+  "findings": [
+    {
+      "title": "Proof of Corollary 1.2 is invalid: the 'quotient map onto J_g' cannot be both bounded/compact and surjective",
+      "location": "Page 2, proof of Corollary 1.2, sentences 2-3 (page-02.png, upper third)",
+      "cls": "bug",
+      "severity": "major",
+      "detail": "The paper never defines 'the unweighted free l1 algebra'. (i) If it means X = l1(words) with Phi(w) = x_w, the hypothesis makes Phi compact, but a compact operator cannot be onto an infinite-dimensional space. Directly: for a_n in H_n and P_n c = a_n, ||a_n||_2 < ||c||_1 * theta^n * e^{-g(n)}, so ||a_n||_q >= theta^{-n} ||a_n||_g, which rules out surjectivity. Surjectivity is asserted without any argument. (ii) If it means the l1-sum of the Hilbert spaces V_n, the map is unbounded into J_g (its degree-n norm is e^{g(n)}). (iii) If the target is the unweighted quotient, the map is never compact (sup_w ||x_w||_q = 1). The failure is unconditional in the actual tower: H_{L_j} contains f in E_j with k_j! entries of +-1, and a straddling slice p with (k-t)!t! entries (t = floor(k_j/2)). Their ||.||_q/||.||_2 ratios differ by at least sqrt(C(k_j,t)) -> infinity, so ||.||_q and ||.||_g are inequivalent, and no bounded map w -> x_w is onto J_g. The quantifier is also slipped: k is unquantified. Read as 'all k', the hypothesis already fails at k=1 because ||x_i||_g = e > 1. Read as 'some k' or 'eventually', it is equivalent to rho < 1, so a valid argument would prove rho_g = 1, not >= 1/2. Toy family H_n = C*zeta^{(x)n} (n >= 2), zeta = (1,1)/sqrt2, with H_1 = C^2: it satisfies every premise the proof uses, yet rho = 1/sqrt2 exactly and Phi is compact and not onto (cor12_checks.out.txt, all PASS). Fix: use the trace identity, which gives rho >= 2^{-1/2} directly.",
+      "evidence": "'hence compact and surjective, forcing dim J_g < infinity' (p.2). Toy: mu_n = 2^{-n/2}; a = sum n^-2 zeta^n has l1 mass sum n^-2 2^{n/2} = infinity.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Claim that the entire proof of Theorem 1.1 is machine-checked is false; Table 1 overstates Lean coverage",
+      "location": "Page 2 §1.2; page 7 §6 and Table 1 rows 'Proposition 3.2' and 'Theorem 1.1'; proof.lean:3176-3230, 8102, 8178-8185",
+      "cls": "error",
+      "severity": "major",
+      "detail": "The Lean file proves only not-DZ: augIdeal is a left ideal that is FG with finrank(H_fiber 1) generators (orthonormal basis), every maximal left ideal equals augIdeal, and the algebra is infinite-dimensional. Theorem 1.1's other clauses have no Lean declaration: J_g = x1 A_g + x2 A_g (no contractLeft, MulOpposite or mul_mem_right), J_g = Jacobson radical, unique maximal right ideal, and exactly two generators x1, x2 (finrank(H_fiber 1) = 2 is never proved, although the docstring at line 8181 says '2-generated'). Corollary 1.2 has no Lean counterpart and no Table 1 row. I proved these parts by hand and they are correct, so Theorem 1.1 and the Lean not-DZ result are unaffected; only the verification claim is false.",
+      "evidence": "'the entire proof of Theorem 1.1 has been formally machine-checked' (p.2); augIdeal_fg docstring: 'finitely left-generated (by dim(D.H 1) generators)'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Parenthetical joint-spectral-radius claims are unproved; 'rho = 1' concerns a different, inequivalent Banach algebra",
+      "location": "Page 2, end of proof of Corollary 1.2 (parenthesis)",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "'rho(F) >= 1/2 in the weighted norm' is true (>= 2^{-1/2} by the trace identity), but the paper gives no argument for it. 'rho(F) = 1 in the unweighted quotient norm' is true if the norm is the quotient of l1(words): max_w ||x_w||_q = 1 for every n. But that norm is inequivalent to ||.||_g (see the first finding), so the statement is about the completion Q, not J_g. If the norm is instead sum||a_l||_2 (g = 0), then rho is weight-independent (rho_g = inf_n mu_n^{1/n} for every g with g(n) = o(n)), so the claim says rho_g = 1, which is unproved. The weighted-versus-unweighted contrast is therefore misleading. In a single-stage exterior miniature E = Lambda^2(V_2), mu_8 = 0.957, so rho <= 0.9946 < 1. Strongest statement I can prove: 2^{-1/2} <= rho({x1,x2}) = inf_n mu_n^{1/n} <= 1. A value of exactly 1 would need mu_n^{1/n} -> 1, and that is missing.",
+      "evidence": "'rho(F) = 1 in the unweighted quotient norm' (p.2); sum_w ||P_n e_w||^2 = tr P_n = dim H_n",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Shulman–Turovskii citation has the wrong date and a wrong name in its title, and calls an open problem a 'conjecture'",
+      "location": "Page 1 abstract; page 2 para 1 ('In 1998 ... [ST98]'); page 8 references [ST98] and [Z90]",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "[ST98] is given as JFA 177 (2000), 383-441, and the text says 'In 1998'. The real title is 'Joint spectral radius, operator semigroups, and a problem of W. Wojtyński' (https://portal.mardi4nfdi.de/wiki/Publication:1593738; reference [ST00] in arXiv:2005.02743), not '...of W. Żelazko'. I found no 1998 source. Shulman–Turovskii call the question an open problem, not a conjecture ('Topological radicals, I', BCP 67 (2005); arXiv:1208.4573, Introduction). Also, [Z90] is labelled 1990 but its entry says Studia Math. 112 (1994).",
+      "evidence": "[ST98] entry: 'a problem of W. Żelazko, J. Funct. Anal. 177 (2000)'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Overview overgeneralises exact two-generator generation to 'any graded Banach algebra'",
+      "location": "Page 2 §1.1 item 1",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "Splitting by last letter needs a weight condition such as g nondecreasing (or omega(n-1) <= C*omega(n)). Prop 3.2 uses this condition correctly. Counter-model: fibres V_n with the submultiplicative weight omega(n) = e^{-n^2}, and a_n = (e^{n^2}/n^2) e_{0^n}. Then ||a|| = sum 1/n^2 < infinity, but the forced split u_{n-1} = c_n e_{0^{n-1}} has norm sum e^{2n-1}/n^2 = infinity, so a is not in A x1 + A x2. This affects exposition only.",
+      "evidence": "'remarkably easy to obtain in any graded Banach algebra' (p.2)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lemma 3.3 derives only the left-ideal conclusion; the Jacobson-radical and right-ideal clauses of Thm 1.1 are left implicit",
+      "location": "Page 5 Lemma 3.3 and proof; page 1 Theorem 1.1",
+      "cls": "gap",
+      "severity": "cosmetic",
+      "detail": "Lemma 3.3 concludes that J_g is the unique maximal proper left ideal and that 'Theorem 1.1 holds'. Theorem 1.1 also asserts that J_g is the Jacobson radical and the unique maximal right ideal. Both follow in one line from 'every element outside J_g is invertible', which the proof does establish, but the paper does not write the step.",
+      "evidence": "'then J_g is the unique maximal proper left ideal of A_g' (p.5)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "File size misstated",
+      "location": "Page 2 §1.2; page 7 §6 first bullet",
+      "cls": "error",
+      "severity": "cosmetic",
+      "detail": "The file whose hash matches is 408,470 bytes, which is 398.9 KiB, not 399.0 KiB.",
+      "evidence": "'(8,185 lines, 399.0 KiB)'; stat: 408470 bytes",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\P1-intro\\notes.md"
+}

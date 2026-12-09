@@ -1,0 +1,2 @@
+/- block comment: axiom foo : False -/
+axiom cheat : False

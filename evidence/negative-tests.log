@@ -1,0 +1,81 @@
+negative tests of scripts/check_axioms.sh, run 2026-12-09T00:12:01Z
+sha256 scripts/check_axioms.sh: d7c7d9f6aad44786af536ff47c1f6b8037f52c5c3fa352a375b83259d2903402
+
+=== input: good.log ===
+info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- output ---
+== axiom reports in <tmp>/good.log (allowed: propext, Classical.choice, Quot.sound)
+ok    Audit/X.lean:1:0: 'Foo.bar': [propext, Classical.choice, Quot.sound]
+reports checked: 1; failures: 0
+== forbidden tokens in our own Lean sources
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 1; hits in code: 0; hits only inside comments: 1
+RESULT: PASS
+as expected: good.log (exit 0)
+
+=== input: sorry.log ===
+info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext, sorryAx, Classical.choice]
+--- output ---
+== axiom reports in <tmp>/sorry.log (allowed: propext, Classical.choice, Quot.sound)
+FAIL  Audit/X.lean:1:0: 'Foo.bar' depends on unapproved axioms: sorryAx
+reports checked: 1; failures: 1
+== forbidden tokens in our own Lean sources
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 1; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: sorry.log (exit 1)
+
+=== input: wrapped-extra.log ===
+info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext,
+  Classical.choice,
+  Quot.sound, Foo.myAxiom]
+--- output ---
+== axiom reports in <tmp>/wrapped-extra.log (allowed: propext, Classical.choice, Quot.sound)
+FAIL  Audit/X.lean:1:0: 'Foo.bar' depends on unapproved axioms: Foo.myAxiom
+reports checked: 1; failures: 1
+== forbidden tokens in our own Lean sources
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 1; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: wrapped-extra.log (exit 1)
+
+=== input: empty.log ===
+build finished, nothing printed
+--- output ---
+== axiom reports in <tmp>/empty.log (allowed: propext, Classical.choice, Quot.sound)
+FAIL  no #print axioms report found
+reports checked: 0; failures: 1
+== forbidden tokens in our own Lean sources
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 1; hits in code: 0; hits only inside comments: 1
+RESULT: FAIL
+as expected: empty.log (exit 1)
+
+=== forbidden-token scan with planted 'sorry' and 'axiom' ===
+--- lean/DZTeardown/Bad.lean
+-- a comment that mentions sorry is fine
+theorem bad : False := by
+  sorry
+--- lean/Audit/Cheat.lean
+/- block comment: axiom foo : False -/
+axiom cheat : False
+--- lean/DZTeardown/Ok.lean
+theorem ok : True := trivial  -- native_decide only in a comment
+--- output ---
+== axiom reports in <tmp>/good.log (allowed: propext, Classical.choice, Quot.sound)
+ok    Audit/X.lean:1:0: 'Foo.bar': [propext, Classical.choice, Quot.sound]
+reports checked: 1; failures: 0
+== forbidden tokens in our own Lean sources
+FAIL  lean/Audit/Cheat.lean:2: axiom cheat : False
+note  lean/DZTeardown/Bad.lean:1: (inside a comment, not counted) -- a comment that mentions sorry is fine
+FAIL  lean/DZTeardown/Bad.lean:3:   sorry
+note  lean/DZTeardown/Ok.lean:1: (inside a comment, not counted) theorem ok : True := trivial  -- native_decide only in a comment
+files scanned: 3; hits in code: 2; hits only inside comments: 2
+RESULT: FAIL
+as expected: planted sources (exit 1)
+as expected: reported 'FAIL  lean/Audit/Cheat.lean:2:'
+as expected: reported 'FAIL  lean/DZTeardown/Bad.lean:3:'
+as expected: not reported: 'FAIL  lean/DZTeardown/Bad.lean:1:'
+as expected: not reported: 'FAIL  lean/DZTeardown/Ok.lean'
+
+NEGATIVE TESTS: PASS (9 of 9 checks as expected)

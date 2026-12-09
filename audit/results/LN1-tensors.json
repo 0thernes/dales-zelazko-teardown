@@ -1,0 +1,96 @@
+{
+  "summary": "Lean lines 1-1343 hold 63 declarations. Each one is listed in the notes with its line, a one-line meaning and the paper item it formalises. They correctly model §2: V_n = ℓ²({0,1}^n), e_u⊗e_v = e_uv, aligned tensor powers, antisymmetrisers, contiguous window slices against arbitrary functionals, and window fibres. The fibres H are defined once, at line 1591, as the intersection over all stages. Every differing item affects only degenerate inputs, side claims not formalised, a weaker constant that is still enough, or is cosmetic. None weakens or endangers the kernel-checked theorem. Nothing in the range can bypass the kernel: no sorry, axiom, option, attribute on another file's declaration, macro or instance. The central replay reports only the three standard axioms. Verdict: clean.",
+  "checked_ok": [
+    "Paper §2 p.3, 'V_n = ℓ²({0,1}^n) of dimension 2^n': Word (22), Vec := EuclideanSpace ℂ (Word n) (23), finrank_vec = 2^n (53). The Lean norm is the ℓ² norm, as in the paper.",
+    "Paper p.3 'e_u ⊗ e_v = e_uv': splitWord 59-60 (prefix = first m letters), appendWord 63-64, tprod 89-90, tprod_apply 93. u takes the prefix and v the suffix, the paper's order. Cross norm: inner_tprod 112, norm_tprod 122 (‖u⊗v‖ = ‖u‖‖v‖).",
+    "U⊗W ⊆ V_{m+n}: tprodSpan 142-144, defined as span{u⊗v}. finrank_tprodSpan_le 157: dim ≤ dim U · dim W.",
+    "Aligned tensor powers E^{⊗m} ⊆ V_{mL} (Def 2.1) and the packet space F_j = E_{j-1}^{⊗r_j} of dimension q^{r_j} (§2.1): wordBlockEquiv 206-212 sends block i to positions [iL,(i+1)L), as the in-file fact at 1124-1126 shows. tprodFin 215-216, packetSpace 256-257, finrank_packetSpace_eq 264-265 (dim = (dim E)^r).",
+    "§2.1 alternating tensors Σ_σ sgn(σ) v_σ(1)⊗…⊗v_σ(k): altProd 333-334 (same formula; neither side has a normalising factor). E_j = Λ^{k_j}F_j: extSpace 337-338. E_j ⊆ F_j^{⊗k_j}: extSpace_le_packetSpace 340-341.",
+    "Lemma 2.2(a), the '≥ 2' clause under 2 ≤ k < dim F: two_le_finrank_extSpace 350-352, applied in nextStage 1507-1509 with k+1 ≤ q^{8m} from stageMult_spec 1480-1481.",
+    "Def 2.1 window slice: slice 484-487 contracts the prefix [0,a) against fL and the suffix [a+n, a+n+b) against fR, leaving a contiguous length-n window. With a = s and b = mL-s-n this is the paper's offset s with s+n ≤ mL. A bilinear contraction against arbitrary vectors gives exactly the arbitrary linear functionals.",
+    "Def 2.1 H_n(E): windowFiber 507-510 is the span over all m, all offsets, all functionals and all x ∈ E^{⊗m}. It equals the paper's span whenever E ≠ 0 and L ≥ 1 (see F1); toy check C4a agrees.",
+    "The 'Equivalently, v ∈ H_n(E)^⊥ iff …' sentence describes the complement of exactly the Lean span. Reason: ⟨slice fL fR ψ, v⟩ = ⟨ψ, conj fL ⊗ v ⊗ conj fR⟩ (toy check C8).",
+    "Lemma 2.3(a): the nesting step is windowFiber_mono 620-622 with packetSpace_mul_le 512, applied in windowFiber_stage_succ_le 1594-1598. Nonvanishing is windowFiber_ne_bot 635-636 (hypotheses E ≠ ⊥ and 0 < L, both stage invariants: StageData.two_le_finrank and L_pos).",
+    "Lemma 2.3(c) H_{m+n} ⊆ H_m ⊗ H_n: windowFiber_add_le_tprodSpan 780-781 and H_fiber_add_le_tprodSpan 1651, with prefix length m on the left. This is the direction §3 (p.4) needs. It makes ⊕H_n^⊥ a two-sided ideal of T(C²) and makes u⊙v = P_{m+n}(u⊗v) associative, because z − (P_{m+n}⊗I)z ⊥ H_{m+n+p} (re-derived by hand). Contractivity uses norm_tprod 122.",
+    "Lemma 2.4 first inequality, dim H_l^{[j-1]} ≤ L·2^{2L}·q^{⌊l/L⌋}: finrank_windowFiber_le 934-936 (ℕ division is the floor; hypotheses 0 < L and 1 ≤ dim E). The phase-count argument was re-derived by hand, and toy checks C5 and C7c pass.",
+    "Fibres H (in focus, outside the range): H_fiber 1591-1592 = ⨅_{j≥0} windowFiber (stageData j).E n, the paper's ⋂_{j≥0} H_n^{[j]} (Lemma 2.3(b)), stage 0 included. Stage 0 is L=1, E=⊤ ⊆ Vec 1, T=0, as on p.3. Stage j+1 has r=8m, B=rL, M=mL, k=q^{4m}, L'=kB, T=2L', D_fib=(M+1)L·2^{2L}·q^m, D=(M+1)D_fib, F=packetSpace E r, E'=extSpace F k (nextStage 1490-1529), all matching (2) on p.3. dzData (7586-7590) uses H := H_fiber, and no second definition of the fibres exists.",
+    "Paper Table 1 line numbers for §2 are correct: stageMult_spec 1474 and nextStage 1490 (Lemma 2.2), H_fiber_add_le_tprodSpan 1651 (Lemma 2.3), sum_finrank_H_fiber_le_D 1702 (Lemma 2.4).",
+    "Item (4): no construct in lines 1-1343 bypasses the kernel or changes meaning. There are 0 sorry/admit/axiom/set_option/attribute commands/notation/macro/syntax/elab/instance/unsafe/opaque/implemented_by/extern/native_decide. The only attribute is @[simp], at 30, 92, 218 and 489, all on the file's own lemmas. Seven private declarations. No BOM, control, bidi or homoglyph characters. The statement file adds no notation, instance or option. The central replay log (I:\\Dales-Zelazko-Teardown\\evidence\\replay.log) has matching sha256 values, 'depends on axioms: [propext, Classical.choice, Quot.sound]', and leanchecker exit 0. I read the log; I did not run Lean.",
+    "A toy numerical mirror of my reading of the Lean definitions (scripts/toy2.py, numpy, exact integer ranks mod two primes cross-checked by SVD) gives 23/23 PASS. It covers tprod and tprodFin orientation, dim packetSpace = q^r, dim extSpace = C(dim F, k), fibre nesting, the submultiplicativity inclusion, the Lemma 2.4 bound and nonvanishing. The fibres are non-degenerate (for example dim 108 < 2^7 at n = 7 for Λ²(V_2))."
+  ],
+  "findings": [
+    {
+      "title": "Cube bound on stage parameters is shifted by one stage index (weaker than paper Lemma 2.2(b))",
+      "location": "Lean 1382-1391 (exists_stage_mult), 1471 (stageMult j s), 1548 (stageData (j+1) = nextStage j (stageData j)), 1552-1557 (stageData_succ_bounds); paper p.3 eq. (1) and Lemma 2.2(b). Outside lines 1-1343; recorded for the reader of 1344-1715.",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "For stage J = j+1, exists_stage_mult is called with the previous index j. Lean therefore proves J^3·D_J^2 ≤ k_J and uses the threshold m_J ≥ L^6·2^{4L}·J^3. The paper states (J+1)^3·D_J^2 ≤ k_J and m_J ≥ L^6·2^{4L}·(J+1)^3. The Lean bound is weaker by a factor of at most 8. Because stageMult is Classical.choose, the paper's stronger inequality cannot be derived for the Lean objects. This is harmless. The paper's only use (p.6, Lemma 5.1) cites D_j²/k_j ≤ j^{-3}, which is exactly the Lean form, and Lean uses it at 7943-7956.",
+      "evidence": "1390: `(j + 1) ^ 3 * D ^ 2 ≤ k`, while 1548 is `| j + 1 => nextStage j (stageData j)`",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Exact dimension dim E_j = C(q^{r_j}, k_j) in Lemma 2.2(a) is not formalised",
+      "location": "Paper p.3, Lemma 2.2(a); Lean 350-352 two_le_finrank_extSpace",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "Lean proves only 2 ≤ finrank (extSpace F k), from 2 ≤ k < finrank F. The whole file has no Nat.choose and no statement of the binomial dimension; the Table 1 targets 1474 and 1490 lack it too. Only '≥ 2' is used downstream (to keep q_j ≥ 2). The formula is the standard dimension of an exterior power and holds on my toys (C3a).",
+      "evidence": "350-352: `(hk2 : 2 ≤ k) (hkF : k < finrank F) : 2 ≤ finrank (extSpace F k)`",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "windowFiber admits m = 0 and has no L ≥ 1 hypothesis; differs from Def 2.1 on degenerate inputs only",
+      "location": "Lean 507-510 windowFiber; paper p.3 Def 2.1 ('Let L ≥ 1', '(m ≥ 1, mL ≥ n)')",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "For n ≥ 1, the equation m*L = a+n+b forces m ≥ 1 and L ≥ 1, so the generating sets coincide. For n = 0, Lean admits m = a = b = 0. Its packetSpace E 0 holds the empty product, the constant-1 vector, whose slice is the unit of Vec 0. So windowFiber E 0 = ⊤ for every E, including E = ⊥ and L = 0, where the paper gives H_0({0}) = {0}. For E ≠ 0 and L ≥ 1 both give V_0. Every stage has E ≠ ⊥ and L > 0 (StageData fields), so the definitions agree on every input the construction uses. Toy checks C4a and C4d confirm this.",
+      "evidence": "507-510: `∃ (m a b : ℕ) (h : m * L = a + n + b) … x ∈ packetSpace E m`",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "The 'equivalently, v ∈ H_n(E)^⊥ iff …' characterisation has no Lean statement",
+      "location": "Paper p.3, sentence after Def 2.1; Lean 1-1343 (no ᗮ lemma about windowFiber)",
+      "cls": "gap",
+      "severity": "cosmetic",
+      "detail": "No orthogonal-complement lemma about windowFiber exists in the range. Later code proves orthogonality to a fibre directly (inner_windowFiber_extSpace_eq_zero, 7010-7034). The restatement is correct for the Lean span: ⟨slice fL fR ψ, v⟩ = ⟨ψ, conj fL ⊗ v ⊗ conj fR⟩ (toy check C8).",
+      "evidence": "Paper: 'Equivalently, v ∈ H_n(E)^⊥ if and only if …'; no matching Lean declaration",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Stabilisation in Lemma 2.3(b) is formalised only as equality at one stage",
+      "location": "Lean 1605-1606 private H_fiber_eq_windowFiber_stage; paper p.4 Lemma 2.3(b). Outside lines 1-1343.",
+      "cls": "gap",
+      "severity": "cosmetic",
+      "detail": "The paper says H_n = H_n^{[j]} for all j ≥ j_0(n). Lean states ∃ j₀, H_fiber n = windowFiber (stageData j₀).E n, at one stage only. The 'all later j' part is re-derived inline where needed, from windowFiber_stage_antitone (1600) and H_fiber_le_windowFiber (1627), at 1656-1659.",
+      "evidence": "1606: `∃ j₀ : ℕ, H_fiber n = windowFiber (stageData j₀).E n`",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Stage-0 placeholder parameters with no paper counterpart",
+      "location": "Lean 1533-1547 stageData 0; paper p.3 'Stage 0: L_0 = 1, E_0 = V_1, T_0 = 0'. Outside lines 1-1343.",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "Lean also sets B = 1, M = 1, k = 2, D_fiber = 16 and D = 32 at stage 0; note B ≠ 8M. These values are inert. H_fiber reads only .E, gWeight reads only .T, and every stage lemma used later is about j ≥ 1 (stageData_stage_bounds needs 0 < j; stageData_succ_bounds is about j+1).",
+      "evidence": "1534-1541: `L := 1, E := ⊤, B := 1, M := 1, k := 2, D_fiber := 16, D := 32, T := 0`",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Misplaced docstring",
+      "location": "Lean 774-780",
+      "cls": "error",
+      "severity": "cosmetic",
+      "detail": "The docstring that describes windowFiber_add_le_tprodSpan is attached to private lemma basisFun_ofLp (775), which only gives the coordinates of a basis vector. The theorem at 780 has no docstring. There is no semantic effect.",
+      "evidence": "774: `/-- Split-submultiplicativity of windowFiber …` then 775 `private lemma basisFun_ofLp`",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Last display of the Lemma 2.2 proof is cut off at the right margin",
+      "location": "Paper p.3, final display; extracted text layout.txt line 242",
+      "cls": "error",
+      "severity": "cosmetic",
+      "detail": "The chain for (j+1)^3 D_j^2 ≤ k_j stops after '≤ 2^{2m_j} q', so its final steps up to q^{4m_j} = k_j are not on the page. The extracted text has the same truncation. The intended chain can be recovered and is the one Lean proves (1435-1446, ending 2^{2m}q^{2m} ≤ q^{4m}).",
+      "evidence": "p.3 display ends '≤ m_j·2^{m_j}q^{2m_j} ≤ 2^{2m_j}q' at the page edge",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\LN1-tensors\\notes.md"
+}

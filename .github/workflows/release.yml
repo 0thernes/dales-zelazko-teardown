@@ -1,0 +1,74 @@
+# Runs after a v* tag is pushed. Publishes notes from CHANGELOG.md, artifacts, SHA256SUMS and (on public repos) build provenance attestations.
+# It never gates a push: the tag is already pushed when this starts. Tags are plain annotated tags, never signed.
+# This workflow has not run yet: the repository has no remote and no tag.
+# TODO(coordinator): pin every action by full commit SHA once the SHA is verified (major tags are used for now).
+# TODO(coordinator): decide which built files a release carries (for example paper/build/main.pdf, evidence/replay.log,
+#   evidence/axioms.log) and add a `dist` recipe to the justfile that copies them into dist/; the step below calls it if present.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7   # TODO(coordinator): pin by SHA
+        with: { fetch-depth: 0 }
+
+      - name: Check version consistency (warnings only)
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          file="$(tr -d '[:space:]' < VERSION 2>/dev/null || true)"
+          [ "$file" = "$tag" ] || echo "::warning::VERSION ($file) does not match tag ($tag)"
+          grep -Eq "^## \[$tag\]" CHANGELOG.md || echo "::warning::CHANGELOG.md has no section for $tag"
+          grep -Eq "^version: \"?$tag\"?$" CITATION.cff || echo "::warning::CITATION.cff version does not match tag ($tag)"
+          grep -Eq "^  \"version\": \"$tag\"" codemeta.json || echo "::warning::codemeta.json version does not match tag ($tag)"
+
+      - uses: extractions/setup-just@v4   # TODO(coordinator): pin by SHA
+        continue-on-error: true
+
+      - name: Build artifacts
+        run: |
+          mkdir -p dist
+          name="${GITHUB_REPOSITORY#*/}"
+          if command -v just >/dev/null && just --summary 2>/dev/null | tr ' ' '\n' | grep -qx dist; then
+            just dist            # a project-defined recipe that writes release artifacts into dist/
+          fi
+          git archive --format=tar.gz --prefix="$name-$GITHUB_REF_NAME/" -o "dist/$name-$GITHUB_REF_NAME-source.tar.gz" "$GITHUB_REF_NAME"
+          git archive --format=zip --prefix="$name-$GITHUB_REF_NAME/" -o "dist/$name-$GITHUB_REF_NAME-source.zip" "$GITHUB_REF_NAME"
+
+      - name: SHA256SUMS
+        working-directory: dist
+        run: |
+          find . -maxdepth 1 -type f -printf '%f\n' | sort > ../artifact-list.txt
+          xargs sha256sum < ../artifact-list.txt > ../SHA256SUMS
+          mv ../SHA256SUMS SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4   # TODO(coordinator): pin by SHA
+        continue-on-error: true   # attestations need a public repo (or GitHub Enterprise Cloud); never block the release
+        with:
+          subject-path: "dist/*"
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          awk -v v="$tag" '$0 ~ "^## \\[" v "\\]" {f=1; next} f && /^## \[/ {exit} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Release $GITHUB_REF_NAME" > notes.md
+          {
+            echo
+            echo "Verify: \`sha256sum -c SHA256SUMS\` and, for public repos, \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\`."
+          } >> notes.md
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag

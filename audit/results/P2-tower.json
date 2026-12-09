@@ -1,0 +1,84 @@
+{
+  "summary": "Section 2 holds up as mathematics. I re-derived Definition 2.1 and its 'Equivalently' clause, which is true for the Hermitian inner product. I also re-derived the recursion (1)-(2) and Lemma 2.2, both in general and at the smallest stage-1 parameters: m_1=128, r_1=B_1=1024, M_1=128, k_1=2^512, D_1=129^2*2^130, and (j+1)^3 D_1^2 is about 2^291, below 2^512. In Lemma 2.3, nesting holds at every offset, the chain stabilises and H_{m+n} lies in H_m⊗H_n, so the sum of the H_n^⊥ is a two-sided ideal. Lemma 2.4 holds for every phase. The defects are in presentation or are paper-versus-Lean mismatches: a cut-off final line, a weaker J^3 bound in Lean, an unformalised binomial count, and undefined stage-0 values and q_j. None of them breaks Theorem 1.1.",
+  "checked_ok": [
+    "Def 2.1 'Equivalently' (p.3, just below Def 2.1): v is in H_n(E)^perp iff <psi,u(x)v(x)w>=0 for all m>=1, s with s+n<=mL, u in V_s, w in V_{mL-s-n}, psi in E^{(x)m}. Re-derived with Riesz: <slice,v> = sum psi_{axc} conj(u_a v_x w_c) = <psi,u(x)v(x)w>, and the result does not depend on which argument is conjugate-linear. Random complex E in toy_tower2.py: PASS.",
+    "Def 2.1 vs Lean: windowFiber l.507-510 together with slice l.484-487 (sum_u sum_v fL(u) x(u w v) fR(v)) uses every offset and every linear functional, as the paper does. Blocks are contiguous (wordBlockEquiv l.206 via finProdFinEquiv).",
+    "Stage construction (1),(2) on p.3 vs Lean nextStage l.1490-1529: the formulas are identical: r=8m, B=rL, M=mL=B/8, k=q^{4m}, L_j=k_jB_j, T_j=2L_j, D^fib=(M+1)L2^{2L}q^m, D=(M+1)D^fib. The packet space (l.256) is E^{(x)r} and extSpace (l.337) is the span of sum_sigma sgn(sigma) v_sigma(1)(x)...(x)v_sigma(k), as on p.3.",
+    "Lemma 2.2, general proof (p.3), re-derived: k=q^{4m}>=2^68; k+1<=2q^{4m}<=q^{8m}=dim F; C(N,k)>=N>=2 for 1<=k<=N-1; M=mL>=m>=2T_{j-1}; (j+1)^3 D^2 = (j+1)^3(M+1)^4 L^2 2^{4L} q^{2m} <= [L^6 2^{4L}(j+1)^3](m+1)^4 q^{2m} <= m 2^m q^{2m} <= 2^{2m} q^{2m} <= q^{4m}. The inequality (m+1)^4<=2^m first holds at m=17 (18^4=104976<=131072, while 17^4=83521>65536), and each step up multiplies the left side by at most (19/18)^4=1.24<2.",
+    "Lemma 2.2 at the smallest admissible stage-1 parameters (L_0=1, q_0=2, T_0=0): m_1=max(17,0,1*2^4*2^3)=128, r_1=1024, B_1=1024, M_1=128=B_1/8, k_1=2^512, L_1=2^522, T_1=2^523, D_1^fib=129*2^130, D_1=16641*2^130, (j+1)^3 D_1^2=276922881*2^263, about 2^291.04, which is <= 2^512; dim F_1=2^1024>k_1; dim E_1=C(2^1024,2^512)>=2. Exact-integer script lemma22_arith.py also ran a grid of 7680 (L,q,j,T) tuples: 0 failures.",
+    "Lemma 2.3(a) nesting (p.4) holds for unaligned windows: E_{j+1}^{(x)m} lies in E_j^{(x)m r_{j+1} k_{j+1}} inside the same V_{mL_{j+1}}, so a slice of psi at any offset s is the same slice of the same psi for E_j, and Def 2.1 allows every offset. Lean: windowFiber_mono l.620, windowFiber_stage_succ_le l.1594. Toy check at offsets that are not block multiples: PASS.",
+    "Lemma 2.3(a) nonvanishing and (b) stabilisation (p.4): every term is nonzero and V_n has dimension 2^n, so the descending chain stabilises at a nonzero H_n, and H_0=V_0. Lean H_fiber l.1591 is the infimum over j, matching the paper's intersection; l.1605-1641.",
+    "Lemma 2.3(c) (p.4): a partial contraction of a slice is again a slice, and (U(x)V_n) cap (V_m(x)W) = U(x)W, which together give H_{m+n}^{[j]} <= H_m^{[j]} (x) H_n^{[j]}. The proof is terse but true. Lean l.736, l.780, l.1651.",
+    "Two-sided ideal (p.4 bottom, start of Section 3): Lemma 2.3(c) alone gives V_a(x)H_n^perp(x)V_b <= H_{a+n+b}^perp. The induced product P_{m+n}(u(x)v) is associative because the error term lies in the ideal, and it is contractive. Toy check: PASS.",
+    "Lemma 2.4 for every phase (p.4). Phase p=0: the slices lie in E^{(x)c}(x)V_rho, dimension <= q^c 2^rho. Phase p>0 with l>=L-p: they lie in V_{L-p}(x)E^{(x)c'}(x)V_rho', dimension <= 2^{2L-2} q^{floor(l/L)}. Phase p>0 with l<L-p: they lie in V_l, dimension <= 2^l. The containing space depends only on (p,l). Summing over the L phases gives <= L 2^{2L} q^{floor(l/L)} <= D_j^fib for l<=M_j, and the sum over l<=M_j is <= D_j. Lean l.934, l.1674, l.1702. Toy checks on 9 subspaces: PASS.",
+    "Table 1 (p.7) line numbers for Section 2 are correct: stageMult_spec 1474, H_fiber_add_le_tprodSpan 1651, sum_finrank_H_fiber_le_D 1702.",
+    "Lean's stage-0 placeholder values (B=1, M=1, k=2, D=32) are never used: every use of .B/.M/.k/.D at a variable stage is restricted to j>=1 (l.1572, l.7642-7650, l.7923-7956).",
+    "Downstream needs from Section 2 all hold: M_j>=2T_{j-1} gives M_j-T_{j-1}>=B_j/16; M_j<T_j=16k_jM_j; T_j is strictly increasing; Lemma 5.1 uses only D_j^2/k_j<=j^{-3} (layout l.543, Lean l.7943-7956); condition (1) is used only inside the proof of Lemma 2.2 (layout l.197, l.240)."
+  ],
+  "findings": [
+    {
+      "title": "Lemma 2.2 proof: last display line cut off in the PDF, end-of-proof box missing",
+      "location": "p.3, last displayed line of the proof of Lemma 2.2",
+      "cls": "error",
+      "severity": "cosmetic",
+      "detail": "The chain of inequalities runs past the right page edge and stops at '<= 2^{2m_j} q^{2...'. The concluding step '<= q^{4m_j} = k_j' and the end-of-proof box are absent from the PDF itself, not just from the PNG: page 3 has no end-of-proof glyph, while page 4 has three. The missing step is 2^{2m} <= q^{2m}, which follows from q>=2; I re-derived it, so the lemma stands.",
+      "evidence": "pdftext2.py: last glyph on p.3 is the superscript 2 at x1=541.85pt; layout.txt l.242 ends '22mjq2'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lean proves the stage bound with J^3, not the paper's (J+1)^3, and drops condition (1)",
+      "location": "p.3 condition (1) and Lemma 2.2(b); Lean l.1382-1391, l.1471-1486, l.1548, l.1552-1557; p.7 Table 1, row 'Lemma 2.2'",
+      "cls": "conflict",
+      "severity": "minor",
+      "detail": "Lean builds stage j+1 as nextStage j (stageData j) and feeds the index j to exists_stage_mult. For paper stage J=j+1 it therefore proves only J^3 D_J^2 <= k_J. The multiplier is a Classical.choose that satisfies only stageMult_spec, which replaces (1) by its consequences (2T<=mL instead of m>=2T_{j-1}). Table 1 cites stageMult_spec for Lemma 2.2, so the Lean file does not certify Lemma 2.2(b) as printed. This is harmless: the paper's only downstream use, in the proof of Lemma 5.1 on p.6, is D_j^2/k_j <= j^{-3}, which is exactly the Lean form (l.7943-7956).",
+      "evidence": "l.1557: (j + 1) ^ 3 * (stageData (j + 1)).D ^ 2 ≤ (stageData (j + 1)).k",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "The formula dim E_j = C(q^{r_j},k_j) in Lemma 2.2(a) is not formalised",
+      "location": "p.3 Lemma 2.2(a); Lean two_le_finrank_extSpace l.350-352, used at l.1509",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "Lean proves only 2 <= finrank(extSpace F k) when 2<=k<finrank F; the file has no binomial statement. The paper's formula is the standard dim of Lambda^k(C^N) = C(N,k) and is correct. Downstream only q_j>=2 is needed, so the paper's claim that the whole proof is checked in Lean does not reach this sentence, but nothing breaks.",
+      "evidence": "grep 'Nat.choose' in the Lean file: 0 hits",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "The announced 7-tuple at stage 0 is incomplete",
+      "location": "p.3 §2.1, 'Stage 0' bullet; Lean stageData 0, l.1533-1547",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The paper announces stages (L_j,E_j,B_j,M_j,k_j,D_j,T_j) for j>=0, but stage 0 defines only L_0, E_0, q_0 and T_0; B_0, M_0, k_0 and D_0 are undefined. Lean fills in B=1, M=1, k=2, D_fiber=16, D=32. I checked that these placeholder values are never used.",
+      "evidence": "p.3: 'Stage 0: L_0 = 1, E_0 = V_1 = C^2 (so q_0 = ...), T_0 = 0.'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "q_j is undefined for j>=1, and the recursion assumes q>=2 before Lemma 2.2(a) proves it",
+      "location": "p.3 §2.1, 'Stage j >= 1' bullet; Lemma 2.2(a); Lemma 2.4 (q_{j-1})",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "Only q_0 is named; q_{j-1} must be read as dim E_{j-1}. Step j presupposes q>=2, which comes only from Lemma 2.2(a) at stage j-1, stated after the construction, so the paper relies on an unstated simultaneous induction. The argument is correct. Lean makes the induction explicit: the field StageData.two_le_finrank (l.1460) is proved in nextStage (l.1509).",
+      "evidence": "p.3: 'Given (L,E,T_prev) ... with L >= 1 and q = dim_C E >= 2'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Table 1 maps Lemmas 2.3 and 2.4 to one part each",
+      "location": "p.7 Table 1, rows 'Lemma 2.3' and 'Lemma 2.4'",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "H_fiber_add_le_tprodSpan (l.1651) covers only Lemma 2.3(c). Parts (a) and (b) are separate declarations: windowFiber_stage_succ_le l.1594, the private H_fiber_eq_windowFiber_stage l.1605, H_fiber_ne_bot l.1631 and H_fiber_zero_eq_top l.1641. sum_finrank_H_fiber_le_D (l.1702) is only the summed bound of Lemma 2.4; the pointwise bound is finrank_H_fiber_le_D_fiber (l.1674). The line numbers in the table are correct.",
+      "evidence": "Table 1: 'Lemma 2.3 (stabilized fibers) | H_fiber_add_le_tprodSpan | 1651'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lean windowFiber allows m=0, while Def 2.1 requires m>=1",
+      "location": "p.3 Def 2.1; Lean windowFiber l.507-510",
+      "cls": "conflict",
+      "severity": "cosmetic",
+      "detail": "Lean's existential has no condition 1<=m. With m=0 the length condition mL = a+n+b forces n=0, so only H_0 can change. When E is nonzero both definitions give H_0 = V_0, and every stage has dim E_j >= 2, so there is no effect.",
+      "evidence": "l.509: ∃ (m a b : ℕ) (h : m * L = a + n + b) ...",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\P2-tower\\notes.md"
+}

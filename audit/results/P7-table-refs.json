@@ -1,0 +1,128 @@
+{
+  "summary": "Nothing in my scope breaks Theorem 1.1 or OMA.disproof. Table 1 and the reference list are aligned in the PDF; the scrambling exists only in the text extraction. All 17 Lean names exist at the stated lines. Line count and hash are correct, and the central replay confirms kernel acceptance with the three standard axioms. But two claims are false as written: \"entire proof machine-checked\" (p.7) and \"every step verified\" (p.1). Lean proves only the negation of the DZ statement. Codimension 1 / Jacobson radical, the exact two-generator identity, the right-sided identity and Corollary 1.2 are not formalized, and several table rows are variants. Citation errors: [Z05] does not exist, [ST98] title wrong, C*-case misattributed, \"1998\" unsupported. Verdict and provenance wording is overstated; size printed as 399.0 KiB instead of 398.9.",
+  "checked_ok": [
+    "p.7 Sec.6 '8,185 lines': file has 8185 LF line endings, 0 CRLF (python -I, re-run this session).",
+    "p.7 Sec.6 SHA-256 9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd equals my hashlib result, evidence/upstream.sha256 line 2, receipt-65731.json, the submission JSON and the replayed copy; git blob 68cffaf2... equals the receipt blob.",
+    "p.7 Sec.6 and p.1 abstract: no sorry and axioms exactly [propext, Classical.choice, Quot.sound]. Confirmed by evidence/replay.log (line 11 module built with no warning line, line 13 build completed, line 20 axioms, line 33 leanchecker exit 0; I ran no Lean) and by grep (0 'sorry'; no axiom/native_decide/unsafe/implemented_by).",
+    "p.7 Sec.6 'against the official statement': statement file lines 28-31 faithfully formalize DZ (Ideal A = left ideals, IsMaximal, FG, Module.Finite C A); OMA.disproof (proof line 8182) is exactly its negation. The statement's sha256 4c93c815... matches replay.log line 6, and its blob 10f3e659... is the one the third-party PR comment calls identical to upstream main.",
+    "p.7 Table 1: the 13 rows are aligned in page-07.png and the correct pairing is row-by-row as printed; the 'misalignment' is only in layout.txt lines 624-641 (pdftotext artifact). Every name exists and every stated line is the first line of the first-named declaration (1474, 1651, 1702, 1812, 2986/3177, 3312, 3909, 4976, 4018, 5991, 6300, 6587, 8102/8182). Second names: nextStage is at 1490, gWeight_div_tendsto_zero at 1818.",
+    "Table 1 rows that match the paper result: Lemma 2.4 / sum_finrank_H_fiber_le_D (1702); Lemma 3.3 / disproof_of_pow_lt_one (3312); Lemma 4.3 / fixed_placement_pairing_eq_zero (4976, matches in role); Prop 4.4 / clipped_contamination_ineq (4018, implies (3)); Lemma 5.2 / concavity_product_loss (6587, exact).",
+    "p.8 references: in page-08.png every label sits on its own entry (the scramble is only in layout.txt lines 656-661). [DKKKL13] Studia Math. 218 (2013) 245-286, [DZ12] Studia Math. 212 (2012) 173-193, [FT78] Ann. SNS Pisa (4) 5 (1978) 471-488 and [ST74] Math. Ann. 211 (1974) 151-153 are correct. [Z90] data are correct except the label year. [ST98] journal data J. Funct. Anal. 177 (2000) 383-441 are correct.",
+    "p.1 Sec.1 attributions correct: Sinclair-Tullo 1974 (Noetherian implies finite-dimensional); Ferreira-Tomassini 1978 (commutative, maximal ideals f.g.); DZ12 formulated the conjecture; DKKKL13 for B(X) with X = l^p (1<=p<inf), c_0, C[0,1] (C(K), K infinite compact metric).",
+    "p.1 Theorem 1.1 parenthetical re-derived: if rad(A) has codimension 1, every element outside J is invertible modulo the radical, hence invertible, so J is the unique maximal left ideal and the unique maximal right ideal.",
+    "p.1 abstract / p.2 Corollary 1.2 statement re-derived from Theorem 1.1's left identity alone. Phi(a,b) = a x1 + b x2 maps A x A onto the closed ideal J; open mapping gives a constant K. Iterating gives y in span{x_w : |w| <= n} + R_n with ||R_n|| <= K^n max_{|w|=n} ||x_w|| ||y||. If rho(F) < 1/K, J lies within ||y||/2 of a finite-dimensional subspace, contradicting Riesz's lemma. Hence rho(F) >= 1/K > 0.",
+    "p.6 Lemma 5.1 proof arithmetic re-derived: (D^2/k)S <= Cn/J0^2 <= n/6; 2L <= n/6; (2B+1)n^> >= 2n/3; B >= 8 gives n^> >= 16n/(51B) >= n/(5B); (n/80) Sum 1/j > (n/90) Sum 1/j > Cn. Consistent.",
+    "p.8 Acknowledgments: PR numbers #224439, #226793, #226870, #227766 agree with the PR body (line 13). Their contents ('hostile-referee audits') are not in the evidence and cannot be checked."
+  ],
+  "findings": [
+    {
+      "title": "'Entire proof of Theorem 1.1 machine-checked' / 'every step verified' is stronger than what Lean states",
+      "location": "p.7 Sec.6 first sentence; p.1 abstract last sentence; p.3 top ('theorem-by-theorem correspondence'); Lean lines 3177, 8102, 8182",
+      "cls": "error",
+      "severity": "major",
+      "detail": "The top Lean theorem OMA.disproof (8182) is only the negation of the catalogue statement. It rests on dzData_exists_pow_norm_lt_one (8102: every a in augIdeal has a power with norm < 1) and augIdeal_fg (3177: (augIdeal D).FG). None of the following has a Lean statement: J_g is the Jacobson radical; codimension 1; generation by exactly two elements x1, x2; the right-sided identity J_g = x1 A_g + x2 A_g; Corollary 1.2. Grep finds 0 hits for jacobson, MulOpposite, right ideal, spectralRadius or Shulman; 'two-sided' and '2-generated' occur only in comments (lines 11, 3017, 3235, 8181). Several lemmas are also formalized only in variant form (see the Table 1 finding), so the paper's own proof steps are not literally what was checked. The DZ disproof itself is machine-checked; the extra clauses of Theorem 1.1 and Corollary 1.2 are prose only.",
+      "evidence": "Lean 8182: theorem OMA.disproof : ¬ (type_of% @OMA.S_dales_zelazko_conjecture.main). Paper p.7: 'The entire proof of Theorem 1.1 has been formally machine-checked'.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Several Table 1 rows pair a paper result with a Lean declaration that states only part of it or a variant",
+      "location": "p.7 Table 1 rows Lemma 2.2, 2.3, 3.1, Prop 3.2, Lemma 4.2, Thm 4.5, Lemma 5.1, Thm 1.1; Lean 1474/1552, 1651, 1812, 3177, 3909, 5991, 6300, 8182",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "Lemma 2.2: the table points at a private arithmetic lemma (stageMult_spec); the public form is stageData_succ_bounds (1552). It is shifted by one index: Lean has (j+1)^3 D_{j+1}^2 <= k_{j+1}, the paper has (j+1)^3 D_j^2 <= k_j; likewise display (1) vs Lean 1391. The binomial dim E_j formula is absent (Nat.choose: 0 hits). Lemma 2.3 maps to clause (c) only; Lemma 3.1 to (b),(c) only. Prop 3.2 '2-gen. J_g' maps to augIdeal_fg, which states FG with finrank(D.H 1) generators. No lemma computes that rank; dzData.H 1 = an intersection of window fibres in C^2, so 'at most 2' is immediate, but no right-ideal statement exists. Lemma 4.2 is proved over C, not C(t), with the operator order (I+beta alpha)A_c. Thm 4.5 uses Polynomial C evaluated at points, with no C(t) Kronecker extraction. Lemma 5.1 has different constants (4C <= J0^2, 192C < Sum, n >= max(1, 8L), band J0+1..J0+k, B_j <= 32(M_j - T_{j-1})) against the paper's C/J0^2 <= 1/6, Sum/90 > C, n >= 12L, J0..J1, B_j/16. Table 1 also omits Corollary 1.2. Downstream use is consistent, so nothing breaks.",
+      "evidence": "Lean 6302-6306: hJ0_sq 4*C <= J0^2; hband 192*C < Sum; hB_le B j <= 32*(M j - T (j-1)). Lean 1557: (j+1)^3 * D_(j+1)^2 <= k_(j+1).",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "No official checker verdict on record; receipt shows 'queued'; '0 errors, 0 warnings' is not checker output",
+      "location": "p.7 Sec.6 bullet 'Official checker verdict'; receipt-65731.json; submission-04f1...json; tools_check.sh lines 44, 345; PR comments",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "receipt-65731.json has state 'queued' and no verdict field. The submission JSON has state 'live' and accepted:1, an intake file count with no verdict, reason or log. The PR JSON has no checks or reviews. tools_check.sh emits only lint keys plus verdict/reason/log (line 44) and tolerates linter warnings (line 345), so the error and warning counts are the authors' gloss. 'Accepted' is reported only in the author's own comments (14:18-14:19Z) and a third-party comment at 20:19:58Z, after the paper was posted at 15:48Z. The coordinator's replay.log independently confirms the substance: the build succeeds, no warning is shown for this module, and the axioms are the standard three.",
+      "evidence": "receipt-65731.json: \"state\":\"queued\"; tools_check.sh 44: d.update(verdict=..., reason=..., log=...)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "'Independently replayed ... second machine ... zero reused .olean files' is stronger than the PR record",
+      "location": "p.7 Sec.6 bullet 'Pull request & open audit trail'; pr227766_body_comments.md lines 18-35",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "All four replay comments (14:15:34Z, 14:18:01Z, 14:18:26Z, 14:19:26Z) come from the PR author's own account, within 10 minutes of submission. 'Second machine' appears only in the 14:18:01Z comment about the 50-module build, which says 'without reusing project oleans'. The PR-head replay (14:19:26Z) says 'used no research oleans' and does not mention a second machine. Neither says zero .olean files: Mathlib was evidently not rebuilt. The 50-module formalization (d2fc312, flattened sha 2aa1db08...) is not in the evidence, so its independence cannot be checked. The only third-party reproduction (gwr0-0) postdates the paper and is explicitly not a mathematical review. The byline credits differ from the Lean header (line 7), which credits only two AI systems.",
+      "evidence": "Comment 14:19:26Z: 'used no research oleans'; 14:18:01Z: 'without reusing project oleans'.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "[Z05] does not exist as cited; 'following earlier questions of Żelazko [Z90, Z05]' unsupported",
+      "location": "p.8 entry [Z05]; p.1 Sec.1 paragraph 1",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "In Banach Center Publ. 67 (2005), pp. 375-379 fall inside C. Trapani's article (369-384), per the IMPAN table of contents (fetched twice). The volume's only Żelazko article is 'A characterization of characters in complex m-pseudoconvex algebras' (405-411). No article has the cited title. [Z90] (Studia Math. 112 (1994) 83-88) concerns topologizing countably generated algebras; I checked its abstract only and found no question about f.g. maximal ideals.",
+      "evidence": "IMPAN TOC vol. 67: pp. 369-384 Trapani; Żelazko only at pp. 405-411.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "[ST98] title wrong: the problem is Wojtyński's, not Żelazko's",
+      "location": "p.8 entry [ST98]",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "Real title: 'Joint spectral radius, operator semigroups, and a problem of W. Wojtyński', J. Funct. Anal. 177 (2000), no. 2, 383-441 (doi 10.1006/jfan.2000.3640; zbMATH 0980.47008; MaRDI 1593738). The printed title substitutes Żelazko, which reinforces the paper's Żelazko-centred narrative.",
+      "evidence": "Printed: '...and a problem of W. Żelazko'; Crossref/MaRDI: '...a problem of W. Wojtyński'.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "'1998 Shulman-Turovskii finite quasinilpotence conjecture' unsupported and self-inconsistent",
+      "location": "p.1 abstract; p.2 lines before Cor. 1.2; p.8 [ST98]",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "The paper says 'In 1998 ... [ST98] asked', but its own [ST98] entry is dated 2000. The zbMATH review of that paper does not mention the question. The earliest statement I found is Shulman-Turovskii, Topological radicals I (Banach Center Publ. 67 (2005); arXiv:1208.4573). There it is called an open problem, not a conjecture, and it covers precompact as well as finite sets. No 1998 source was found (two web searches, two fetches). The mathematics of Corollary 1.2 is unaffected.",
+      "evidence": "Topological radicals I: 'It is an open problem if in a radical Banach algebra each finite...'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "C*-algebra case misattributed to [DKKKL13]; 'various semisimple Banach algebras' not in [DKKKL13]",
+      "location": "p.1 Sec.1 paragraph after the conjecture box",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "DKKKL13 is about B(E) only, and its introduction says the C*-case is known, citing Blecher-Kania (then in preparation). That result was published as Blecher, Kania, Finite generation in C*-algebras and Hilbert C*-modules, Studia Math. 224 (2014) 143-151 (arXiv:1402.4411). Results for semisimple group algebras L^1(G) are J. T. White, Studia Math. 239 (2017) 67-99. Neither paper is in the reference list. The B(X) part of the sentence is correct.",
+      "evidence": "Paper: '[DKKKL13] established the conjecture for ... B(X) ... as well as all C*-algebras'.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Printed proof of Corollary 1.2 has a gap; the corollary itself is true given Theorem 1.1",
+      "location": "p.2, proof of Corollary 1.2",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "The proof asserts without justification that c -> Sum c_w x_w from the unweighted l1(words) is onto J_g. The stated facts don't give this: a_l in H_l only yields word-coefficient mass <= 2^{l/2}||a_l||_2, while the A_g norm controls only e^{g(l)}||a_l||_2 with g = o(l). Its hypothesis sup <= theta^k (theta < 1) would give rho >= 1, which sits oddly with the remark 'rho(F) >= 1/2'; the remarks rho >= 1/2 and rho = 1 are unproved. A correct short proof exists: open mapping for (a,b) -> a x1 + b x2 plus Riesz's lemma gives rho(F) >= 1/K > 0, using only J = A x1 + A x2, J closed and dim J = inf. Corollary 1.2 has no Lean counterpart.",
+      "evidence": "p.2: 'hence compact and surjective, forcing dim_C J_g < inf'. Surjectivity is not argued.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "File size printed as 399.0 KiB; actual 398.9 KiB",
+      "location": "p.7 Sec.6 bullet 'Formal proof file' (also p.2)",
+      "cls": "error",
+      "severity": "cosmetic",
+      "detail": "408,470 bytes / 1024 = 398.8965 KiB, so 398.9 KiB to one decimal. 399.0 KiB would be 408,576 bytes, 106 bytes more. The line count of 8,185 is correct.",
+      "evidence": "python -I: bytes 408470, KiB 398.8965, LF 8185, CRLF 0.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Reference label years and stems inconsistent",
+      "location": "p.8 labels [Z90], [ST98], [ST74]",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "[Z90] is a 1994 paper and [ST98] a 2000 paper. The stem 'ST' is used for two different author pairs (Shulman-Turovskii and Sinclair-Tullo). The label-to-entry pairing itself is correct in the PDF.",
+      "evidence": "[Z90] entry: Studia Math. 112 (1994); [ST98] entry: J. Funct. Anal. 177 (2000).",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Uncited claim about the 'two fundamental obstructions'; Grauert-Remmert omitted",
+      "location": "p.1 Sec.1, sentence 'two fundamental obstructions remained open'",
+      "cls": "gap",
+      "severity": "cosmetic",
+      "detail": "The claim that the open cases reduce to zero-socle primitive semisimple algebras and infinite-dimensional local algebras C1 + J has no citation, and I could not verify it. The history also omits Grauert-Remmert (1971), the original commutative Noetherian result that DZ12's abstract starts from.",
+      "evidence": "p.1: '...two fundamental obstructions remained open: zero-socle primitive...' (no reference).",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\P7-table-refs\\notes.md"
+}

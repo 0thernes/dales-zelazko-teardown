@@ -1,0 +1,67 @@
+{
+  "summary": "Lines 4861-6169 faithfully formalize the cores of paper Lemma 4.3 (fixed_placement_pairing_eq_zero, 4976) and Theorem 4.5 (bucket_pairing_eq_zero_of_violates, 5991). Where they differ from the paper they are mostly more general, and nothing found weakens the main theorem. There is no custom syntax, attribute, option, instance or axiom in the range. The file's only attribute is @[simp], and the one Part3A instance (4011) shadows nothing in Mathlib. There are five findings, all minor or cosmetic. Table 1 maps both results to Lean statements that cover only part of what the paper states: the rest is assembled inline in dzData_low_cost_proj_zero (7711). Inequality (3) bounds short letters, not short factors, which is harmless. S_clip equals S_j only when M ≤ 2kB, and the caller supplies that. Process note: the earlier run left un-run Lean compile files in check/.",
+  "checked_ok": [
+    "Table 1 (p.7, image-confirmed) line numbers are right: 4976 = fixed_placement_pairing_eq_zero, 5991 = bucket_pairing_eq_zero_of_violates, 3909 = evalZero_wordOp_stepOp, 4018 = clipped_contamination_ineq.",
+    "File-wide grep: no set_option, macro, syntax, notation, elab, axiom, sorry, admit, native_decide, implemented_by, unsafe, opaque, partial, priority, local instance or #eval. Imports are only OMAStatements.S_dales_zelazko_conjecture and Mathlib. The only attribute is @[simp] (28 uses), none in 4861-6169. The only instance in Part3A (4011, DecidablePred P.isLong via Fintype.decidableExistsFintype) is for a new predicate and shadows nothing in Mathlib.",
+    "Lemma 4.3 vs fixed_placement_pairing_eq_zero (4976-4998). Good slot (4985, 4990) is a width-B packet avoiding every long interval, matching the paper's 'packets of width B_j meeting no long factor of P'. The block [blkStart, blkStart+kB) ⊆ [0,s) is the paper's complete block. hdim (4989) requires (Σ_{b≤M} dim H_b)^2 < #good, which equals dim End(StateSpace) (finrank_end_stateSpace, 3608): weaker than the paper's |G| > D_j^2 ≥ dim End_K(S_j), with the same strictness. The alternation over Perm(Fin k) uses the same sign convention as altProd (333). hp0 corresponds to β_0 = 0. The long tensors q and the packets are arbitrary (more general than the paper).",
+    "X_P: longPlacementCoord (4547) = Π_r q_r(w|long r) · Π_g shortParseSum p (w|gap g), which matches 'summing over all short factorizations in each remaining gap' (p.5). shortParseSum (3799) is exactly the factorization sum of Lemma 4.2(b), with pieces of length 1..M.",
+    "Def 4.1 vs Lean: StateSpace = Π_{b≤M} H_b (3601); shiftOp = A_c (3619), including (A_c v)_M = 0; evalZero = α (3637). Lean's stepOp = (I+pα)A_c (3650), whereas the paper has B̃_c = A_c(I+βα). I checked by hand that α(wordOp(stepOp p) w p) = α(B̃_w β) when α(p)=0, so the difference is cosmetic.",
+    "The alternation-vanishing mechanism was re-derived by hand. Good slots enter multilinearly through Φ(v)=Σ_u v(u)B̃_u (packetTransferOp 4554; gapMultilinear 4875 puts each good slot in exactly one gap factor). More than dim End(S) vectors are linearly dependent, so the alternating form vanishes, and averaging over cosets handles the bad slots (fixed_placement_altSum_eq_zero 3947).",
+    "hviol (5998-6005) is exactly the negation of the conclusion of clipped_contamination_ineq (4026-4030): same shortSet, same S_clip = shortSet.card + Σ_r min(len_r, 2kB), t = number of long factors, L = kB. The parameters match paper (3): D2 = D_j^2, k = k_j, B = B_j, kB = L_j, T = 2L_j. The window-decomposition hypotheses hφ/hc₀/hrem are identical in both theorems.",
+    "Long/short threshold: extractLongs (5491) and ValidLongList (5539) use M < len, and short parts are 1..M. This matches the paper ('degree > M_j').",
+    "sum_fiber_eq_longPlacementCoord (5625) and shortParseSum_markedState (5387), with markedState (5376) giving p_0 = 0 and p_b = w_var^{code b} a_b, formalize 'partition b by long placement P' and X_P(t). A literal Python transcription (fiber_check.py) gives max |LHS−RHS| = 5.7e-14 for s≤7, M≤3, all words and all placements.",
+    "Replacing K = ℂ(t) by a complex parameter w_var plus Polynomial.funext (6040-6131) is valid: the pairing is a polynomial in w_var, so vanishing at every complex point means vanishing identically.",
+    "The Lean bucket (5991) is a code-sum fiber with a violation hypothesis on every composition, so no injectivity is needed inside the theorem. The only caller (dzData_low_cost_proj_zero, 8013-8098) supplies the violation via kroneckerCode_sum_inj (6524), matching the paper's 'Kronecker base-encoding injectivity'.",
+    "The ψ-class in hψ_alt (6007-6020) is literally the hypothesis class of inner_windowFiber_extSpace_eq_zero (7010-7034). Because packets are arbitrary Vec B, conj(y) qualifies, which turns the bilinear pairing into Hermitian orthogonality to windowFiber ⊇ H_fiber. This matches the paper's 'orthogonal to H_s^{[j]} ⊇ H_s'.",
+    "comps (5292) and mem_comps_iff (5300) give exactly the set of tuples with positive parts summing to s. listWordVal (5342) is the coordinate of a_{l1}⊗...⊗a_{ln}. The remaining helpers (5348, 5366, 5497, 5510, 5521, 5543, 5603, 5611) state plain structural facts and are used.",
+    "Windowing: Lean windowFiber (507) matches paper Def 2.1 (p.3), where slices contract the prefix and suffix against arbitrary functionals."
+  ],
+  "findings": [
+    {
+      "title": "Table 1 maps Lemma 4.3 to a statement covering only one elementary ψ over ℂ",
+      "location": "Lean 4976-4998 (fixed_placement_pairing_eq_zero); paper p.5 Lemma 4.3; Table 1 p.7",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "Lean proves vanishing only for ψ(w) = outerWeight(w)·Σ_σ sgn σ Π_j packet_{σj}(w|slot j) in a single block, over ℂ, for one marked state p. The paper's form (any ψ ∈ E_j^{⊗m} sliced to a window, identically in K=ℂ(t)) is never a Lean declaration. It is recovered by span induction in inner_windowFiber_extSpace_eq_zero (7010-7034) and the Polynomial.funext step inside 5991 (6040-6131). In every other respect the Lean statement is more general. Table 1 also omits the Lean counterpart of Lemma 4.2(c) (packetTransferOp 4554, intervalOpAux 4565, gapMultilinear 4875). This is a correspondence imprecision, not a rigor gap.",
+      "evidence": "Hypothesis form at 4993-4997 fixes one packet family; paper: 'Let ψ ∈ E_j^{⊗m}'.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Paper Theorem 4.5 has no standalone Lean statement; 5991 is only its pairing core",
+      "location": "Lean 5991-6022; assembled at 7995-8098 inside dzData_low_cost_proj_zero (7711); paper p.6 Thm 4.5; Table 1 p.7",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "bucket_pairing_eq_zero_of_violates covers a single stage and a code-sum fiber {Σcode = E₀} for an arbitrary code. It assumes every composition violates, and its conclusion is a bilinear pairing with one special ψ. The paper's statement (statistic bucket over stages J0..J1, Kronecker injectivity, 'vanishes identically in H_s') is assembled only inside the proof of dzData_low_cost_proj_zero, using kroneckerCode_sum_inj (6524), extractLongs_stats_eq (7454) and inner_windowFiber_extSpace_eq_zero (7010). The content is all proven; Table 1's one-to-one mapping overstates what line 5991 says.",
+      "evidence": "Conclusion 6021-6022 is Σ_{L: Σcode=E₀} Σ_w ψ(w)·listWordVal(...) = 0.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Inequality (3) LHS: Lean counts short letters, paper counts short factors",
+      "location": "Lean 4029 (clipped_contamination_ineq) and 6004 (hviol); paper p.6 eq. (3)",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "Lean's (1) bounds shortSet.card, the number of positions not covered by long factors. Paper (3) bounds n − n_j^>, the number of short factors. Every part has length ≥ 1, so #factors ≤ #letters (checked in Python for every composition with s ≤ 12). Therefore a paper violation implies Lean's hviol: Lean's Theorem 4.5 has a weaker hypothesis and Lean's Prop 4.4 a stronger conclusion. The direction is harmless; the paper's own proof of Prop 4.4 bounds letters first.",
+      "evidence": "Lean 4029: (shortSet.card : ℝ) ≤ ...; paper (3): n − n_j^> ≤ ...",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "S_clip equals paper S_j only when M ≤ 2kB, which the bucket theorem does not assume",
+      "location": "Lean 6003 and 4028; caller 7992-7993; paper p.6 Prop 4.4 (S_j, T_j = 2L_j)",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "Lean S_clip = (unclipped short letters) + Σ_long min(len, 2kB). Paper S_j = Σ_i min(l_i, T_j). These agree when every short part is ≤ 2kB, i.e. M ≤ 2kB. Python found 8843 mismatches when M > 2kB. 5991 does not assume M ≤ 2kB, but its only caller proves M ≤ 2L (hML_le, 7992-7993) and rewrites via extractLongs_stats_eq. The paper itself states M_j < T_j.",
+      "evidence": "6003: S_clip := shortSet.card + Σ r, min (P.len r) (2 * (k * B))",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Paper Lemma 4.3 leaves the slice functionals, pairing type and long weights implicit",
+      "location": "Paper p.5 Lemma 4.3 and p.6 paragraph before Thm 4.5; Lean 4993-4998, 6021-6022, 5631-5632, 507",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "Lemma 4.3 writes <ψ, X_P> with ψ ∈ E_j^{⊗m} ⊆ V_{mL_j} and X_P ∈ V_s ⊗ K. It does not say which prefix and suffix functionals (Def 2.1) define the slice, or whether the pairing is bilinear or Hermitian. §4 also mentions the t^{e(l)} weight only for short components. Lean makes all three explicit: a bilinear Σ_w ψ(w)X(w), slices via windowFiber with arbitrary fL and fR, and long tensors weighted w_var^{code(len)}. This is paper imprecision only.",
+      "evidence": "p.6: 'Replacing each short component a_l by t^{e(l)} a_l'",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\LN4b-part3A-second\\notes.md"
+}

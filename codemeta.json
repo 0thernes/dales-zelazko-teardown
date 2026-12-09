@@ -1,0 +1,33 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "dales-zelazko-teardown",
+  "description": "Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds.",
+  "version": "0.1.0",
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0006-8168-9648",
+      "givenName": "Alexander S.",
+      "familyName": "Donahue"
+    }
+  ],
+  "programmingLanguage": [
+    "Lean 4",
+    "Python",
+    "Shell",
+    "TeX"
+  ],
+  "keywords": [
+    "Dales–Żelazko conjecture",
+    "Banach algebras",
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "kernel replay"
+  ]
+}

@@ -1,0 +1,85 @@
+start 2026-12-08T22:45:42Z
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+696229b40daeba4df7bc2cedf5c1c16523846dae9b7cd206c1c0289157f80c08 *DZTeardown/Dichotomy.lean
+ba55ee76f3d93eb6445d657df1fbe32dda923340ad4a06cb2c8b37d90f4aa3c7 *DZTeardown/Counterexample.lean
+8b644129ccc0ab67443073312734b0eaf63b5ab97b0bf4cb0d58134b86b4ecf9 *DZTeardown.lean
+ba6b74e225cfd7428fea9d31ef4fdaf96777767d1c282f20c97e92f491160198 *Audit/Axioms.lean
+== lake build DZTeardown ==
+⚠ [8707/8711] Replayed OMAStatements.S_dales_zelazko_conjecture
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+✔ [8709/8711] Built DZTeardown.Counterexample (17s)
+✔ [8710/8711] Built DZTeardown (16s)
+Build completed successfully (8711 jobs).
+build exit=0
+== lake env lean Audit/Axioms.lean ==
+@eq_top_of_forall_exists_norm_sub_le : ∀ {𝕜 : Type u_1} [inst : NormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] (F : Submodule 𝕜 E),
+  IsClosed ↑F → ∀ {θ : ℝ}, θ < 1 → (∀ (y : E), ∃ f ∈ F, ‖y - f‖ ≤ θ * ‖y‖) → F = ⊤
+@finiteDimensional_of_wordProducts_small : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] {A : Type u_2}
+  [inst_1 : NormedRing A] [inst_2 : NormedAlgebra 𝕜 A] {ι : Type u_1} [inst_3 : Fintype ι] [CompleteSpace 𝕜]
+  (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A) {C : ℝ},
+  0 ≤ C →
+    HasLeftDecomposition S x C →
+      ∀ {k : ℕ} {M : ℝ},
+        (∀ p ∈ wordProducts x k, ‖p‖ ≤ M) →
+          C ^ k * M < 1 →
+            FiniteDimensional 𝕜 A ∧ Module.finrank 𝕜 A ≤ Module.finrank 𝕜 ↥S * ∑ j ∈ Finset.range k, Fintype.card ι ^ j
+@exists_hasLeftDecomposition : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {A : Type u_2}
+  [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] {ι : Type u_1} [inst_5 : Fintype ι]
+  (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A),
+  (∀ (y : A), ∃ s ∈ S, ∃ a, y = s + ∑ i, a i * x i) → ∃ C, 0 < C ∧ HasLeftDecomposition S x C
+@exists_pos_forall_finiteDimensional : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  {A : Type u_2} [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] {ι : Type u_1}
+  [inst_5 : Fintype ι] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A),
+  (∀ (y : A), ∃ s ∈ S, ∃ a, y = s + ∑ i, a i * x i) →
+    ∃ C,
+      0 < C ∧
+        ∀ (k : ℕ) (M : ℝ),
+          (∀ p ∈ wordProducts x k, ‖p‖ ≤ M) →
+            C ^ k * M < 1 →
+              FiniteDimensional 𝕜 A ∧
+                Module.finrank 𝕜 A ≤ Module.finrank 𝕜 ↥S * ∑ j ∈ Finset.range k, Fintype.card ι ^ j
+@exists_pos_forall_exists_wordProduct_le_norm : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  {A : Type u_2} [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] {ι : Type u_1}
+  [inst_5 : Fintype ι] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A),
+  (∀ (y : A), ∃ s ∈ S, ∃ a, y = s + ∑ i, a i * x i) →
+    ¬FiniteDimensional 𝕜 A → ∃ c, 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts x k, c ^ k ≤ ‖p‖
+@finiteDimensional_of_principal : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {A : Type u_1}
+  [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S]
+  (x : A), (∀ (y : A), ∃ s ∈ S, ∃ a, y = s + a * x) → (∀ (ε : ℝ), 0 < ε → ∃ k, ‖x ^ k‖ < ε ^ k) → FiniteDimensional 𝕜 A
+Counterexample.exists_pow_norm_lt_pow : ∀
+  a ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData,
+  ∀ {ε : ℝ}, 0 < ε → ∃ n, 1 ≤ n ∧ ‖a ^ n‖ < ε ^ n
+@Counterexample.exists_pos_forall_exists_wordProduct_le_norm : ∀ {ι : Type} [Fintype ι]
+  (g : ι → DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData),
+  Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData →
+    ∃ c, 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts g k, c ^ k ≤ ‖p‖
+Counterexample.augIdeal_not_finitely_quasinilpotent : (∀
+    a ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData,
+    ∀ (ε : ℝ), 0 < ε → ∃ n, 1 ≤ n ∧ ‖a ^ n‖ < ε ^ n) ∧
+  (∃ m g,
+      Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData) ∧
+    ∀ (ι : Type) [Fintype ι] (g : ι → DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData),
+      Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData →
+        ∃ c, 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts g k, c ^ k ≤ ‖p‖
+'DZTeardown.eq_top_of_forall_exists_norm_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finrank_iSup_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.wordProducts_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.wordProducts_const' depends on axioms: [propext, Quot.sound]
+'DZTeardown.exists_tail_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finiteDimensional_of_wordProducts_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.exists_hasLeftDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.exists_pos_forall_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.exists_pos_forall_exists_wordProduct_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finiteDimensional_of_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.exists_eq_smul_hOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.exists_sub_smul_one_mem_augIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.exists_pow_norm_lt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.exists_pos_forall_exists_wordProduct_le_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DZTeardown.Counterexample.augIdeal_not_finitely_quasinilpotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+axioms exit=0
+end 2026-12-08T22:47:04Z

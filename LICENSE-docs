@@ -1,0 +1,16 @@
+Licence for text, paper and documentation
+
+The text, the paper and the documentation of this repository are licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+
+SPDX-License-Identifier: CC-BY-4.0
+Licensor: Alexander S. Donahue
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+This covers the Markdown documents written for this project (for example README.md and docs/)
+and the paper sources and builds in paper/. Code (the Lean sources written for this project,
+scripts, workflows and the justfile) is licensed under the Apache License 2.0: see LICENSE.
+Files copied from third parties keep their own licences: see THIRD_PARTY_NOTICES.md.
+
+TODO(coordinator): state which licence covers the auditors' notes in audit/ and the logs in
+evidence/ (text under CC BY 4.0, or data under another licence), then remove this line.

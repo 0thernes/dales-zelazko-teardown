@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=./repo-standard.schema.json
+# Project manifest for the Build Standard for LLMs v1.2.0. Read by scripts/audit-repo.sh and Audit-Repo.ps1.
+# Keep each item on one line. status: done | todo | partial | n/a (n/a needs a note).
+# Status as of 2026-12-08, written by the scaffolding session. done means its done-when check was run and passed;
+# partial means the artifact exists but part of the check is unmet or has not been run. Reasons and open work per
+# item: docs/standard-applicability.md.
+standard: "1.2.0"
+name: "dales-zelazko-teardown"
+description: "Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds."
+owner: "Alexander S. Donahue (0thernes)"
+year: "2026"
+project_type: research  # library | cli | service | web-app | desktop-app | mobile-app | data | ml | ai-app | research | docs | infra | game | other
+stack: [python, other]  # other: Lean 4 (Lake workspace in lean/), LaTeX (paper/), bash (scripts/)
+flags:  # true | false | auto
+  public: true  # planned; the repository is private and unreleased until the owner approves publication
+  package: false  # not a library or tool that others install
+  visual: false  # no screenshots or GIFs to show; output is text logs
+  ui: false  # no user interface
+  native: false  # no native or unsafe code
+  ai: false  # calls and ships no AI model
+  personal_data: false  # collects no personal data (see A45)
+  service: false  # no long-running service, server or job
+  deployed: false  # deployed nowhere
+  api: false  # exposes no API, file format or protocol
+  perf: false  # no speed or efficiency claims
+  concurrent: false  # no concurrent, parallel or async code
+  numeric: true  # experiments/ uses floating point with tolerances
+  experimental: true  # research claims; the results themselves are machine-checked proofs
+  ml: false  # no ML models
+  formal: true  # the core is mathematics checked by the Lean kernel
+items:
+  A01: {status: partial, evidence: "README.md", note: "purpose line and section headings written; quickstart, usage and links not yet verified from a clean clone"}  # README with a one-line purpose [core]
+  A02: {status: todo, note: "badges need the public GitHub repository and a CI run"}  # Badge ribbon [recommended]
+  A03: {status: todo, evidence: "README.md", note: "Quickstart is a skeleton; run it verbatim in a clean environment and paste the real output"}  # Quickstart that works from a clean clone [core]
+  A04: {status: todo, note: "Usage is a skeleton; needs real outputs and one documented error case"}  # Usage examples [core]
+  A05: {status: n/a, note: "no UI or visualization; all output is text logs in evidence/"}  # Demo media [recommended]
+  A06: {status: partial, evidence: "LICENSE, LICENSE-docs", note: "Apache-2.0 text verbatim without a copyright holder line (owner to decide); CC BY 4.0 notice for text in LICENSE-docs; SPDX ids in CITATION.cff, codemeta.json and .zenodo.json"}  # LICENSE [core]
+  A07: {status: partial, evidence: "CHANGELOG.md", note: "Unreleased and 0.1.0 headings present; release date and tag still to come"}  # CHANGELOG [core]
+  A08: {status: partial, evidence: "VERSION", note: "0.1.0 in VERSION, CITATION.cff, codemeta.json and the CHANGELOG heading; no tag; consistency check not run"}  # Semantic version, tags and a single version source [core]
+  A09: {status: todo, note: "just test not run by the scaffolding session; evidence/experiments.log records an earlier run of the Python tests"}  # Automated tests that pass [core]
+  A10: {status: partial, evidence: ".github/workflows/ci.yml", note: "informational workflow, every job continue-on-error; never run because there is no remote"}  # Informational CI [core]
+  A11: {status: todo, evidence: ".github/workflows/release.yml", note: "release workflow written; no release yet"}  # Releases [recommended]
+  A12: {status: partial, evidence: ".gitignore", note: "written; the check that build and test leave no untracked generated files has not been run"}  # .gitignore [core]
+  A13: {status: partial, evidence: ".gitattributes, .editorconfig", note: "written; git ls-files --eol not run; upstream and evidence paths are -text so their hashed bytes stay unchanged"}  # .gitattributes and .editorconfig [recommended]
+  A14: {status: partial, evidence: "CONTRIBUTING.md", note: "written; its commands not yet run from a clean clone"}  # CONTRIBUTING guide [recommended]
+  A15: {status: partial, evidence: "CODE_OF_CONDUCT.md", note: "Contributor Covenant 2.1; contact method to confirm before publication"}  # CODE_OF_CONDUCT [recommended]
+  A16: {status: partial, evidence: "SECURITY.md", note: "written; private vulnerability reporting can be enabled only after the repository exists on GitHub"}  # SECURITY.md [core]
+  A17: {status: partial, evidence: "SUPPORT.md", note: "links resolve only after publication"}  # SUPPORT.md [recommended]
+  A18: {status: partial, evidence: ".github/ISSUE_TEMPLATE/", note: "bug, feature and question forms; no PR template; rendering not checked"}  # Issue templates [recommended]
+  A19: {status: todo, note: "set the About description and at least 5 topics after publication"}  # About description and topics [core]
+  A20: {status: todo, note: "docs/ exists; docs/architecture.md with a diagram is missing"}  # docs/ folder [recommended]
+  A21: {status: partial, evidence: "docs/adr/", note: "0001 accepted; 0002 proposed, awaiting the owner"}  # Architecture Decision Records [recommended]
+  A22: {status: partial, evidence: "CITATION.cff", note: "written; cffconvert --validate not run (not installed)"}  # CITATION.cff [advanced]
+  A23: {status: todo, note: "git history not inspected by the scaffolding session"}  # Clean history and correct identity [core]
+  A24: {status: todo, note: "secret scan of the full history and largest-file listing not run; lean/.lake, paper/build and upstream/paper are ignored"}  # No secrets, build output or huge files committed [core]
+  A25: {status: partial, evidence: ".github/workflows/ci.yml", note: "Linux jobs on every push, a Windows job on manual runs; never run; README must list tested and untested OSes"}  # Cross-platform CI [recommended]
+  A26: {status: todo, note: "docs/media/social-preview.png missing"}  # Social preview image [recommended]
+  A27: {status: todo, note: "optional results page or Lean blueprint on GitHub Pages; not started"}  # Pages demo or docs site [advanced]
+  A28: {status: n/a, note: "not a library or tool that others install"}  # Package manifest [recommended]
+  A29: {status: partial, evidence: "ROADMAP.md", note: "Now and Next are proposals awaiting the owner"}  # ROADMAP.md [recommended]
+  A30: {status: partial, evidence: ".github/labels.tsv", note: "ten finding-class labels defined; not created on GitHub yet"}  # Labels for the finding classes [recommended]
+  A31: {status: partial, evidence: "justfile, scripts/dev.sh", note: "recipes written; just is not installed on the build machine; no recipe run yet"}  # Task runner with one-word commands [core]
+  A32: {status: partial, evidence: "AGENTS.md, CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, llms-full.txt", note: "all present; AGENTS.md under 32 KiB; its commands not yet run"}  # Agent entry points: AGENTS.md canonical, plus CLAUDE.md, GEMINI.md, Cursor rules, llms.txt [core]
+  A33: {status: todo, note: "the scripts read no environment variables of their own; document the pin files in docs/configuration.md"}  # Environment and configuration documented [core]
+  A34: {status: n/a, note: "not a service or deployed app; the replay writes its full log to evidence/replay.log"}  # Observability basics: logs, errors, health [recommended]
+  A35: {status: todo, note: "just mirror needs a private remote named backup; docs/operations.md with the mirror location is missing"}  # Data, migrations, backups and an offsite repo mirror [recommended]
+  A36: {status: n/a, note: "nothing is deployed"}  # One-command deploy and rollback [recommended]
+  A37: {status: n/a, note: "no speed or efficiency claims"}  # Performance budgets [advanced]
+  A38: {status: partial, evidence: "README.md", note: "README states English only; no UI, so the accessibility scan does not apply"}  # Accessibility and internationalization [core]
+  A39: {status: partial, evidence: "THIRD_PARTY_NOTICES.md", note: "upstream NOTICE file still to obtain; licence of the upstream records to confirm"}  # Third-party licensing and attribution [recommended]
+  A40: {status: n/a, note: "calls and ships no AI model; AI use in producing the work is disclosed as docs/paper-requirements.md describes"}  # AI components pinned, evaluated and budgeted [core]
+  A41: {status: n/a, note: "no library, API, file format or CLI that others depend on"}  # Deprecation and upgrade path [advanced]
+  A42: {status: done, evidence: "README.md", note: "README declares experimental; work on 2026-12-08"}  # Maintenance status [recommended]
+  A43: {status: n/a, note: "not a library, API, framework or CLI for others"}  # examples/ directory [recommended]
+  A44: {status: partial, evidence: "docs/FAQ.md, docs/GLOSSARY.md", note: "skeletons; the audit looks for docs/faq.md and docs/glossary.md in lower case"}  # FAQ and glossary [recommended]
+  A45: {status: n/a, note: "collects no personal data; the verbatim records in upstream/pr/ name the GitHub accounts of the pull request participants"}  # Privacy and personal-data handling [core]
+  B01: {status: todo, evidence: "justfile", note: "just reproduce defined, not run; evidence/shared-workspace-runs/replay.log is an earlier run in a shared workspace, not a clean clone"}  # Reproducible build from a clean clone [core]
+  B02: {status: partial, evidence: "lean/lean-toolchain, lean/lake-manifest.json, requirements.txt", note: "Lean, Mathlib and numpy pinned; CI actions, the elan installer, Python and tectonic not pinned"}  # Pinned toolchains and lockfiles [core]
+  B03: {status: todo, note: "experiments use fixed seeds; the same-seed-twice hash comparison has not been run"}  # Determinism checks [core]
+  B04: {status: todo, evidence: "CLAIMS.md", note: "skeleton only"}  # CLAIMS.md ledger [core]
+  B05: {status: todo, note: "no claim rows yet, so no claim tests and no recorded failing runs"}  # Falsifiable tests per claim [core]
+  B06: {status: todo, note: "candidates: a changed upstream file stops scripts/replay.sh; a non-standard axiom fails scripts/check_axioms.sh; a deliberately false variant fails to prove"}  # Negative tests [core]
+  B07: {status: todo, note: "no Fixed entries yet; earlier replay failures are logged in evidence/shared-workspace-runs/"}  # Regression test per fixed bug [core]
+  B08: {status: todo, note: "candidate: compare the #print axioms output with a stored golden file"}  # Golden and snapshot tests [recommended]
+  B09: {status: n/a, note: "exposes no API, file format or protocol; the parsed Lean axiom report is covered by B08"}  # Contract and API tests [recommended]
+  B10: {status: todo, note: "experiments/test_graded_models.py checks identities on seeded random instances; case counts per module not reported"}  # Property-based tests [core]
+  B11: {status: partial, note: "two checkers in scripts/replay.sh (lake build, leanchecker); exact Fraction cross-check in experiments/; nanoda and lean4lean not run"}  # Differential testing [recommended]
+  B12: {status: n/a, note: "no optimized, native or concurrent code"}  # Reference implementation as test oracle [recommended]
+  B13: {status: todo, note: "mutate the statement or the checks and confirm that the tests fail"}  # Mutation testing [recommended]
+  B14: {status: n/a, note: "the Lean kernel is the oracle for the proofs; the experiments have exact-arithmetic oracles"}  # Metamorphic testing [advanced]
+  B15: {status: n/a, note: "the only untrusted input is upstream Lean source, checked by the kernel; the small text parsers in scripts/ fall under B06"}  # Fuzzing [recommended]
+  B16: {status: n/a, note: "no native or unsafe code"}  # Sanitizers and runtime checkers [core]
+  B17: {status: partial, evidence: "scripts/dev.sh", note: "just lint runs shellcheck, ruff and mypy when installed, report-only; Mathlib linters not set up; not run"}  # Static analysis and linters, report-only [recommended]
+  B18: {status: partial, note: "the kernel type-checks every Lean file and DZTeardown sets autoImplicit=false; no strict Python type-check configuration"}  # Strict type checking [recommended]
+  B19: {status: n/a, note: "no concurrent, parallel or async code"}  # Concurrency and race testing [advanced]
+  B20: {status: partial, note: "experiments use TOL=1e-9 and an exact Fraction cross-check; tolerance table and second-platform agreement missing"}  # Numeric and floating-point stability [advanced]
+  B21: {status: todo, note: "candidates: corrupted upstream file, missing hash entry, missing toolchain, failed cache download"}  # Failure injection [advanced]
+  B22: {status: partial, evidence: "lean/", note: "proofs in Lean 4; the verbatim statement file holds a deliberate sorry (the conjecture as posed); proven properties still to be stated in README and CLAIMS.md"}  # Formal specification and proof [advanced]
+  B23: {status: n/a, note: "no distributed, concurrent, protocol or state-machine design"}  # Design model checking [advanced]
+  B24: {status: n/a, note: "no executable critical component; the mathematics is in Lean (B22)"}  # Verified implementation language [advanced]
+  B25: {status: n/a, note: "no native or systems code"}  # Bounded model checking of real code [advanced]
+  B26: {status: n/a, note: "no speed, memory or efficiency claims"}  # Honest benchmarks [core]
+  B27: {status: n/a, note: "not performance-sensitive"}  # Performance tracking over time, report-only [advanced]
+  B28: {status: todo, note: "applies if the README or paper reports the seeded experiments (seeds 11, 23, 37, 41, 59)"}  # Controls and multiple seeds [core]
+  B29: {status: n/a, note: "no statistical or comparative claims; revisit if CLAIMS.md gains one"}  # Significance testing [core]
+  B30: {status: n/a, note: "no statistical or comparative claims; revisit if CLAIMS.md gains one"}  # Effect sizes and confidence intervals [core]
+  B31: {status: n/a, note: "no statistical tests"}  # Multiple-comparison correction [recommended]
+  B32: {status: n/a, note: "no experimental hypotheses; results are machine-checked proofs and deterministic falsification tests"}  # Pre-registration of hypotheses [advanced]
+  B33: {status: n/a, note: "no ML models"}  # ML evaluation on held-out data [core]
+  B34: {status: n/a, note: "calls and ships no generative AI"}  # AI hallucination and regression evals [core]
+  B35: {status: partial, evidence: ".github/workflows/ci.yml", note: "gitleaks and osv-scanner jobs, report-only; never run"}  # Security scanning, report-only, with optional SBOM [recommended]
+  B36: {status: partial, evidence: "docs/THREAT_MODEL.md", note: "skeleton; the audit looks for docs/threat-model.md"}  # Threat model [recommended]
+  B37: {status: partial, evidence: ".github/workflows/release.yml", note: "SHA256SUMS step written; no release yet"}  # Release hashes and checksums [core]
+  B38: {status: partial, evidence: ".github/workflows/release.yml", note: "attestation step written, soft-fail; needs a public repository; no release yet"}  # Build provenance and attestations [recommended]
+  B39: {status: partial, evidence: "evidence/upstream.sha256", note: "upstream inputs hashed; results not yet in a manifest; the audit looks for data/MANIFEST.sha256"}  # Data checksums and dataset versioning [recommended]
+  B40: {status: partial, note: "scripts/replay.sh records time, host, commit, pins and versions in its log; no run-log index (docs/run-log.md)"}  # Audit trail [recommended]
+  B41: {status: todo, evidence: "LIMITATIONS.md", note: "skeleton only"}  # Limitations and real-vs-metaphor [core]
+  B42: {status: todo, evidence: "CLAIMS.md", note: "the Refuted if column is empty; the audit passes this item on the column name alone"}  # What would prove us wrong [core]
+  B43: {status: todo, evidence: "REPLICATION.md", note: "skeleton only"}  # Replication protocol [core]
+  B44: {status: todo, note: "evidence/independent-replays/ holds replays by other sessions; their machine and operator still to be established"}  # Independent replication [advanced]
+  B45: {status: todo, note: "docs/reviews/ missing; audit/ holds the auditors' notes on the upstream claim"}  # Peer and red-team review [recommended]

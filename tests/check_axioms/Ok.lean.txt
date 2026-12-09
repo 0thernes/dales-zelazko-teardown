@@ -1,0 +1,1 @@
+theorem ok : True := trivial  -- native_decide only in a comment

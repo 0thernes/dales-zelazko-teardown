@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+# Kernel replay of the upstream disproof (pull request lefttosolve2/open-math-agents#227766).
+# Usage: bash scripts/replay.sh        (from any directory; paths are resolved from the repository root)
+#
+# Writes everything to evidence/replay.log (overwritten on each run) and exits non-zero if any step fails.
+# The steps run strictly one after another: never run two Lean processes that import Mathlib at the same
+# time (each commits about 6 GB of memory on Windows; see AGENTS.md, known traps).
+#   0. UTC start time; `lean --version` and `lake --version`, run inside lean/ so that elan uses lean/lean-toolchain
+#   1. SHA-256 of the two verbatim upstream Lean files against their entries in evidence/upstream.sha256
+#   2. lake build OMAStatements Upstream                     (inside lean/)
+#   3. lake env lean Audit/Replay.lean                       (three guards, then #print axioms)
+#   4. lake env leanchecker Upstream.DalesZelazkoDisproof    (replays the compiled module through the kernel)
+# Afterwards, scripts/check_axioms.sh checks the axiom reports in the log.
+# This script never runs the upstream shell scripts (upstream/pr/tools_check.sh).
+set -u
+
+cd "$(dirname "$0")/.." || { echo "replay: cannot enter the repository root" >&2; exit 2; }
+
+LOG="evidence/replay.log"
+HASHES="evidence/upstream.sha256"
+UPSTREAM_FILES=(
+  "lean/Upstream/DalesZelazkoDisproof.lean"
+  "lean/OMAStatements/S_dales_zelazko_conjecture.lean"
+)
+FAILED=()
+
+mkdir -p evidence || exit 2
+: > "$LOG" || { echo "replay: cannot write $LOG" >&2; exit 2; }
+
+utc() { date -u +%Y-%m-%dT%H:%M:%SZ; }
+log() { printf '%s\n' "$*" | tee -a "$LOG"; }
+loud() { printf '%s\n' "$*" | tee -a "$LOG" >&2; }
+
+finish() {
+  log ""
+  log "end $(utc)"
+  if [ ${#FAILED[@]} -eq 0 ]; then
+    log "RESULT: PASS (every step exited 0; now run scripts/check_axioms.sh on $LOG)"
+    exit 0
+  fi
+  loud "RESULT: FAIL (${FAILED[*]})"
+  exit 1
+}
+
+# step TITLE CMD...: run CMD inside lean/, copy its output to the terminal and to the log,
+# and record its exit code and duration. Returns the exit code of CMD.
+step() {
+  local title="$1"; shift
+  local t0=$SECONDS rc
+  log ""
+  log "== $title: (cd lean && $*) =="
+  ( cd lean && "$@" ) 2>&1 | tee -a "$LOG"
+  rc=${PIPESTATUS[0]}
+  log "$title: exit=$rc seconds=$((SECONDS - t0))"
+  [ "$rc" -eq 0 ] || FAILED+=("$title exited $rc")
+  return "$rc"
+}
+
+sha256_of() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | awk '{print $1}'
+  elif command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | awk '{print $1}'
+  fi
+}
+
+# evidence/upstream.sha256 holds sha256sum lines: "<hash> *<path>" (binary mode) or "<hash>  <path>".
+expected_hash() {
+  awk -v want="$1" '{ sub(/\r$/, ""); h = $1; p = $0; sub(/^[0-9A-Fa-f]+ [ *]/, "", p); if (p == want) { print h; exit } }' "$HASHES"
+}
+
+other_lean_running() {
+  if command -v pgrep >/dev/null 2>&1; then
+    pgrep -x lean >/dev/null 2>&1
+  elif command -v tasklist.exe >/dev/null 2>&1; then
+    tasklist.exe //FI "IMAGENAME eq lean.exe" 2>/dev/null | grep -qi '^lean\.exe'
+  else
+    return 1
+  fi
+}
+
+# ---------- step 0: start time, machine, pins and versions ----------
+log "dales-zelazko-teardown: kernel replay of the upstream disproof"
+log "start $(utc)"
+log "host $(uname -srm 2>/dev/null || echo unknown)"
+if command -v git >/dev/null 2>&1 && git rev-parse --verify -q HEAD >/dev/null 2>&1; then
+  if git diff --quiet HEAD -- 2>/dev/null; then dirty=""; else dirty=" (tracked files differ from this commit)"; fi
+  log "commit $(git rev-parse HEAD)$dirty"
+else
+  log "commit unknown (not a git checkout, or no commit yet)"
+fi
+log "lean/lean-toolchain: $(cat lean/lean-toolchain 2>/dev/null || echo missing)"
+log "sha256 lean/lake-manifest.json: $(sha256_of lean/lake-manifest.json)"
+
+if other_lean_running; then
+  loud "WARNING: another lean process is already running. Two Lean processes that import Mathlib can exhaust"
+  loud "memory (see AGENTS.md, known traps). Wait for it to finish, or stop it, then run this script again."
+fi
+
+log ""
+log "== versions (inside lean/, so that elan uses lean/lean-toolchain) =="
+if ! command -v lean >/dev/null 2>&1 || ! command -v lake >/dev/null 2>&1; then
+  loud "replay: lean or lake is not on PATH. Install elan (https://github.com/leanprover/elan), then run: just setup"
+  FAILED+=("toolchain not found")
+  finish
+fi
+( cd lean && lean --version ) 2>&1 | tee -a "$LOG"; rc_lean=${PIPESTATUS[0]}
+( cd lean && lake --version ) 2>&1 | tee -a "$LOG"; rc_lake=${PIPESTATUS[0]}
+if [ "$rc_lean" -ne 0 ] || [ "$rc_lake" -ne 0 ]; then
+  loud "replay: lean --version exited $rc_lean, lake --version exited $rc_lake"
+  FAILED+=("version query")
+  finish
+fi
+
+# ---------- step 1: the verbatim upstream files must match their recorded hashes ----------
+log ""
+log "== step 1: SHA-256 of the verbatim upstream Lean files against $HASHES =="
+if [ ! -f "$HASHES" ]; then
+  loud "HASH FAIL: $HASHES is missing"
+  FAILED+=("hash check")
+  finish
+fi
+hash_ok=1
+for f in "${UPSTREAM_FILES[@]}"; do
+  want="$(expected_hash "$f")"
+  if [ -z "$want" ]; then loud "HASH FAIL: $HASHES has no entry for $f"; hash_ok=0; continue; fi
+  if [ ! -f "$f" ]; then loud "HASH FAIL: $f is missing"; hash_ok=0; continue; fi
+  got="$(sha256_of "$f")"
+  if [ -z "$got" ]; then loud "HASH FAIL: neither sha256sum nor shasum is available"; hash_ok=0; continue; fi
+  if [ "$got" = "$want" ]; then
+    log "hash ok   $got  $f"
+  else
+    loud "HASH MISMATCH: $f"
+    loud "  expected $want (from $HASHES)"
+    loud "  actual   $got"
+    hash_ok=0
+  fi
+done
+if [ "$hash_ok" -ne 1 ]; then
+  loud "replay: an upstream file does not match its recorded hash. The upstream files are verbatim and must"
+  loud "never be edited. Stopping before any build."
+  FAILED+=("hash check")
+  finish
+fi
+
+# ---------- steps 2 to 4: build, guards with axiom reports, kernel re-check ----------
+step "step 2: build" lake build OMAStatements Upstream || finish   # steps 3 and 4 need the compiled modules
+step "step 3: guards and axiom reports" lake env lean Audit/Replay.lean
+step "step 4: leanchecker" lake env leanchecker Upstream.DalesZelazkoDisproof
+finish

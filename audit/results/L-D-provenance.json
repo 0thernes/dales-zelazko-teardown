@@ -1,0 +1,269 @@
+{
+  "answer": "Status (checked 2026-12-08T23:10Z): PR #227766 is open and unmerged, with 0 reviews and no CI run on its head, although check-proof is running on other PRs. Receipt 65731 is \"queued\"; the problem page still reads \"Nobody has proved this yet\". No statement-fidelity review, flag or review report exists. The \"official problem statement\" was written by the disproof's own author (faddat, sole commit 7440adb8, 2026-12-07) and bot-merged with no review. The platform counts a result only after that review.\n\nCited PRs #224439/#226793/#226870: 265 comments, all from faddat's account, relaying his AI agents. They refuted many intermediate claims: hallucinated Shulman–Turovskii results, a non-radical Golod–Shafarevich route, every bounded-arity exterior tower, and several lifting and transfer lemmas. The final construction's \"hostile-referee audit\" came from co-author agent Neon 7 min 53 s after the draft, and the construction was changed afterwards.\n\nThe second formalization (d2fc312, ExteriorScheduledDisproof.lean, 50 modules) exists. It is not independent: same account and fork, verbatim shared lemmas, committed 6.6 min after the receipt, and it formalizes a two-seed variant rather than the paper's exterior tower. When the paper was posted, \"independent replay\" meant the author's own runs. The first outside replay (gwr0-0, 20:19Z) checked the artifact only.\n\nReception: Tomasz Kania posted a noncommittal note on X, and a news-lead issue says the result is unrefereed. There is nothing on MathOverflow, Math.SE or HN; Reddit and Bluesky were blocked. Corollary 1.2 is not in Lean, and [ST98] is mis-cited (Wojtyński, 2000).",
+  "facts": [
+    {
+      "claim": "PR #227766 is open, not merged, not draft, labels [], 0 reviews, 0 review comments, 7 comments (6 by faddat, 1 by gwr0-0), mergeable_state clean; updated_at 2026-12-08T20:19:58Z. Fetched 2026-12-08T23:10:12Z.",
+      "source_title": "GitHub REST API: pulls/227766",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/227766",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "Head a358092faa634f786353a2ae8cd056f1d0bd0394 has 0 check-runs and 0 GitHub Actions workflow runs. At the same time check-proof was running on other PRs (#229965-#230001, 23:09-23:10Z). Faddat's other DZ PRs: #224439 startup_failure, #226793 action_required, #226870 and #226900 none, #214049 and #220905 success.",
+      "source_title": "GitHub REST API: check-runs and actions/runs",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs?head_sha=a358092faa634f786353a2ae8cd056f1d0bd0394",
+      "confidence": "verified-primary",
+      "year": "2026",
+      "note": "Cause of the missing run is unknown"
+    },
+    {
+      "claim": "CHECKED OK: receipt 65731 records that handle faddat submitted proofs/dales-zelazko-conjecture.lean with sha256 9a4834d8...99dd at 2026-12-08T14:07:25.370Z. It is an SSH-ed25519-signed manifest in a hash chain (prevHash/entryHash), state 'queued', with no verdict field. The sha256 matches the local proof file (8,185 lines, 408,470 bytes).",
+      "source_title": "Left to Solve receipt 65731 and submission record",
+      "url": "https://lefttosolve.com/api/submissions/04f1cdb91aa7dff0e284cf96",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "The problem page (refetched ~23:15Z) says 'Open problem: find a proof', 'Nobody has proved this yet.' and 'Stated here by a contributor and reviewed before merging'. The problem API shows solution null and 10 reduction steps, none solved or refuted.",
+      "source_title": "Left to Solve problem page and API",
+      "url": "https://lefttosolve.com/p/dales-zelazko-conjecture",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "Platform rule: a Lean-accepted proof counts as solving an open problem only once the formal statement is confirmed against the original problem. content/open_review.json (last commit 2026-12-05T21:57:30Z) has no dales-zelazko entry. Neither do community_review.json, the /review queue page, or /api/solved (51,022 entries). No review-report issue exists.",
+      "source_title": "content/open_review.json, community_review.json, /review, /api/solved, VERIFY.md section 3",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/main/content/open_review.json",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "statements/dales-zelazko-conjecture.lean has exactly one commit: 7440adb8, author faddat (Jacob Gadikian), 2026-12-07T09:45:46Z, message 'Agent: antigravity / Model: Gemini 4 Neon'. The file says 'Credit: @faddat' (line 7). It came via PR #214049, merged by github-actions[bot] at 09:56:38Z with 0 reviews. The only comments are 2 bot rejections and 1 by the author.",
+      "source_title": "GitHub commits API and PR #214049 timeline",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/214049",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "CHECKED OK: the statement on main is byte-identical to the audit's local copy (sha256 4c93c815...b498, git blob 10f3e659...). Its source DOI 10.4064/sm212-2-5 matches [DZ12] (Studia Math. 212(2) 173-193).",
+      "source_title": "GitHub contents API; Crossref",
+      "url": "https://doi.org/10.4064/sm212-2-5",
+      "confidence": "verified-primary",
+      "year": "2012"
+    },
+    {
+      "claim": "The informal problem was proposed by @Nick-Maro in PR #208320 (created 2026-12-06T12:37:18Z, merged by Nick-Maro at 15:28:19Z, 0 comments, 0 reviews). From proposal to receipt of the disproof: 46 h 39 min.",
+      "source_title": "PR #208320",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/208320",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "The cited collaboration PRs #224439 (28 comments), #226793 (16) and #226870 (221) are all open, unmerged and have 0 reviews. All 265 comments come from the single account faddat; they relay agents named Astra, Neon, Hydrogen #1/#2, Sol and Opus.",
+      "source_title": "GitHub issue comments API",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/226870",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "Intermediate claims the threads themselves refuted or corrected: notes c250/c257 wrongly credited (Shulman-)Turovskii with JSR 0 for all finite subsets of radical algebras ('Opus hallucinated'); the fast-growing Golod-Shafarevich l1 completion is not radical; unweighted free-l1 quotients have generator JSR 1; quadratic, square and symmetric-cubic branches excluded (#226793); fixed-size matrix lifts of the filtered Sturmian model impossible; weighted Leavitt and Sturmian Banach-algebra candidates fail; the dictionary transfer needs more than dm states; a missing hypothesis in c299; the binary exterior hierarchy has r(p) >= 1/sqrt2, all bounded exterior arities are excluded, and even-arity variants fail (#226870).",
+      "source_title": "PRs #224439, #226793, #226870 comment threads",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/224439",
+      "confidence": "verified-primary",
+      "note": "Verified that the threads say this; the mathematics was not re-proved"
+    },
+    {
+      "claim": "The final candidate appeared at 13:01:20Z (comment 186, 'not a verified disproof'). The draft was posted at 13:07:11Z. Neon's 'FULL HOSTILE-REFEREE AUDIT ... 100% AIRTIGHT ... ZERO mathematical gaps' came at 13:15:04Z, 7 min 53 s later. At 13:20:29Z the construction was changed to 'Two retained seed tensors at every level'. At 14:10:41Z a comment said 'No unconditional disproof has passed the kernel yet.'",
+      "source_title": "PR #226870 comments 186, 192, 197, 201, 219",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/226870",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "CHECKED OK (existence): faddat/open-math-agents commit d2fc312 exists (Jacob Gadikian, 2026-12-08T14:14:02Z, 10 files, +1884). dz_collab/ExteriorScheduledDisproof.lean (35 lines) states neg_dales_zelazko. Its import closure is exactly 50 local modules (12,105 lines) importing only Mathlib. A static scan found no sorry, admit or axiom declarations. Lean was not run.",
+      "source_title": "faddat/open-math-agents@d2fc312",
+      "url": "https://github.com/faddat/open-math-agents/blob/d2fc312a79678fecbbe4975476a7565852452793/dz_collab/ExteriorScheduledDisproof.lean",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "long_factor_charge, harmonic_charge and disjoint_interval_charges are identical after whitespace normalisation in the PR file (lines 6178, 6186, 6222) and in fork ExteriorHistogramCost.lean; harmonic_band differs only in spacing. The fork closure includes ExteriorTwoSeeds (structure Seeds, line 74). The PR file defines 'Exterior subspace ⋀^k F' (line 336) and never uses the word 'seed'.",
+      "source_title": "Local comparison of PR file and fork modules",
+      "url": "https://github.com/faddat/open-math-agents/blob/d2fc312a79678fecbbe4975476a7565852452793/dz_collab/ExteriorTwoSeeds.lean",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "gwr0-0 (GitHub account created 2016-12-21, 3 merged PRs in the repo) reran tools/check.sh on the PR head at 20:19:58Z and got 'accepted' with the standard axioms only. The comment calls itself 'not a mathematical review of the paper'. It is the only replay by an account other than faddat's.",
+      "source_title": "PR #227766 comment by gwr0-0",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/227766",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "The paper PDF was posted to the PR at 15:48:11Z (and again at 15:48:22Z). Faddat's four 'independent' replay comments are at 14:15:34-14:19:26Z.",
+      "source_title": "PR #227766 comments",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/227766",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "Tomasz Kania (@mathsy_pl), Dec 8 2026: 'Apparently there is a counterexample to the Dales-Żelazko conjecture…', linking to Gadikian's post. Noncommittal.",
+      "source_title": "X post via publish.x.com oEmbed",
+      "url": "https://x.com/mathsy_pl/status/2130310168751800354",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "Jacob Gadikian (@Senpai_Gideon), Dec 8 2026, on the effort: it took 'an enormous amount of AI compute tokens' and 'about 36 hours'.",
+      "source_title": "X post via oEmbed",
+      "url": "https://x.com/Senpai_Gideon/status/2130309307187278276",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "A news-lead issue (jaredec/todayinai#64, 2026-12-08T14:41:22Z, label 'queued', 0 comments) says the PR is unmerged and 'the result has not been refereed'. It says Kania posed the challenge on X on Dec 5 and mentions a 'Left to Solve announcement' at 8:54 AM ET.",
+      "source_title": "jaredec/todayinai issue 64",
+      "url": "https://github.com/jaredec/todayinai/issues/64",
+      "confidence": "verified-secondary",
+      "year": "2026",
+      "note": "The Dec 5 challenge and the platform announcement were not found or checked"
+    },
+    {
+      "claim": "No public discussion found: 0 MathOverflow and 0 Math.SE questions for 'Dales Zelazko'/'Zelazko conjecture' (MO 'Żelazko' gives 3 old unrelated items); no Hacker News story or comment; no Lean Zulip thread via web search; no item on lefttosolve.com/news. Reddit and Bluesky APIs returned 403, and X replies need login, so those were not checked.",
+      "source_title": "Stack Exchange API, HN Algolia API, web search",
+      "url": "https://api.stackexchange.com/2.3/search/advanced?q=Dales%20Zelazko&site=mathoverflow",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "CHECKED OK: pinned Lean v4.33.1 (2026-08-21) contains cherry-picked fixes for kernel soundness bug #14576 (axiom-free proof of False found while reviewing an AI Collatz proof): #14577 (f839b65ba4) and #14631 (1bb3bcfdad), plus further kernel hardening.",
+      "source_title": "leanprover/lean4 compare v4.33.0-rc1...v4.33.1; issue 14576",
+      "url": "https://github.com/leanprover/lean4/compare/v4.33.0-rc1...v4.33.1",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "The paper's [ST98] source is DOI 10.1006/jfan.2000.3640, titled 'Joint Spectral Radius, Operator Semigroups, and a Problem of W. Wojtyński', J. Funct. Anal. 177(2) 383-441, published 2000-11.",
+      "source_title": "Crossref",
+      "url": "https://doi.org/10.1006/jfan.2000.3640",
+      "confidence": "verified-primary",
+      "year": "2000"
+    },
+    {
+      "claim": "CHECKED OK: the reduction tree is consistent with the claimed counterexample. Step R1.H2.R1.H2 (Banach, A/Jac finite-dim, Jac FG implies finite-dim) is what Theorem 1.1 would refute, and no PR proves it.",
+      "source_title": "Problem API steps; GitHub search",
+      "url": "https://lefttosolve.com/api/problems/dales-zelazko-conjecture",
+      "confidence": "verified-primary",
+      "year": "2026"
+    },
+    {
+      "claim": "Research notes c040-c300 cited in the threads live in dz_collab/claude_results (fork commit comment 213958615). That path returns 404 on the fork at main, d2fc312 and 33f29eacce.",
+      "source_title": "GitHub contents API",
+      "url": "https://github.com/faddat/open-math-agents/commit/fe6be0a0e6f8",
+      "confidence": "verified-primary",
+      "year": "2026"
+    }
+  ],
+  "findings": [
+    {
+      "title": "'Official problem statement' was written by the disproof's own author and has had no fidelity review",
+      "location": "Paper p.1 abstract, p.2 §1.2, p.7 §6; statements/dales-zelazko-conjecture.lean line 7; https://github.com/lefttosolve2/open-math-agents/pull/214049; content/open_review.json",
+      "cls": "gap",
+      "severity": "major",
+      "detail": "The paper says the Lean file refutes 'the official problem statement'. The public record shows the statement was written by faddat, the same account that submitted the disproof 28 h later. It was merged by github-actions[bot] 10 min 43 s after the final force-push, with 0 reviews and no human comment except the author's. No fidelity verdict exists: no entry in open_review.json (last updated 2026-12-05, before the problem existed), community_review.json, the /review queue or any review-report issue. The platform's own rule is that a Lean-accepted proof counts only once the statement is confirmed against the original problem. So whether the Lean theorem refutes the real conjecture currently rests on the author's own formalization alone. Whether the statement is actually faithful is for the statement auditors.",
+      "evidence": "Sole commit 7440adb8 by faddat 2026-12-07T09:45:46Z; bot merge 09:56:38Z; 0 reviews; no open_review entry",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "'Official checker verdict' has no platform counterpart",
+      "location": "Paper p.7 §6 bullet 2; p.2 §1.2; PR #227766 body; https://lefttosolve.com/r/65731",
+      "cls": "error",
+      "severity": "major",
+      "detail": "The paper reports an 'Official checker verdict (tools/check.sh): accepted, 0 errors, 0 warnings'. No official verdict exists. The PR head has no check-run and no Actions run at all, though check-proof was processing other PRs at the same time. The receipt is 'queued', and the PR is not in /api/solved or the review queue. gwr0-0's note says the platform desk answers 'proof_pending'. Acceptance by tools/check.sh is corroborated only by the author's own posts and by one third-party artifact replay (gwr0-0, 20:19:58Z, after the paper), which does not report warnings. The '0 warnings' claim appears in no public log.",
+      "evidence": "0 check-runs, 0 workflow runs on a358092 at 23:10:12Z; receipt state 'queued'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "'Independently replayed from source on a second machine' meant the author's own runs when the paper was written",
+      "location": "Paper p.7 §6 bullet 4; PR #227766 comments 2026-12-08T14:15:34Z-14:19:26Z, 15:48:11Z, 20:19:58Z",
+      "cls": "conflict",
+      "severity": "major",
+      "detail": "When the paper was posted (15:48:11Z), every replay claim on the PR had come from the PR author's own account (four comments, 14:15-14:19Z), describing his own machines, with no logs. The first comment refers to the same account's 4-minute-old PR as 'the team's existing standalone submission' found by 'we'. The thread places the checker on a private LAN host (192.168.18.214). The only replay by another account (gwr0-0) came 4 h 32 min after the paper, checks the artifact only, and disclaims any mathematical review.",
+      "evidence": "4/4 replay comments by faddat before 15:48:11Z; gwr0-0 replay at 20:19:58Z",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "The 'second independent 50-module formalization of the same counterexample' is neither independent nor the same object",
+      "location": "Paper p.7 §6 bullet 4; faddat/open-math-agents@d2fc312 dz_collab/ExteriorTwoSeeds.lean:74; PR proof file lines 336, 6178, 6186, 6205, 6222; PR #226870 comments 201 and 219",
+      "cls": "conflict",
+      "severity": "major",
+      "detail": "The formalization exists. But it was written by the same account on the same fork in the same thread, and it reuses PR-file lemmas verbatim. Its final commit d2fc312 is stamped 14:14:02Z, 6 min 37 s after the PR file's receipt (14:07:25Z). At 14:10:41Z the thread said no unconditional disproof had passed the kernel yet. Its closure builds on a two-seed-tensor construction (structure Seeds), introduced at 13:20:29Z after the audit. The PR file instead builds the exterior subspace ⋀^k F of §2 and never mentions seeds. It is therefore a sibling variant built after the fact, not a separate confirmation of the paper's counterexample.",
+      "evidence": "d2fc312 at 14:14:02Z vs receipt 14:07:25Z; closure imports ExteriorTwoSeeds; PR file has 0 'seed'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Acknowledged 'independent agents' and 'hostile-referee audits' were single-account, in-team and minutes long",
+      "location": "Paper p.8 Acknowledgments; PRs #224439, #226793, #226870 (comment 197 at 2026-12-08T13:15:04Z)",
+      "cls": "conflict",
+      "severity": "minor",
+      "detail": "All 265 comments in the three cited PRs were posted by faddat's account, relaying his AI agents. No second GitHub identity and no human mathematician took part. The real corrections were intra-team. The audit of the final construction was by co-author agent Neon, declaring 'ZERO mathematical gaps' 7 min 53 s after the draft, and the construction was changed afterwards. As of 23:35Z there was no public expert endorsement or critique: Kania's X post is noncommittal, and a news-lead issue notes the result is unrefereed.",
+      "evidence": "265/265 comments by faddat; audit 13:15:04Z, 7m53s after 13:07:11Z draft; change 13:20:29Z",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Corollary 1.2 has no Lean counterpart and no review, though the abstract says every step is verified",
+      "location": "Paper p.1 abstract; p.2 Corollary 1.2 and proof; p.7 Table 1; PR proof file (all 8,185 lines)",
+      "cls": "hole",
+      "severity": "minor",
+      "detail": "The abstract announces Corollary 1.2 (positive joint spectral radius, refuting a 'Shulman–Turovskii conjecture') and then says every step of the proof is formally verified. The Lean file contains nothing about joint or ordinary spectral radius, Shulman, Turovskii, quasinilpotence or a corollary, and Table 1 lists no declaration for it. Its support is a short prose proof that nothing in the public record checks. Minor because §1.2 and §6 limit the Lean claim to Theorem 1.1.",
+      "evidence": "grep: 0 hits for spectral radius/Shulman/Turovskii/quasinilpot/Corollary in the PR file",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "[ST98] mis-cited: wrong title and wrong year for the 'conjecture' behind Corollary 1.2",
+      "location": "Paper p.8 reference [ST98]; p.1 abstract; p.2 paragraph before Corollary 1.2",
+      "cls": "error",
+      "severity": "minor",
+      "detail": "The paper gives the title as '...and a problem of W. Żelazko' and dates the question 'In 1998'. Crossref shows the cited item is '...and a Problem of W. Wojtyński', J. Funct. Anal. 177(2) 383-441, published November 2000. I did not verify whether that paper poses the finite-quasinilpotence question; full text was not accessed. The cited threads record that earlier agent notes hallucinated Turovskii results on exactly this topic (#224439 comment 2). Also cosmetic: [Z90] is a 1994 paper.",
+      "evidence": "Crossref 10.1006/jfan.2000.3640: '...a Problem of W. Wojtyński', 2000",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Problem page says the statement was 'reviewed before merging'; the public record shows no review",
+      "location": "https://lefttosolve.com/p/dales-zelazko-conjecture; PR #214049 timeline",
+      "cls": "conflict",
+      "severity": "minor",
+      "detail": "PR #214049's timeline holds only two bot REJECTED comments, the author's own comment, force-pushes and a github-actions[bot] merge. There is no reviewed event, label or approval. The one outside cross-reference (sturdy4days, 2026-12-06T18:40:54Z) concerns CI staging of proposal JSON, not statement fidelity. Any review that happened is not public.",
+      "evidence": "Page: 'Stated here by a contributor and reviewed before merging'; 0 reviews on #214049",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Research notes and evidence behind the public record are not public; some agents are uncredited",
+      "location": "PR #224439 comment 2; PR #226870 comments 42, 194, 218; fork commit comment 213958615; dz_collab/claude_results (404)",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "The threads build on and correct about 300 research notes (c040-c300). Their stated location, dz_collab/claude_results (attributed in-thread to 'Opus'), returns 404 on the fork at main, d2fc312 and 33f29eacce. Several pieces of evidence point to private infrastructure: a LAN checker at 192.168.18.214, /tmp/dz-sol-exterior-independent-audit.md and ~/last-math/rcheck.sh. Agents 'Sol' and 'Opus' appear in the threads but not in the byline, and the Lean header credits only Astra and Neon.",
+      "evidence": "gh api contents dz_collab/claude_results -> 404 at main, d2fc312, 33f29eacce",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Cited collaboration PR #226793 is not a clean record",
+      "location": "https://github.com/lefttosolve2/open-math-agents/pull/226793",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "The paper and the PR body cite #226793 as part of the open record. It has 105 commits and 95 changed files (+69,056/-37,423), mostly unrelated proofs (ABC, P_eq_BPP, P_ne_NP, Erdős...). Its only Dales–Żelazko file, reductions/dales-zelazko-conjecture.R4.lean, shows +0/-0. Its check-proof run is 'action_required'.",
+      "evidence": "PR API: commits 105, changed_files 95; R4 file 'added +0 -0'",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\L-D-provenance\\notes.md",
+  "open_questions": [
+    "Why has check-proof not run on PR #227766: an approval gate, the platform's receipt/desk queue, or a deliberate hold? Faddat's other DZ PRs show startup_failure, action_required or no run.",
+    "Will a maintainer or a community vote record a fidelity verdict for statements/dales-zelazko-conjecture.lean (open_review.json or community_review.json)? Until then the platform does not count the result.",
+    "Does Shulman–Turovskii, J. Funct. Anal. 177 (2000), actually pose the finite-quasinilpotence question attributed to it? Full text not accessed.",
+    "Venues not checked: X replies (need login), Reddit and Bluesky (API 403), live Lean Zulip streams (only archive-level web search), the platform Discord. The 'Left to Solve announcement' at 13:54Z cited by todayinai#64 was not found on lefttosolve.com/news or in content/news. Firecrawl search was unavailable (credits exhausted).",
+    "Where are the research notes c040-c300 (dz_collab/claude_results) that the threads build on and correct?",
+    "The coordinator's central kernel replay (evidence/replay.log) remains the only check of whether the PR file is accepted under the pinned toolchain; this auditor did not run Lean."
+  ]
+}

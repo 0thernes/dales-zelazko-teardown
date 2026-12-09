@@ -1,0 +1,73 @@
+{
+  "summary": "The Lean artifact's trust base is clean. I re-scanned the file in this run and found no axiom, sorry, native_decide, unsafe/extern/implemented_by, macro/syntax/elab, run_cmd/#eval/initialize, set_option, notation, or local/scoped instance. The only attributes are @[simp] and the only elaborator is type_of%. The sole declaration in the OMA namespace is OMA.disproof, and the instance diamonds are definitional, so they cannot change the statement. Lean 4.33.1 (2026-08-21) contains the 14576 fix, which shipped in v4.32.2 and v4.33.0. Every 2026 kernel-logic bug I found needs metaprogramming, crafted exports or the module system. The three runtime bugs fixed only in v4.34.1 need at least 18 GB of free RAM or inputs over 100 GB. Every check so far ran on one kernel build. Residual risk is low; I recommend one export-based nanoda check.",
+  "checked_ok": [
+    "File identity: proof.lean sha256 9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd, 408,470 bytes, 8,185 LF lines, equal to BRIEF, receipt-65731.json and evidence/replay.log line 5. Strict UTF-8, no BOM/CR/TAB/control/format/bidi characters, no Cyrillic or fullwidth look-alikes. The only letter-like non-ASCII characters are Mathlib notation symbols (ˢ ˣ ᶠ ᗮ). Checked by scan3.py and recorded in scan3.out.",
+    "Whole proof file, comments removed, zero tokens of: axiom, sorry, admit, native_decide, unsafe, extern, implemented_by, macro/macro_rules, syntax, elab/elab_rules, run_cmd/run_elab/run_meta, initialize, attribute, set_option (so no debug.skipKernelTC or maxHeartbeats), local, notation/infix/prefix/postfix, opaque, partial, csimp, export, mutual, deriving, universe, seal/unseal, Lean/Elab/Meta/IO, ofReduceBool/trustCompiler, _root_, module/public/meta/prelude. The raw text, comments included, contains the substrings 'sorry', 'axiom' and 'local' zero times. Code has 0 string or char literals, 0 '$' and 0 backticks, and no '#' command: the 24 '#' characters are markdown headings inside /-! -/ blocks (scan3.out; notes §2, §9).",
+    "Attributes: exactly 28 blocks, all '@[simp]'. The only ident% elaborator is type_of% (line 8182). The only 'scoped' uses are 'open scoped' at lines 17, 1347, 1722 and 7582. There are no local or scoped instances, notations or options.",
+    "Scopes are balanced: namespace DalesZelazko.Counterexample runs 15-8176 and noncomputable section 18-8174. All 9 opens (17, 1346, 1347, 1721, 1722, 2416, 6173, 7581, 7582) lie inside that namespace, so none is active at line 8182 or in the guard check.sh appends.",
+    "There are 381 declarations with no duplicate full names. Exactly one is outside every namespace and is the only one in OMA: 'theorem OMA.disproof' at line 8182. Lines 8182-8185 read `theorem OMA.disproof : ¬ (type_of% @OMA.S_dales_zelazko_conjecture.main) :=` followed by the fully qualified `DalesZelazko.Counterexample.WeightedAlg.disproof_of_pow_lt_one dzData dzData_exists_pow_norm_lt_one`. The catalogue's sorry-proved `main` is not in the proof term (no sorryAx; replay.log line 20).",
+    "There are 12 instances (2016, 2019, 2022, 2563, 2674, 2687, 2695, 2743, 2787, 2791, 2826, 4011), all for types the file defines (D.H n, WeightedAlg D, P.isLong). None is generic, local, scoped or given a priority. WeightedAlg D has duplicate instance paths: Module via instModule (2674) and via instAlgebra := Algebra.ofModule (2687); Norm via instNorm (2695) and via NormedAddCommGroup.ofCore / instNormedRing / instNormedAlgebra (2743, 2787-2800). All are built from the same instances and the kernel had to identify them at 3317 and 8182. They cannot change the final statement: its type is copied by type_of%, with no instance search, and both the platform guard and the coordinator's literal-statement guard were accepted (replay.log line 21).",
+    "Pins: formal-conjectures.lean-toolchain is 'leanprover/lean4:v4.33.1' and the manifest's mathlib rev is 0df444a360eaa60ab8c11dca51a86af692955474, both as in the BRIEF. GitHub release v4.33.1 was published 2026-08-21 at commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, the same commit as replay.log line 3.",
+    "Bug 14576 (issue opened 2026-07-28; postmortem by de Moura, 2026-08-01, which says the bug is 'only reachable through metaprogramming'; the repro calls addDecl from CommandElabM) was fixed by PR 14577. The fix shipped in v4.32.2 (2026-07-28) and v4.33.0 (2026-08-10). v4.33.0 also has the follow-ups 14607-14616, 14621, 14631 and 14632; v4.33.1 adds 14582, 14806, 14807, 14843, 14808, 14838, 14833 and 14849. So 4.33.1 is not affected. The v4.34.0 notes say 14806, 14807 and 14838 need 'a deliberately constructed input'. Release notes for v4.34.0-v4.36.0 list no other soundness fix that is missing from 4.33.1, apart from the v4.34.1 refcount trio. Issue 14875 is a source-level unsoundness, but it needs `module` and `import all`, and the file has neither.",
+    "tools_check.sh: for a '.disproof' theorem the guard is `example : ¬ (type_of% @_root_.<target>) := _root_.<theorem>` (lines 161-162). That guard, a random nonce and `#print axioms _root_.<theorem>` are appended to the file (215). Proofs get no extra -D options (220). One `lake env lean --json` process elaborates the file, checks it and prints the axiom report (227). The script rejects on timeout, non-zero exit or any error line (304-318), and the axiom allow-list is propext, Classical.choice, Quot.sound (326-369). tools_oma_audit.lean is an `elab` command used only for value questions with skipAxiomsOf (142-213). It was not used here: PR comment line 64 shows polarity 'disproof' with the standard `#print axioms` report.",
+    "Coordinator replay (evidence/replay.log): build exit 0 with no warning from the proof module (lines 8-13). Three guards (the platform form, the literal statement, an existential form) each depend on exactly [propext, Classical.choice, Quot.sound] (lines 20-22). Module-level leanchecker exited 0 (lines 28-33).",
+    "An independent re-check would add assurance only through a second, independently written kernel. lean4export README (tag v4.33.0): `lake env <lean4export> <module>+`, with optional declarations after `--`, writing NDJSON. nanoda_lib: `cargo build --release`, then `nanoda_bin <config.json>`; the config takes export_file_path, permitted_axioms, unpermitted_axiom_hard_error, nat_extension, string_extension and pp_declars. lean4lean shared bug 14576, so it adds little. Since v4.35.0 Lean bundles nanoda, lean4lean, con-leche and con-ron, and adds `leanchecker --from-export` and `lake comparator --paranoid`. The exact commands are in notes §7."
+  ],
+  "findings": [
+    {
+      "title": "Every kernel acceptance so far comes from one Lean 4.33.1 C++ kernel build; no independent kernel or comparator run",
+      "location": "evidence/replay.log lines 3, 20-22, 28-33; evidence/copied-replay-provenance.md line 34; upstream/pr/pr227766_body_comments.md lines 35, 60-66",
+      "cls": "hole",
+      "severity": "minor",
+      "detail": "Each acceptance ran Lean 4.33.1 at commit 819816b2: the platform's check.sh, the two outside replays (Companion and Research) and the coordinator's build, guards and leanchecker. The leanchecker run took the module name and finished in 1m48s, so it was a module-only replay through the same kernel, on top of trusted Mathlib oleans that are never re-checked (no --fresh). The 14576 advisory reports that leanchecker also accepted the forged proof, so same-kernel replays give no protection against a kernel logic bug. The reference page 'Validating a Lean Proof' (4.33.1) names comparator with external checkers as the only level for actively malicious proofs, and counts un-reviewed AI-generated proofs as malicious. Remedy, to be run by the coordinator only: build lean4export at tag v4.33.0 with lean-toolchain set to v4.33.1, then `lake env lean4export Upstream.DalesZelazkoDisproof -- OMA.disproof > dz.ndjson`. Check the export with a current nanoda_bin (version 0.4.32 or later), with permitted_axioms set to the three standard axioms and pp_declars set to [\"OMA.disproof\"], and require both kernels to accept. Optionally run `lake env leanchecker --fresh Upstream.DalesZelazkoDisproof`, which is heavy. No known bug makes this file exploitable, so the risk is residual and not specific to this file.",
+      "evidence": "replay.log l.3 'Lean (version 4.33.1, ... commit 819816b2e0a3...'; advisory: 'leanchecker also accepts the proof'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Pinned Lean 4.33.1 lacks the v4.34.1 kernel-runtime soundness fixes (PRs 15241, 15288, 15289)",
+      "location": "upstream/pr/formal-conjectures.lean-toolchain line 1; https://lean-lang.org/doc/reference/stable/releases/v4.34.1/",
+      "cls": "concern",
+      "severity": "minor",
+      "detail": "v4.34.1 (2026-09-24) fixes three problems, also back-ported to v4.35.0 but never to any 4.33.x release. PR 15241: a use-after-free on reference counts frozen at overflow; the frozen semantics come from PR 14838, which is in 4.33.1. PR 15288: undefined behaviour when a heavily referenced object is shared between threads. PR 15289: the maximal-sharing counter wrapping past INT_MAX. The notes say each could be extended into a proof of False, but each needs at least 18 GB of free RAM, a multithreaded checker, or inputs over 100 GB. This file is 408,470 bytes, contains no metaprogramming, and its module builds in 84 s (replay.log line 11), so exploitation here is not plausible. Release notes for v4.34.0, v4.35.0 and v4.36.0 list no other soundness fix that 4.33.1 lacks.",
+      "evidence": "v4.34.1 notes: 'encourage all users of v4.34.0 or earlier to upgrade'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Platform check is a same-process '#print axioms' audit; its ban on metaprogramming rests on lint.py, which was not supplied",
+      "location": "upstream/pr/tools_check.sh lines 39, 144-148, 166-168, 215, 227, 313-318; upstream/pr/VERIFY.md lines 25-31, 52-53",
+      "cls": "hole",
+      "severity": "minor",
+      "detail": "An 'accepted' verdict guarantees three things: (a) Lean 4.33.1 elaborated and kernel-checked the file with exit 0 and no error message; (b) OMA.disproof's type is definitionally the negation of the catalogue type, checked by a guard with _root_-qualified names; (c) its axiom closure lies within the three standard axioms. It does not guarantee: a second kernel or a replay; re-checking of the imported Mathlib cache oleans; an absence of warnings (only errors are rejected); or that the statement is faithful. The report and the kernel run in the same `lake env lean` process as the submission. The nonce only stops printed output from posing as the report. A submission that installed its own command elaborator for `#print axioms` could still print a fake clean report at the right line. That is my reasoning from lines 215 and 227, not a tested exploit, and lint.py's metaprogramming ban is the defence. The script's own comments record two bypasses in the past two weeks, both since patched: namespace capture (line 148, 28 Nov) and a forged report line (line 167, 1 Dec). Neither path applies to this file, which has no metaprogramming. The coordinator's separate-process replay reproduced the same three-axiom list.",
+      "evidence": "tools_check.sh l.167: '(1 Dec: a forged line passed the audit)'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Supplied platform records do not contain the checker's verdict",
+      "location": "upstream/pr/receipt-65731.json line 1; upstream/pr/submission-04f1cdb91aa7dff0e284cf96.json line 1; upstream/pr/pr227766_body_comments.md lines 12, 35, 64",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "The receipt records only intake state ('queued') and the submission record shows 'live' with files 1, accepted 1, rejected none; that count is intake acceptance, not a check result. The verdict 'accepted: kernel accepted; axioms within propext, Classical.choice, Quot.sound' appears only in PR prose from the author and from outside commenters. No platform log, toolchain hash or verdict record was supplied. The coordinator's local replay (replay.log) is the substitute evidence.",
+      "evidence": "receipt-65731.json: \"state\":\"queued\" (no verdict field)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "PR body credits tools/check.sh with '0 warnings', but check.sh never examines warnings",
+      "location": "upstream/pr/pr227766_body_comments.md line 12; upstream/pr/tools_check.sh lines 313-318",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "check.sh rejects only on 'line:col: error' messages; warnings pass without notice. The claim agrees with the coordinator's build, which shows no warning from the proof module (replay.log lines 8-13; the only warning is the catalogue statement's sorry at line 9). It is still not a property that the platform certifies.",
+      "evidence": "PR body l.12: '`0` errors, `0` warnings, `0` `sorry`'",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Sources disagree on which releases bug 14576 affected",
+      "location": "https://openwall.com/lists/oss-security/2026/08/02/1 vs https://lean-lang.org/doc/reference/stable/releases/v4.32.2/",
+      "cls": "conflict",
+      "severity": "cosmetic",
+      "detail": "The oss-security advisory of 2 Aug 2026 lists as affected all releases up to and including v4.31.0, plus nightlies through 2026-07-27. It also says no stable release had the fix yet. Yet the v4.32.2 release notes, dated 2026-07-28, ship the fix (PR 14577). v4.32.0 and v4.32.1 predate the fix (GitHub release metadata recorded in run 2), so they were presumably affected too. On every source, v4.33.0 and v4.33.1 contain PR 14577 and its follow-ups, so the pinned toolchain is not affected.",
+      "evidence": "advisory: 'up to and including v4.31.0'",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\LX-trust\\notes.md"
+}

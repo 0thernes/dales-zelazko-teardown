@@ -1,0 +1,65 @@
+{
+  "summary": "Proposition 4.4 is correct. I re-derived it by hand, and a brute force over about 4.2e9 small configurations found 0 violations of (3) and of each proof step. It needs only M_j <= T_j. Clipping at T_j = 2L_j is essential, and the step U L_j <= S_j is sharp. The logic of Theorem 4.5 is correct: (3) depends only on the bucket's statistics, the contrapositive of Prop 4.4 covers every window, the statistics are additive and bounded, the Kronecker coefficient extraction is legitimate, and the bucket sum is orthogonal to H_s^[j], which contains H_s, so it vanishes in H_s. The defects are in the exposition only: marking 'each short component' extracts the wrong coefficient when read literally (Lean marks all factors), the step from H_s^[j] to Lemma 4.3's windows is not written, and the Lean declaration Table 1 gives for Theorem 4.5 states a different lemma. None of them breaks Theorem 1.1.",
+  "checked_ok": [
+    "Prop 4.4 / ineq (3), p.6: re-derived by hand. For each fixed window phase: short letters <= (2L_j-2) + 2(B_j-1)n_j^> + (D_j^2/k_j)*U*L_j, and U*L_j <= S_j. So the contrapositive gives a complete block with > D_j^2 good packets in EVERY window (all offsets), which is what Theorem 4.5 needs.",
+    "Brute force of (3), own scripts bf3.py/bf3_naive.py/grid3.py (notes.md; totals re-aggregated from py_primary.txt this run): all (k,B) with kB<=12, every M<B, s=1..21, every composition, every phase: 2,285,894,590 (tuple,phase) pairs, of which 1,288,703,692 have a complete block with D2<k. Violations of (3) and of the four proof sub-claims (end blocks, contaminated packets, good packets, U L<=S): 0. Minimum slack 2, so (3) is never tight.",
+    "Extended grid (py_extended.txt): M in [B, 2L-1], s<=18, 957,870,522 pairs, 0 violations; M=2L also 0. So (3) needs only M_j <= T_j, which holds because M_j = B_j/8 < 2k_jB_j = T_j by eq.(2), p.3. Negative control M=2L+1: letter form fails 13,438 times and U L<=S fails 164,537 times, so the harness does detect failures.",
+    "Sharpness, p.6 'U L_j <= S_j': a periodic example (k=20, B=2, 5 good packets per block, half a long factor straddling each block boundary) gives U*L = S exactly. Clipping at L_j instead of 2L_j makes (3) false (RHS 1980 < LHS 2000), so T_j = 2L_j is essential.",
+    "Lean clipped_contamination_ineq (lines 4018-4344) states a stronger form: short LETTERS on the left, S_clip = #short letters + sum min(len, 2L), no threshold. Brute force of the Lean model (py_plac.txt): 969,465,891 (placement,phase) pairs, 0 violations.",
+    "Kronecker paragraph, p.6: n, n_j^>, S_j and Q*G are sums of nonnegative integer per-factor digits, with totals <= s, s, s and Q*s (g(0)=0 and slopes <= 1 on p.4 give g(x) <= x). Any base Base > s*maxdigit makes the code injective. kron_check.py: 65,535 compositions (s<=16), 0 injectivity failures. Lean kroneckerCode_sum_inj (6524) is correct.",
+    "'dim_{C(t)} S_j <= D_j unchanged', p.6: true, because S_j = (+)_{l<=M}(H_l (x) K) (Def 4.1, p.5) does not depend on the marked polynomial.",
+    "Theorem 4.5 logic, p.6: (3) depends only on (n, n_j^>, S_j), so it fails for every tuple in b. For each P that occurs in b, Prop 4.4 applied to one such tuple gives a block with > D_j^2 good packets in every window, and Lemma 4.3 kills <psi', X_P> for each window.",
+    "Coefficient extraction, p.6: X_P(t) has polynomial entries (B~ = A_c(I + beta alpha), no inverses) and the pairing is linear in its second slot. A polynomial that is identically 0 has all coefficients 0. Lean's alternative (evaluation at every w in C plus Polynomial.funext, line 6130) is equivalent.",
+    "Orthogonality, pp.4,6: by the ideal property (Lemma 2.3(c)), a_l1 (.) ... (.) a_ln = P_s(a_l1 (x) ... (x) a_ln). The bucket tensor is orthogonal to H_s^[j], which contains H_s (Lemma 2.3(b)), so its projection P_s is 0. Lean does the same via orthogonalProjection_eq_zero_of_inner_zero (7836) and H_fiber_le_windowFiber (1627).",
+    "Paper bucket vs Lean bucket: failure of the factor form of (3) implies failure of the letter form (short letters >= n - n_j^>), so the paper's Theorem 4.5 follows from the Lean chain. Lean also proves that every composition with code E0 has length n and low cost (7871-7911).",
+    "Table 1, p.7: the line numbers for Prop 4.4 (4018), Lemma 4.3 (4976) and Thm 4.5 (5991) match the Lean file."
+  ],
+  "findings": [
+    {
+      "title": "Marking only 'short components' does not make t^{code(b)} isolate bucket b",
+      "location": "p.6, Kronecker paragraph ('Replacing each short component a_l by t^{e(l)} a_l') and proof of Thm 4.5 ('Extracting the coefficient of t^{code(b)}')",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "code(b) sums e(l_i) over ALL n factors, but only short components are marked. Under that reading, a term with long placement P carries exponent code - sum_{long in P} e(l), so the coefficient of t^{code(b)} is not the part of bucket b with placement P. 'Short' also depends on the stage, while the marking is introduced before j is chosen. Marking only the components short at a smaller stage lets one exponent collect several buckets, and then the argument fails. The intended fix is to mark every factor (as Lean does: markedState 5376-5378, long factors 6079-6081) or to shift the exponent by the long code of P. Then the proof is correct. e(l), Base and code(b) are never defined.",
+      "evidence": "kron_check.py, s<=16: literal extraction wrong in 22,553 of 22,870 (b,P) classes; marking only J0-short components mixes buckets in 12 of 4,538 classes; all-marked and shifted readings give 0 errors.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Step from psi in H_s^[j] to Lemma 4.3's windowed psi is unstated; 'compatible P' undefined",
+      "location": "p.6, proof of Theorem 4.5; Lemma 4.3 statement p.5",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "The proof takes psi in H_s^[j] and invokes Lemma 4.3. That lemma is stated for psi in E_j^{(x)m} with one length-s window, and its pairing <psi, X_P> between V_{mL} and V_s (x) K makes sense only as a window contraction. The needed step is easy: H_s^[j] is spanned by slices (Def 2.1), <slice, X> = <psi', u (x) X (x) w>, and the contrapositive of Prop 4.4 covers every phase. It is not written. 'Compatible P' must mean the long placement of some tuple in b. Lean supplies the step via inner_windowFiber_extSpace_eq_zero (7010) and H_fiber_le_windowFiber (1627).",
+      "evidence": "Lemma 4.3 (p.5): 'Let psi in E_j^{(x)m} ... fix a length-s window'; Thm 4.5 proof: 'any test vector psi in H_s^[j]'.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Table 1's Lean declaration for Thm 4.5 states a different, per-window lemma",
+      "location": "p.7 Table 1 row 'Theorem 4.5 ... bucket_pairing_eq_zero_of_violates 5991'; Lean 5991-6022, 7711, 7766-7778",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "The Lean lemma at 5991 differs from the paper's Theorem 4.5 in five ways. The bucket is the fibre of an arbitrary code at E0. The hypothesis is the LETTER form of (3) (#short letters, S_clip) failing for every fibre member at one stage. The test functional psi is single-phase with an alternating k-packet expansion. The conclusion is a bilinear pairing = 0, not vanishing in H_s. There is no C(t): the proof evaluates at every complex number and uses Polynomial.funext. Theorem 4.5 as stated is assembled only inside dzData_low_cost_proj_zero (7711), only for low-cost buckets, with a finer code (an extra per-stage digit x*1[x<=M_j]) over stages J0+1..J0+k_band. Neither 7711 nor kroneckerCode_sum_inj (6524) is in Table 1. The two versions agree in substance, because factor-form failure implies letter-form failure.",
+      "evidence": "Lean 6004: '¬ ((shortSet.card : ℝ) ≤ ((D2 : ℝ) / (k : ℝ)) * (S_clip : ℝ) + ...'; digits 7777: 'if x ≤ (stageData j).M then x else 0'.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Thm 4.5 hypotheses omit J0 >= 1 and do not introduce a",
+      "location": "p.6, statement of Theorem 4.5",
+      "cls": "gap",
+      "severity": "cosmetic",
+      "detail": "'Fix J0 <= J1' allows j = 0. Stage 0 (p.3) defines only L_0, E_0 and T_0; M_j, B_j, k_j and D_j in eq.(2) exist only for j >= 1, and section 4 starts 'Fix a stage j >= 1'. So (3) at j = 0 is undefined. The components a_l are also not introduced in the statement. Lemma 5.1 and Lean (stages >= J0+1 >= 2) use only j >= 1, so nothing downstream is affected.",
+      "evidence": "Thm 4.5: 'Fix J0 <= J1, an output degree s >= 1'; p.3: 'Stage 0: L_0 = 1, E_0 = V_1 = C^2 ..., T_0 = 0'.",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Prop 4.4 proof: 'each such packet contains an endpoint' is false as worded",
+      "location": "p.6, proof of Proposition 4.4, group (2)",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "A contaminated packet that lies entirely inside one long factor contains no endpoint of any long factor. The bound still holds, because only packets that contain a short letter matter, and each of those does contain an endpoint (at most 2n_j^> of them, each with at most B_j - 1 short letters). The true term is 2(B_j-1)n_j^>.",
+      "evidence": "Proof text: '(each such packet contains an endpoint of a long factor ...)'; brute force sub-claim G2: 0 violations over 2,285,894,590 pairs.",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\P5-counting\\notes.md"
+}

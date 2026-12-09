@@ -1,0 +1,67 @@
+{
+  "summary": "Lines 1344-2413 faithfully formalise paper (2), Lemmas 2.3 and 2.4, the weight g of Section 3 with Lemma 3.1(a)-(e), the product u⊙v = P_{m+n}(u⊗v), and the set A_g. GradedHilbertData is a faithful abstract interface, and radicality is proved only for the concrete dzData. Nothing in or affecting the range can bypass the kernel: no options, axioms, sorry, custom syntax, or data-carrying or shadowing instances. Differences found: Lean never encodes paper (1). It proves Lemma 2.2(b) with J^3 instead of (J+1)^3, which is exactly the form Lemma 5.1 uses. It uses the constant 32 instead of the paper's 16. It adds inert stage-0 placeholder values. It omits the dim E_j binomial equality, and gWeight_product_loss_ge (1916) is dead code. None of these affects Theorem 1.1.",
+  "checked_ok": [
+    "Paper (2) relations r=8m, B=rL, M=mL=B/8, k=q^(4m), L_j=k_j B_j, T_j=2L_j, D_fib=(M+1)L 2^(2L) q^m, D=(M+1)D_fib, F_j=E_{j-1}^{(x)r_j}, E_j=Lambda^{k_j}F_j: nextStage, Lean 1490-1529 (definitional), exposed by stageData_succ_bounds 1552-1561; dim F = q^r at 1507",
+    "Stage 0 L0=1, E0=C^2 (dim 2), T0=0: stageData 0 at 1533-1547, 1466-1469, 1550; T strictly increasing: 1563, 1569",
+    "Lemma 2.2(a) 2<=k_j<q^{r_j}=dim F_j and dim E_j>=2: Lean 1503-1509; Lemma 2.2(b) M_j>=2T_{j-1}, M_j=B_j/8: 1553-1554",
+    "Paper's proof chain for Lemma 2.2(b) (page 3) is arithmetically correct; Lean 1434-1446 is the same chain; (m+1)^4<=2^m holds from m=17 on (17^4>2^16, 18^4<=2^17); re-derived exactly in my_checks.out D",
+    "T_{j-1} <= M_j <= T_j (needed for Lemma 3.1(e)): stageData_stage_bounds 1573-1574",
+    "Lemma 2.3(a) nesting: 1594/1600; 2.3(b) H_n = intersection over j>=0 of H_n^[j] (1591), nonzero (1631), stabilisation (1605 + antitone); 2.3(c) H_0=V_0 (1641), H_{m+n} <= H_m (x) H_n (1651)",
+    "Lemma 2.4 (Lean j = paper j-1): pointwise dim bound 1666 (for all l, stronger), <= D_j^fib for l<=M_j (1674), sum_{l<=M_j} dim H_l <= D_j (1702)",
+    "Section 3 weight: s(u)=1/j on [T_{j-1},T_j) equals stepSlope (1778, 1787-1797); g(n)=sum_{u<n} s(u) equals gWeight (1800); exhaustive exact-fraction comparison of the Lean and paper recipes on three toy towers (my_checks.out F)",
+    "Lemma 3.1(a) g(0)=0, monotone, rational, concave: 1803, 1809, 1957, stepSlope_antitone 1784 (public form gWeight_step_antitone 7612); (b) subadditive 1812; (c) g(n)/n->0 1818; (d) min(n,T_J)/J <= g(n) 1828 (stronger than paper); (e) via exact slope charge 1843 plus monotonicity, assembled at 7652-7659",
+    "A_g = {a in prod H_l : sum e^{g(l)} ||a_l||_2 < oo}: WeightedAlg 2410-2412; Vec n = EuclideanSpace C (Fin n -> Fin 2) (line 23), i.e. the l2 norm as in the paper",
+    "u (.) v = P_{m+n}(u (x) v): hMul 2093-2094. The Mathlib name orthogonalProjectionOnto is pinned in range to the true orthogonal projection: value in K by type, x-Px in K-perp (2176-2177), norm<=1 (2102), identity on K (2283). Contractive (2096), associative (2241), unit laws (2250-2292), sum of H_n^perp is a two-sided ideal (2160-2215)",
+    "GradedHilbertData (2005-2014) carries exactly Lemma 2.3(b,c) and Lemma 3.1(a,b) plus g>=0; dzData (7586-7595) instantiates it with H_fiber and gWeight; radicality is stated only for dzData (7711, 8102), so the abstract interface need not carry 3.1(c)-(e)",
+    "Kernel-bypass scan of the whole file and the range: no set_option, attribute command, notation/macro/syntax/elab, axiom, unsafe, implemented_by, extern, opaque, native_decide, sorry. In range only @[simp], open Filter / open scoped Topology, Classical.choose (1472/1487), and three Prop-valued instances (2016/2019/2022) built by inferInstance / FiniteDimensional.complete; no instance in the file is declared on Vec, Submodule or any Mathlib type",
+    "Table 1 line numbers for this range are correct: stageMult_spec 1474, H_fiber_add_le_tprodSpan 1651, sum_finrank_H_fiber_le_D 1702, gWeight_subadd 1812"
+  ],
+  "findings": [
+    {
+      "title": "Stage multiplier spec does not encode paper (1); Lemma 2.2(b) proved with J^3 instead of (J+1)^3",
+      "location": "Lean 1382-1391 (exists_stage_mult), 1474-1486 (stageMult_spec), 1491 and 1548 (nextStage j builds stage j+1), 1557 (stageData_succ_bounds); paper p.3 eq. (1) and Lemma 2.2(b)",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "Paper (1) requires m_J >= 2T_{J-1} and m_J >= L^6 2^{4L} (J+1)^3, and Lemma 2.2(b) states (J+1)^3 D_J^2 <= k_J. Lean's spec contains only consequences: 2T_{J-1} <= M_J (not <= m_J), and the cubic factor is (j+1)^3 with j the previous index. Stage J=j+1 therefore gets only J^3 D_J^2 <= k_J. Because stageMult is Classical.choose of this spec, the Lean tower may use multipliers that paper (1) forbids, so the Lean A_g need not be one of the paper's algebras. The defect is harmless: the paper's only use, in the proof of Lemma 5.1, is D_j^2/k_j <= j^{-3}, which is exactly the Lean form consumed at 7943-7956 (hD2 in exists_violating_stage_of_low_cost, 6307), and Theorem 1.1 is existential. Table 1's row 'Lemma 2.2 -> stageMult_spec' points to a weaker statement than Lemma 2.2(b).",
+      "evidence": "Stage 1 (L=1,q=2,T0=0): every m>=17 satisfies the Lean spec, while paper (1) needs m>=128. Abstract case (L,q,J,m)=(1,2,21,17): J^3 D^2=2.672e20 <= 2^68=2.951e20 < (J+1)^3 D^2=3.073e20, exact integers in my_checks.out B, C",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Constant 32 instead of the paper's 16 in B_j vs M_j - T_{j-1}",
+      "location": "Lean 1572-1588 (stageData_stage_bounds, line 1576); consumer 6306 (hB_le), 7942; paper p.6 proof of Lemma 5.1",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The paper uses M_j - T_{j-1} >= M_j/2 = B_j/16, i.e. B_j <= 16(M_j - T_{j-1}). Lean states B_j <= 32(M_j - T_{j-1}), although its own proof derives M <= 2(M-T), from which B = 8M <= 16(M-T) follows directly. Lean's Lemma 5.1 analogue is stated with the 32 form and with its own constants: 192*C band threshold (6303), 4C <= J0^2 (6302), band [J0+1, J0+k]. These are consistent inside Lean but are not the paper's numbers (1/90, C/J0^2 <= 1/6, 1/80).",
+      "evidence": "Over all M<300 with 2T<=M, max B/(M-T) is exactly 16 (my_checks.out E); Lean 1586 proves M <= 2*(M - T)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Stage-0 placeholder parameters not in the paper (verified inert)",
+      "location": "Lean 1533-1547 (stageData 0: B=1, M=1, k=2, D_fiber=16, D=32); paper p.3 Section 2.1 Stage 0",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The paper defines only L0=1, E0=C^2, T0=0 for stage 0. Lean invents B0, M0, k0, D_fiber0 and D0 to satisfy the positivity fields of StageData. I traced every read of .B/.M/.k/.D/.D_fiber: all are at index j+1 or j'+1, or at j guarded by 0<j or by j in Icc(J0+1, J0+k_band) with J0>=1 (1573-1576, 6304-6320, 7636-7663, 7924-7956). The only read at stageData 0 is .T (1550). The placeholders never influence any statement.",
+      "evidence": "Scan of all (stageData X).field reads; exists_violating_stage_of_low_cost 6304-6309 quantifies only over j in Finset.Icc (J0+1) (J0+k_band), hJ0 : 1 <= J0",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Paper claims in range without a Lean statement: dim E_j binomial equality; standalone Lemma 3.1(e)",
+      "location": "Paper p.3 Lemma 2.2(a), p.4 Lemma 3.1(e); Lean 1509, 1843, 7652-7659",
+      "cls": "gap",
+      "severity": "cosmetic",
+      "detail": "Lemma 2.2(a) asserts dim E_j = binom(q_{j-1}^{r_j}, k_j); Lean proves only 2 <= finrank E_j (two_le_finrank_extSpace, used at 1509), and only that lower bound is used anywhere. Lemma 3.1(e) has no standalone Lean lemma. Its content follows from the exact slope charge gWeight_interval_charge (1843) plus T_{j-1}<=M_j<=T_j (1573-1574) and monotonicity, and is assembled inline at 7652-7659. Neither omission weakens the argument.",
+      "evidence": "Lean 1509: hE'_dim : 2 <= Module.finrank C E' := two_le_finrank_extSpace F h2k hk_lt_F",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "In-range Lean form of Lemma 5.2 is dead code",
+      "location": "Lean 1916 (gWeight_product_loss_ge), helpers 1855 and 1869; generic replacement at 6587, used at 6809; concavity from 7612",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "gWeight_product_loss_ge is the gWeight-specific statement of paper Lemma 5.2, generalised to any S <= sum l_i. It has zero references, and its helpers gWeight_concave_shift and gWeight_block_loss are used only inside this chain. The final proof instead uses the generic concavity_product_loss (6587), with concavity supplied by gWeight_step_antitone (7612); Table 1 correctly lists 6587. A reader following the in-range code could mistake 1916 for the Lemma 5.2 that the proof uses. stageEndIndex_pos (1743) is also unused.",
+      "evidence": "decl_refs.out: 1916 gWeight_product_loss_ge refs_in_range=0 refs_outside=0",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\LN2-stages-weight\\notes.md"
+}

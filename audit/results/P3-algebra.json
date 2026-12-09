@@ -1,0 +1,76 @@
+{
+  "summary": "Section 3 survives hostile re-derivation: nothing in it breaks Theorem 1.1. The ideal ⊕H_n^⊥ and the product, Lemma 3.1(a)-(e) including concavity and subadditivity at the T_j (exact arithmetic, 302 threshold families), the Banach algebra structure with ‖1‖=1, both generator identities with convergent coefficients (‖u‖_g ≤ ‖a‖_g), and the conclusion of Lemma 3.3 are correct. Defects: §6's claim that the entire proof of Theorem 1.1 is Lean-checked is false (Lean has no right-sided identity, Jacobson radical, codimension or two-generator statement); Lemma 3.3's 'Thus' needs an unstated rescaling; Lemma 3.1(e) uses an uncited stage bound; Lean's g uses different, unspecified thresholds (harmless here). Theorem 1.1 rests on Lemma 3.3's hypothesis, proved in Sections 4-5.",
+  "checked_ok": [
+    "p.4 §3 ¶1: ⊕H_n^⊥ is a homogeneous two-sided ideal of T(C²) (follows from Lemma 2.3(c) H_{m+n} ⊆ H_m⊗H_n); u⊙v = P_{m+n}(u⊗v) is well defined on V_n/H_n^⊥ ≅ H_n, associative, contractive, with unit 1 ∈ H_0. Re-derived by hand; toy fibre model defects ≤ 1e-11; a control run with the inclusion broken gives an associativity defect of 16.35. Lean 2096, 2160-2195, 2241, 2279-2285.",
+    "p.4 Lemma 3.1(a): g(0)=0, g nondecreasing, rational, discrete concave. The second difference is 0 inside a stage and 1/(j+1)−1/j < 0 at n+1 = T_j. Exact Fractions on 302 threshold families, 0 failures.",
+    "p.4 Lemma 3.1(b): g(m+n) ≤ g(m)+g(n) for all m,n including the breakpoints (uses only that s is nonincreasing); equality with m,n ≥ 1 iff m+n ≤ T_1. Lean gWeight_subadd 1812.",
+    "p.4 Lemma 3.1(c): g(n) ≤ g(T_j)+(n−T_j)/(j+1) gives limsup g(n)/n ≤ 1/(j+1) for every j, so g(n)/n → 0. Lean gWeight_div_tendsto_zero 1818.",
+    "p.4 Lemma 3.1(d): g(u) ≥ u/j for u ≤ T_j because s ≥ 1/j on [0,T_j). Sharp: it fails at u = T_1+1 for j=1. Lean has a min-form at 1828.",
+    "p.4 Lemma 3.1(e): correct given T_{j−1} ≤ M_j < T_j, which holds (M_j ≥ 2T_{j−1} by Lemma 2.2(b); M_j = B_j/8 < 2k_jB_j = T_j). The multi-scale form used in §5 / gWeight_telescope_sum was checked on 533,540 exact cases with 0 violations.",
+    "p.4: the thresholds 0 = T_0 < T_1 < … are strictly increasing (T_j ≥ B_j = 8m_jL_{j−1} ≥ 16T_{j−1}, and T_1 > 0). Lean stageData_T_strictMono 1569, stageData_zero_T 1550.",
+    "p.5 Prop 3.2, Banach structure: the convolution product lands in A_g; ‖ab‖_g ≤ ‖a‖_g‖b‖_g (contractivity plus 3.1(b)); A_g is complete (weighted ℓ¹ sum of finite-dimensional spaces); ‖1‖_g = e^{g(0)} = 1; A_g is infinite-dimensional since H_n ≠ 0. Lean norm 2693-2699, norm_one_eq 2818, instCompleteSpace 2826, not_finite_weightedAlg 2986.",
+    "p.5 Prop 3.2, J_g = A_g x_1 + A_g x_2: the coefficients u_{l−1} = (id⊗e_0*)a_l lie in H_{l−1} and satisfy Pythagoras; Σ e^{g(l−1)}‖u_{l−1}‖ ≤ ‖a‖_g (g nondecreasing), so u and v converge in A_g; u·x_1 + v·x_2 = a by the ideal property; the reverse inclusion holds because J_g is a two-sided ideal. Lean augIdeal_fg 3177-3230 uses the same right contraction and the same bound (3196-3209).",
+    "p.5 Prop 3.2 right-sided identity J_g = x_1A_g + x_2A_g: first-letter split using H_l ⊆ H_1⊗H_{l−1}, with the same norm bound. Toy check: max ‖u‖_g/‖a‖_g ≈ 0.52, reconstruction error ≤ 2e-13.",
+    "p.5 Lemma 3.3 conclusion: ‖c^n‖ < 1 for one n implies 1+c is invertible (grouping bound); x ∉ J_g gives x = x_0(1+c), which is invertible. So J_g is the unique maximal left ideal and the unique maximal right ideal, the Jacobson radical, of codimension 1 (H_0 = C). The hypothesis is equivalent to every a ∈ J_g being quasinilpotent (scale a). Lean 3236-3317.",
+    "p.7 Table 1, Section 3 rows: line numbers 1812 (gWeight_subadd), 2986, 3177 and 3312 match the proof file.",
+    "Lean dzData (7586-7595) sets H := H_fiber and g := gWeight. gWeight (1800) equals the paper's g (slope 1/J on [T_{J−1},T_J)). The weighted norm is Σ e^{g(n)}‖a_n‖_2 on EuclideanSpace ℂ (Fin n → Fin 2) (lines 22-23). augIdeal (3018) is a left ideal.",
+    "My own derivation, not in the paper: two generators are needed and suffice. The tower is GL(2)-invariant, so H_1 = V_1 = C², x_1 = e_0 and x_2 = e_1; a single generator y would force every degree-1 component into C·y_1."
+  ],
+  "findings": [
+    {
+      "title": "Lean does not check the right-sided identity, Jacobson-radical or codimension parts of Theorem 1.1",
+      "location": "Paper p.7 §6 first sentence and Table 1 rows for Prop 3.2 and Lemma 3.3; p.5 Prop 3.2 and Lemma 3.3; Lean lines 3018, 3177, 3264-3317, 8182",
+      "cls": "error",
+      "severity": "major",
+      "detail": "§6 says the entire proof of Theorem 1.1 is machine-checked. The Lean file proves only ¬DZ, from these pieces: infinite dimension (not_finite_weightedAlg 2986); augIdeal is finitely generated as a LEFT ideal (augIdeal_fg 3177; Ideal = Submodule A A); every maximal left ideal equals augIdeal (3299-3307); and OMA.disproof (8182). Lean has no statement of Prop 3.2's right-sided identity J_g = x_1A_g + x_2A_g, of 'J_g is the Jacobson radical', of codimension 1, or of the unique maximal right ideal. Table 1 itself labels the Lemma 3.3 row 'radicality ⇒ ¬DZ', while the paper's Lemma 3.3 concludes that Theorem 1.1 holds. I re-derived the missing parts by hand (first-letter split; rescaling x = x_0(1+c)) and they are true. Only the verification claim is wrong; the ¬DZ conclusion is unaffected.",
+      "evidence": "p.7: \"The entire proof of Theorem 1.1 has been formally machine-checked in Lean 4\"; grep for jacobson|MulOpposite|right ideal|codim|TwoSidedIdeal|LocalRing finds nothing; line 8182 states only ¬(DZ)",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "'2-generated' in Table 1 and the Lean docstrings is not a Lean fact; the paper never shows x_1, x_2 are independent",
+      "location": "Paper p.7 Table 1 row 'Proposition 3.2 (A_g inf.-dim., 2-gen. J_g)'; p.4 last line (x_1 = P_1(e_0), x_2 = P_1(e_1)); Lean lines 10-11, 3179-3181, 8181",
+      "cls": "gap",
+      "severity": "minor",
+      "detail": "augIdeal_fg uses d₁ = finrank ℂ (D.H 1) generators single D 1 (e i), with e = stdOrthonormalBasis of D.H 1. No Lean lemma shows d₁ = 2 or relates these generators to P_1(e_0), P_1(e_1), yet Table 1 and the docstrings call J_g 2-generated. The paper's 'Exact Two-Generator' is likewise unsupported as a minimality claim: it never shows x_1 and x_2 are nonzero or independent. Both claims are true: the tower is GL(2)-invariant, so H_1 = V_1 = C², x_1 = e_0 and x_2 = e_1; and J_g = A·y would force every degree-1 component into C·y_1, so two generators are needed. Prop 3.2's identity does not depend on this.",
+      "evidence": "Lean 3179-3180: d₁ := Module.finrank ℂ (D.H 1), e := stdOrthonormalBasis ℂ (D.H 1); grep finds no lemma giving finrank(H_fiber 1) = 2 or H_fiber 1 = ⊤",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lemma 3.3 proof: 'Thus every element outside J_g is invertible' skips the rescaling step",
+      "location": "Paper p.5, proof of Lemma 3.3 (lines 1-4)",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "The proof shows 1+ba is invertible for a ∈ J_g and b ∈ A_g, then concludes that every x ∉ J_g is invertible. That needs x = x_0(1+c) with c = x_0⁻¹x − 1 ∈ J_g; the general b plays no role. Convergence of Σ(−1)^k(ba)^k from a single n with ‖(ba)^n‖ < 1 needs the grouping bound Σ_k‖c^k‖ ≤ (Σ_{r<n}‖c^r‖)/(1−‖c^n‖). The steps from 'unique maximal left ideal' to Jacobson radical, codimension 1 (H_0 = C) and unique maximal right ideal are not written. Each is a one-line fix; Lean does exactly the rescaling (3286-3293) and uses a finite geometric sum (3236-3260). The conclusion of Lemma 3.3 is correct.",
+      "evidence": "p.5: \"Thus every element outside J_g is invertible\" follows only via x = x_0(1+(x_0⁻¹x−1))",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lemma 3.1(e) relies on the uncited stage bound T_{j−1} ≤ M_j < T_j",
+      "location": "Paper p.4, Lemma 3.1(e) and the last sentence of its proof",
+      "cls": "issue",
+      "severity": "minor",
+      "detail": "Part (e), and the proof's claim that s(u) = 1/j on the closed interval [T_{j−1}, M_j], need T_{j−1} ≤ M_j < T_j. This holds for the paper's parameters (M_j ≥ 2T_{j−1} by Lemma 2.2(b) on p.3; M_j = B_j/8 < 2k_jB_j = T_j), but Lemma 3.1 neither states nor cites it. Without it (e) is false: with thresholds (0,10,30,100) and j = 2, M = 6 gives g(M)−g(T_1) = −4 < −2, and M = 31 gives 31/3 < 21/2 (exact Fractions). Lean carries the bound explicitly as stageData_stage_bounds (1572-1574) and uses it in gWeight_telescope_sum (7650).",
+      "evidence": "p.4 proof: \"s(u) = 1/j on [T_{j−1}, M_j]\"; counterexample T = (0,10,30,100), j = 2, M = 31: 31/3 < 21/2",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Lean's weight g uses different, unspecified stage thresholds from the paper's",
+      "location": "Lean 1471-1488, 1533-1547, 1557; paper p.3 condition (1) and Lemma 2.2(b)",
+      "cls": "conflict",
+      "severity": "minor",
+      "detail": "Lean's stage multiplier is Classical.choose of an existence lemma whose spec at stage J reads J³D_J² ≤ k_J (line 1557, written (j+1)³·D_{j+1}²). The paper requires (J+1)³D_J² ≤ k_J and m_J ≥ L⁶2^{4L}(J+1)³. The minimal Lean-admissible m_1 = 17 violates the paper's m_1 ≥ 128, and stage 0 carries placeholder values (B=1, M=1, k=2, D=32) that the paper never defines. So the Lean A_g is the algebra for some admissible but unspecified thresholds, not provably the paper's. This is harmless for Section 3: Lemma 3.1, Prop 3.2 and Lemma 3.3 hold for any strictly increasing T_j with T_0 = 0 and T_{j−1} ≤ M_j ≤ T_j (Lean 1569, 1572). Effects on Sections 2, 4 and 5 are for those auditors.",
+      "evidence": "Lean 1557: (j + 1) ^ 3 * (stageData (j + 1)).D ^ 2 ≤ (stageData (j + 1)).k; p.3 Lemma 2.2(b): (j+1)^3 D_j^2 ≤ k_j",
+      "affects_main_theorem": false
+    },
+    {
+      "title": "Table 1 maps Lemma 3.1 only to parts (b) and (c); parts (a) and (e) have no public Lean statement",
+      "location": "Paper p.7 Table 1 row 'Lemma 3.1 (weight g)'; Lean 1784, 1818, 1828, 1843, 1855, 7636",
+      "cls": "issue",
+      "severity": "cosmetic",
+      "detail": "The row lists gWeight_subadd and gWeight_div_tendsto_zero at a single line, 1812; the latter is actually at 1818. Concavity (a) exists only as the private lemmas stepSlope_antitone (1784) and gWeight_concave_shift (1855). Part (d) appears as the slightly stronger min-form gWeight_ge_div_stage (1828). Part (e) has no literal statement; it is assembled inside gWeight_telescope_sum (7636-7667) from gWeight_interval_charge (1843). The mathematics is covered; the mapping is incomplete.",
+      "evidence": "Table 1: 'gWeight_subadd, gWeight_div_tendsto_zero | 1812'; gWeight_div_tendsto_zero is at line 1818",
+      "affects_main_theorem": false
+    }
+  ],
+  "notes_file": "I:\\Dales-Zelazko-Teardown\\audit\\work\\P3-algebra\\notes.md"
+}

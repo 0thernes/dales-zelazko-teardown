@@ -1,0 +1,307 @@
+% Sections 2-4: notation, the dichotomy theorem, and the semilocal Dales-Zelazko theorem.
+% Every numbered statement here has a complete proof in this file.
+% Statements marked [Lean] are also kernel-checked; see Section "Formalization".
+
+\section{Notation and conventions}\label{sec:notation}
+
+Throughout, $\K$ denotes $\R$ or $\C$, and a \emph{Banach algebra} is a unital associative
+algebra $A$ over $\K$ with a complete norm satisfying $\|ab\|\le\|a\|\,\|b\|$.
+We do \emph{not} assume $\|1\|=1$.
+Ideals are not assumed closed, and ``finitely generated'' always means algebraically finitely
+generated: a left ideal $J$ is finitely generated if $J=Ax_1+\dots+Ax_m$ for some
+$x_1,\dots,x_m\in J$.
+The Jacobson radical of $A$ is denoted $\rad A$.
+
+Let $x=(x_i)_{i\in I}$ be a finite family in $A$.
+For a word $w=i_1i_2\cdots i_k\in I^k$ we write $|w|=k$ and
+\[
+  x_w \;=\; x_{i_1}x_{i_2}\cdots x_{i_k},\qquad x_\emptyset=1 ,
+\]
+and we put
+\[
+  \mu_k(x)\;=\;\max_{|w|=k}\|x_w\| \qquad (k\ge 0),
+\]
+with the convention $\mu_k(x)=0$ if $I=\emptyset$ and $k\ge1$.
+Since $x_{vw}=x_vx_w$, the sequence $\mu_k$ is submultiplicative,
+$\mu_{j+k}(x)\le\mu_j(x)\mu_k(x)$, so by Fekete's lemma the limit
+\[
+  \rho(x)\;=\;\lim_{k\to\infty}\mu_k(x)^{1/k}\;=\;\inf_{k\ge1}\mu_k(x)^{1/k}
+\]
+exists. It is the \emph{joint spectral radius} of the family $x$.
+For a single element it is the number $r(x)=\lim_k\|x^k\|^{1/k}$, and $x$ is called
+\emph{quasinilpotent} if $r(x)=0$.
+A subset $J\subseteq A$ is \emph{finitely quasinilpotent} if $\rho(x)=0$ for every finite family
+$x$ of elements of $J$.
+
+\section{A dichotomy for left ideals of finite codimension}\label{sec:dichotomy}
+
+\begin{definition}\label{def:constant}
+Let $S\subseteq A$ be a linear subspace and $x=(x_i)_{i\in I}$ a finite family in $A$.
+A number $C\ge0$ is a \emph{left decomposition constant} for $(S,x)$ if every $y\in A$ can be
+written as
+\[
+  y \;=\; s+\sum_{i\in I}a_ix_i \qquad\text{with } s\in S,\ a_i\in A,\ \sum_{i\in I}\|a_i\|\le C\|y\| .
+\]
+\end{definition}
+
+No bound is imposed on $s$.
+The existence of some decomposition $y=s+\sum_ia_ix_i$ for every $y$ says exactly that
+$A=S+\sum_iAx_i$; if $S$ is finite-dimensional this means that the left ideal $\sum_iAx_i$
+has finite codimension in $A$.
+
+\begin{lemma}[Riesz's lemma, read backwards]\label{lem:riesz}
+Let $F$ be a closed subspace of a normed space $E$ and let $\theta<1$.
+If for every $y\in E$ there is $f\in F$ with $\|y-f\|\le\theta\|y\|$, then $F=E$.
+\end{lemma}
+
+\begin{proof}
+Suppose $F\ne E$ and choose $r$ with $\max(\theta,0)<r<1$.
+By Riesz's lemma there is $y_0\notin F$ with $\|y_0-f\|\ge r\|y_0\|$ for all $f\in F$.
+Then $y_0\ne0$, and the hypothesis gives $f\in F$ with
+$r\|y_0\|\le\|y_0-f\|\le\theta\|y_0\|$, so $r\le\theta$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Existence of a decomposition constant]\label{lem:open}
+Let $A$ be a Banach algebra, $S\subseteq A$ a finite-dimensional subspace and
+$x=(x_i)_{i\in I}$ a finite family with $A=S+\sum_{i\in I}Ax_i$.
+Then $(S,x)$ has a left decomposition constant.
+\end{lemma}
+
+\begin{proof}
+The space $S\times A^I$ with the norm $\max(\|s\|,\max_i\|a_i\|)$ is a Banach space, because
+$S$ is finite-dimensional and hence complete.
+The map $T\colon S\times A^I\to A$, $T(s,a)=s+\sum_ia_ix_i$, is linear, bounded and, by
+hypothesis, surjective.
+By the open mapping theorem there is $C_0>0$ such that every $y\in A$ has a preimage $(s,a)$
+with $\|(s,a)\|\le C_0\|y\|$.
+Then $\sum_i\|a_i\|\le|I|\,C_0\|y\|$, so $C=|I|\,C_0$ is a left decomposition constant.
+\end{proof}
+
+\begin{theorem}[Norm-controlled core]\label{thm:core}
+Let $A$ be a unital normed algebra, $S\subseteq A$ a finite-dimensional subspace, and
+$x=(x_i)_{i\in I}$ a finite family with $m=|I|$ members, and let $C$ be a left decomposition
+constant for $(S,x)$.
+If
+\[
+  C^k\mu_k(x)<1\qquad\text{for some }k\ge0,
+\]
+then
+\[
+  A\;=\;\sum_{|w|<k}S\,x_w ,
+  \qquad\text{and hence}\qquad
+  \dim A\;\le\;\dim S\cdot\bigl(1+m+\dots+m^{k-1}\bigr).
+\]
+\end{theorem}
+
+Completeness of $A$ is not used here; it enters only through Lemma~\ref{lem:open}.
+
+\begin{proof}
+\emph{Step 1.} We show by induction on $k$ that every $y\in A$ can be written as
+\begin{equation}\label{eq:iterate}
+  y\;=\;\sum_{|w|<k}s_wx_w+\sum_{|w|=k}a_wx_w,
+  \qquad s_w\in S,\quad a_w\in A,\quad \sum_{|w|=k}\|a_w\|\le C^k\|y\| .
+\end{equation}
+For $k=0$ take $a_\emptyset=y$.
+Assume \eqref{eq:iterate} for $k$.
+Apply Definition~\ref{def:constant} to each coefficient $a_w$ with $|w|=k$:
+$a_w=s'_w+\sum_ia_{w,i}x_i$ with $s'_w\in S$ and $\sum_i\|a_{w,i}\|\le C\|a_w\|$.
+Then
+\[
+  a_wx_w\;=\;s'_wx_w+\sum_{i\in I}a_{w,i}\,x_ix_w\;=\;s'_wx_w+\sum_{i\in I}a_{w,i}\,x_{iw} .
+\]
+Every word of length $k+1$ is $iw$ for exactly one pair $(i,w)$ with $|w|=k$, so substituting
+into \eqref{eq:iterate} gives a representation of the same form for $k+1$, with the new
+coefficients of length $k+1$ satisfying
+$\sum_{i,w}\|a_{w,i}\|\le C\sum_{|w|=k}\|a_w\|\le C^{k+1}\|y\|$.
+
+\emph{Step 2.} Put $F_k=\sum_{|w|<k}Sx_w$.
+It is a sum of $1+m+\dots+m^{k-1}$ subspaces, each the image of $S$ under a linear map, so
+$\dim F_k\le\dim S\cdot(1+m+\dots+m^{k-1})$; being finite-dimensional, $F_k$ is closed.
+By \eqref{eq:iterate}, for every $y\in A$ there is $f\in F_k$ with
+\[
+  \|y-f\|\;=\;\Bigl\|\sum_{|w|=k}a_wx_w\Bigr\|\;\le\;\sum_{|w|=k}\|a_w\|\,\|x_w\|
+  \;\le\;C^k\mu_k(x)\,\|y\| .
+\]
+Since $C^k\mu_k(x)<1$, Lemma~\ref{lem:riesz} gives $F_k=A$.
+\end{proof}
+
+\begin{corollary}[Spectral gap]\label{cor:gap}
+Let $A$ be a Banach algebra, $S\subseteq A$ a finite-dimensional subspace and $x$ a finite
+family with $A=S+\sum_iAx_i$, and let $C>0$ be a left decomposition constant for $(S,x)$.
+If $A$ is infinite-dimensional, then
+\[
+  \mu_k(x)\;\ge\;C^{-k}\quad\text{for all }k\ge0,
+  \qquad\text{so}\qquad \rho(x)\;\ge\;\frac1C\;>\;0 .
+\]
+Equivalently: if $\rho(x)<1/C$, then $A$ is finite-dimensional.
+\end{corollary}
+
+\begin{proof}
+If $\mu_k(x)<C^{-k}$ for some $k$, Theorem~\ref{thm:core} shows that $A$ is finite-dimensional.
+If $\rho(x)<1/C$ then $\mu_k(x)^{1/k}<1/C$ for some $k\ge1$.
+\end{proof}
+
+\begin{remark}[The bound must depend on $C$, and it is sharp]\label{rem:sharp}
+Let $A=\ell^1(\Z_{\ge0})$ with convolution, and let $z$ be the generator.
+Then $A=\C1+Az$, the decomposition $y=y_0+(S^*y)z$ with the backward shift $S^*$ shows that
+$C=1$ is a left decomposition constant for $(\C1,z)$, and $\mu_k(z)=\|z^k\|=1=C^{-k}$:
+the inequality of Corollary~\ref{cor:gap} is an equality.
+Replacing $z$ by $tz$ with $0<t<1$ does not change the ideal $Az$, multiplies $\rho$ by $t$ and
+replaces $C$ by $C/t$.
+So no statement of the form ``$\rho(x)<\theta$ forces finite dimension'' can hold with a
+threshold $\theta$ that is independent of the generators.
+\end{remark}
+
+\begin{corollary}[Generators in the radical]\label{cor:radical}
+In the situation of Corollary~\ref{cor:gap} assume moreover that $x_i\in\rad A$ for all $i$.
+Then the following are equivalent:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $A$ is finite-dimensional;
+  \item $x_w=0$ for all sufficiently long words $w$;
+  \item $\rho(x)=0$;
+  \item $\rho(x)<1/C$.
+\end{enumerate}
+In particular $\rho(x)\in\{0\}\cup[1/C,\infty)$.
+\end{corollary}
+
+\begin{proof}
+(a)$\Rightarrow$(b): the Jacobson radical of a finite-dimensional algebra is nilpotent, say
+$(\rad A)^N=0$, so $x_w=0$ whenever $|w|\ge N$.
+(b)$\Rightarrow$(c)$\Rightarrow$(d) are trivial, and (d)$\Rightarrow$(a) is
+Corollary~\ref{cor:gap}.
+\end{proof}
+
+\begin{corollary}[Principal case]\label{cor:principal}
+Let $A$ be a Banach algebra and $x\in A$ such that the left ideal $Ax$ has finite codimension.
+If $x$ is quasinilpotent, then $A$ is finite-dimensional.
+In particular, a Banach algebra whose Jacobson radical has finite codimension and is a principal
+left ideal is finite-dimensional.
+\end{corollary}
+
+\begin{proof}
+With one generator the words of length $k$ reduce to $x^k$, so $\rho(x)=r(x)=0$ and
+Corollary~\ref{cor:gap} applies.
+For the last sentence recall that every element of the Jacobson radical of a Banach algebra is
+quasinilpotent.
+\end{proof}
+
+\begin{remark}\label{rem:fredholm}
+The principal case also follows from semi-Fredholm theory: right multiplication
+$R_x\colon a\mapsto ax$ is a bounded operator on $A$ with closed range of finite codimension,
+and $r(R_x)\le r(x)=0$; by the punctured neighbourhood theorem~\cite{Kato} its index equals that
+of $\lambda-R_x$ for small $\lambda\ne0$, namely $0$, so $R_x$ would be a quasinilpotent
+Fredholm operator, which is impossible on an infinite-dimensional space.
+For two or more generators no single operator carries the information, and the joint spectral
+radius takes its place.
+\end{remark}
+
+\begin{corollary}[Commuting generators]\label{cor:commuting}
+Let $A$ be a Banach algebra and $x=(x_1,\dots,x_m)$ a family of pairwise commuting
+quasinilpotent elements such that $Ax_1+\dots+Ax_m$ has finite codimension.
+Then $A$ is finite-dimensional.
+\end{corollary}
+
+\begin{proof}
+We show $\rho(x)=0$. Let $K=\max(1,\max_i\|x_i\|)$ and $0<\varepsilon\le1$, and choose $N$ with
+$\|x_i^n\|\le\varepsilon^n$ for all $i$ and all $n\ge N$.
+Let $k\ge mN$. Since the $x_i$ commute, every word of length $k$ equals
+$x_1^{\alpha_1}\cdots x_m^{\alpha_m}$ with $\alpha_1+\dots+\alpha_m=k$, and some
+$\alpha_i\ge k/m\ge N$. Hence
+\[
+  \|x_w\|\;\le\;\|x_i^{\alpha_i}\|\prod_{j\ne i}\|x_j\|^{\alpha_j}
+  \;\le\;\varepsilon^{k/m}K^k ,
+\]
+so $\mu_k(x)^{1/k}\le\varepsilon^{1/m}K$ for all $k\ge mN$. As $\varepsilon$ was arbitrary,
+$\rho(x)=0$.
+\end{proof}
+
+\begin{remark}[A question of Peters and Wogen]\label{rem:pw}
+Peters and Wogen~\cite[pp.~411--412]{PW99} asked whether a commutative radical Banach algebra
+$R$ that is finitely generated as an ideal of its unitization $R^\sharp=\C1\oplus R$ must be
+finite-dimensional. It must.
+If $R=R^\sharp x_1+\dots+R^\sharp x_m$, then $x_1,\dots,x_m$ are pairwise commuting
+quasinilpotent elements of the Banach algebra $R^\sharp$ that generate the left ideal $R$, which
+has codimension one; so $R^\sharp$, and with it $R$, is finite-dimensional by
+Corollary~\ref{cor:commuting}.
+The answer was already implied by the theorem of Ferreira and Tomassini~\cite{FT78} applied to
+the local algebra $R^\sharp$ (compare~\cite[Example~3.4]{DZ12}); we record it because the question
+appears in print as open.
+Peters and Wogen also prove the case $m=1$ with $x_1$ central~\cite[Proposition~2.2]{PW99}, a
+special case of Corollary~\ref{cor:principal}.
+\end{remark}
+
+\begin{remark}\label{rem:right}
+All statements have right-handed versions, obtained by applying them to the opposite algebra.
+\end{remark}
+
+\section{The Dales--\.Zelazko conjecture for semilocal algebras}\label{sec:semilocal}
+
+We call a Banach algebra $A$ \emph{semilocal} if $A/\rad A$ is finite-dimensional, and
+\emph{local} if it has a unique maximal left ideal; a local complex Banach algebra satisfies
+$A/\rad A\cong\C$ by the Gelfand--Mazur theorem, so it is semilocal.
+
+The following is a special case of Lemma~2.9 of Dales and \.Zelazko~\cite{DZ12}, which treats a
+two-sided ideal of finite codimension all of whose maximal left over-ideals are finitely generated.
+We include the short module-theoretic proof for completeness.
+
+\begin{proposition}[{\cite[Lemma~2.9]{DZ12}}]\label{prop:radfg}
+Let $A$ be a unital ring such that $A/\rad A$ is a semisimple Artinian ring and every maximal
+left ideal of $A$ is finitely generated. Then $\rad A$ is a finitely generated left ideal.
+\end{proposition}
+
+\begin{proof}
+As a left $A$-module, $A/\rad A$ is a finite direct sum $L_1\oplus\dots\oplus L_n$ of simple
+modules. Each $L_j$ is isomorphic to $A/M_j$ for a maximal left ideal $M_j$ of $A$, which is
+finitely generated by hypothesis; so each $L_j$, and therefore $A/\rad A$, is a finitely
+presented left $A$-module.
+
+It remains to recall why the kernel $K$ of a surjection $\varphi\colon G\to P$ from a finitely
+generated module $G$ onto a finitely presented module $P$ is finitely generated.
+Let $\pi\colon A^b\to P$ be a surjection with finitely generated kernel $K'$, and choose
+$\alpha\colon A^b\to G$ with $\varphi\alpha=\pi$.
+Let $g_1,\dots,g_c$ generate $G$, pick $r_j\in A^b$ with $\pi(r_j)=\varphi(g_j)$, and put
+$k_j=g_j-\alpha(r_j)\in K$.
+If $k=\sum_jc_jg_j\in K$, then $k=\alpha(\sum_jc_jr_j)+\sum_jc_jk_j$, and
+$\pi(\sum_jc_jr_j)=\varphi(k-\sum_jc_jk_j)=0$, so $\sum_jc_jr_j\in K'$.
+Hence $K=\alpha(K')+\sum_jAk_j$ is finitely generated.
+Applying this to the quotient map $A\to A/\rad A$ gives the claim.
+\end{proof}
+
+\begin{theorem}[Semilocal Dales--\.Zelazko]\label{thm:semilocal}
+Let $A$ be a semilocal Banach algebra in which every maximal left ideal is finitely generated.
+Then $\rad A=Ax_1+\dots+Ax_m$ for some $x_1,\dots,x_m\in\rad A$, and the following are
+equivalent:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $A$ is finite-dimensional;
+  \item $\rad A$ is nilpotent;
+  \item $\rad A$ is finitely quasinilpotent;
+  \item $\rho(x_1,\dots,x_m)=0$ for one (equivalently, for every) finite family generating
+        $\rad A$ as a left ideal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A finite-dimensional algebra with zero Jacobson radical is semisimple Artinian, so
+Proposition~\ref{prop:radfg} applies to $A$ and $\rad A$ is finitely generated; it has finite
+codimension by assumption.
+(a)$\Rightarrow$(b) is classical, (b)$\Rightarrow$(c)$\Rightarrow$(d) are trivial, and
+(d)$\Rightarrow$(a) is Corollary~\ref{cor:gap} together with Lemma~\ref{lem:open}.
+\end{proof}
+
+\begin{corollary}\label{cor:dzcases}
+Let $A$ be a semilocal Banach algebra in which every maximal left ideal is finitely generated.
+If $\rad A$ is a principal left ideal, or is generated as a left ideal by finitely many pairwise
+commuting elements, or is finitely quasinilpotent, then $A$ is finite-dimensional.
+\end{corollary}
+
+\begin{corollary}[What every semilocal counterexample must look like]\label{cor:necessary}
+Let $A$ be an infinite-dimensional semilocal Banach algebra in which every maximal left ideal is
+finitely generated. Then $\rad A$ is not finitely quasinilpotent: every finite family generating
+$\rad A$ as a left ideal has at least two members, they do not all commute, and their joint
+spectral radius is at least $1/C>0$, where $C$ is any left decomposition constant.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:semilocal} and Corollaries~\ref{cor:gap}, \ref{cor:principal}
+and~\ref{cor:commuting}; the generators lie in $\rad A$ and are therefore quasinilpotent.
+\end{proof}
