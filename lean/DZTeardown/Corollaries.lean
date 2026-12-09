@@ -1,6 +1,7 @@
 /-
-Copyright (c) 2026 Alexander S. Donahue. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Alexander Stephen Donahue.
+Released under the MIT License or the Apache License 2.0, at your option, as described in the files
+LICENSE-MIT and LICENSE.
 -/
 import DZTeardown.Dichotomy
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
@@ -29,8 +30,8 @@ Main results:
 * `finiteDimensional_of_fg_of_finitelyQuasinilpotent`: the same for a finitely generated,
   finitely quasinilpotent left ideal of finite codimension.
 * `dalesZelazko_of_finitelyQuasinilpotent`: the conclusion of the Dales–Żelazko conjecture holds
-  for every complex Banach algebra with a finitely quasinilpotent maximal left ideal of finite
-  codimension.
+  for every complex Banach algebra whose maximal left ideals are finitely generated and one of
+  which has finite codimension and is finitely quasinilpotent.
 * `finiteDimensional_of_span_singleton_of_spectralRadius_eq_zero`: the principal case with the
   hypothesis "spectral radius zero" (through Gelfand's formula).
 * `jointlyQuasinilpotent_of_commute`, `finiteDimensional_of_commute`: finitely many pairwise

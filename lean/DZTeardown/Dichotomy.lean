@@ -1,6 +1,7 @@
 /-
-Copyright (c) 2026 Alexander S. Donahue. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Alexander Stephen Donahue.
+Released under the MIT License or the Apache License 2.0, at your option, as described in the files
+LICENSE-MIT and LICENSE.
 -/
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Banach
@@ -21,8 +22,8 @@ The main results of this file:
   finite-dimensional, with `dim A ≤ dim S * (1 + m + ⋯ + m ^ (k - 1))`.
 * `DZTeardown.exists_pos_forall_exists_wordProduct_le_norm`: consequently, if `A` is
   infinite-dimensional, then there is `c > 0` such that for every `k` some product of `k`
-  generators has norm at least `c ^ k`. In other words the joint spectral radius of every finite
-  generating family of a left ideal of finite codimension is at least `c > 0`.
+  generators has norm at least `c ^ k`. In other words, if `A` is infinite-dimensional, the joint
+  spectral radius of the family `x` is at least `c > 0`, where `c` depends on `x`.
 * `DZTeardown.finiteDimensional_of_principal`: with a single generator `x`, if for every `ε > 0`
   some power satisfies `‖x ^ k‖ < ε ^ k` (`x` is quasinilpotent), then `A` is finite-dimensional.
 

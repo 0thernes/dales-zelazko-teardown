@@ -1,6 +1,7 @@
 /-
-Copyright (c) 2026 Alexander S. Donahue. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Alexander Stephen Donahue.
+Released under the MIT License or the Apache License 2.0, at your option, as described in the files
+LICENSE-MIT and LICENSE.
 -/
 import DZTeardown.Dichotomy
 import Upstream.DalesZelazkoDisproof
