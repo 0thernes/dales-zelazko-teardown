@@ -8,11 +8,13 @@
 # Step 2 asks Lake for one library at a time. Each library's modules form a chain, so Lake starts one Lean process
 # at a time; `lake build OMAStatements Upstream` in one call compiled two modules at once (docs/run-log.md).
 #   0. UTC start time; `lean --version` and `lake --version`, run inside lean/ so that elan uses lean/lean-toolchain
-#   1. SHA-256 of the two verbatim upstream Lean files against their entries in evidence/upstream.sha256
+#   1. SHA-256 of the two verbatim upstream Lean files against their entries in evidence/upstream.sha256;
+#      then a check that the prebuilt Mathlib is present (without it Lake would compile Mathlib, many modules at once)
 #   2. lake build OMAStatements, then lake build Upstream    (inside lean/)
 #   3. lake env lean Audit/Replay.lean                       (three guards, then #print axioms)
 #   4. lake env leanchecker Upstream.DalesZelazkoDisproof    (replays the compiled module through the kernel)
-# tests/test_replay.sh checks this order and that a changed upstream file stops the script before any build.
+# tests/test_replay.sh checks this order, and that a changed upstream file, a missing hash list or a missing prebuilt
+# Mathlib stops the script before any build.
 # Afterwards, scripts/check_axioms.sh checks the axiom reports in the log.
 # This script never runs the upstream shell scripts (upstream/pr/tools_check.sh).
 set -u
@@ -26,6 +28,17 @@ UPSTREAM_FILES=(
   "lean/OMAStatements/S_dales_zelazko_conjecture.lean"
 )
 FAILED=()
+
+MATHLIB_OLEAN="${MATHLIB_OLEAN:-lean/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean}"
+# The files whose uncommitted changes the log reports. They are read before the log is emptied: the log is itself a
+# tracked file, so a test of the whole tree after that point would always find a change.
+CODE_PATHS=(scripts lean tests experiments requirements.txt justfile)
+code_state=""
+if command -v git >/dev/null 2>&1 && git rev-parse --verify -q HEAD >/dev/null 2>&1; then
+  changed="$(git diff --name-only HEAD -- "${CODE_PATHS[@]}" 2>/dev/null | tr '\n' ' ')"
+  if [ -n "$changed" ]; then code_state=" (uncommitted changes in: ${changed% })"
+  else code_state=" (no uncommitted changes in ${CODE_PATHS[*]})"; fi
+fi
 
 mkdir -p evidence || exit 2
 : > "$LOG" || { echo "replay: cannot write $LOG" >&2; exit 2; }
@@ -74,7 +87,8 @@ other_lean_running() {
   if command -v pgrep >/dev/null 2>&1; then
     pgrep -x lean >/dev/null 2>&1
   elif command -v tasklist.exe >/dev/null 2>&1; then
-    tasklist.exe //FI "IMAGENAME eq lean.exe" 2>/dev/null | grep -qi '^lean\.exe'
+    # No filter argument: `//FI` depends on MSYS path conversion, which users can switch off.
+    tasklist.exe 2>/dev/null | grep -qi '^lean\.exe '
   else
     return 1
   fi
@@ -85,8 +99,7 @@ log "dales-zelazko-teardown: kernel replay of the upstream disproof"
 log "start $(utc)"
 log "host $(uname -srm 2>/dev/null || echo unknown)"
 if command -v git >/dev/null 2>&1 && git rev-parse --verify -q HEAD >/dev/null 2>&1; then
-  if git diff --quiet HEAD -- 2>/dev/null; then dirty=""; else dirty=" (tracked files differ from this commit)"; fi
-  log "commit $(git rev-parse HEAD)$dirty"
+  log "commit $(git rev-parse HEAD)$code_state"
 else
   log "commit unknown (not a git checkout, or no commit yet)"
 fi
@@ -94,10 +107,14 @@ log "lean/lean-toolchain: $(cat lean/lean-toolchain 2>/dev/null || echo missing)
 log "sha256 lean/lake-manifest.json: $(sha256_of lean/lake-manifest.json)"
 log "sha256 scripts/replay.sh: $(sha256_of scripts/replay.sh)"
 log "sha256 lean/Audit/Replay.lean (the guards): $(if [ -f lean/Audit/Replay.lean ]; then sha256_of lean/Audit/Replay.lean; else echo missing; fi)"
+for f in lean/lakefile.toml lean/OMAStatements.lean lean/Upstream.lean; do
+  log "sha256 $f: $(if [ -f "$f" ]; then sha256_of "$f"; else echo missing; fi)"
+done
 
 if other_lean_running; then
   loud "WARNING: another lean process is already running. Two Lean processes that import Mathlib can exhaust"
-  loud "memory (see AGENTS.md, known traps). Wait for it to finish, or stop it, then run this script again."
+  loud "memory (see AGENTS.md, known traps). This run continues; if memory runs out, wait for the other process to"
+  loud "finish and run this script again. Lean processes inside WSL2 are not visible from Windows, nor the reverse."
 fi
 
 log ""
@@ -145,6 +162,16 @@ if [ "$hash_ok" -ne 1 ]; then
   FAILED+=("hash check")
   finish
 fi
+
+# The prebuilt Mathlib must be present: without it, `lake build` would compile Mathlib, and Lake compiles independent
+# modules in parallel, that is many Lean processes at once (AGENTS.md, known traps).
+if [ ! -f "$MATHLIB_OLEAN" ]; then
+  loud "replay: the prebuilt Mathlib is missing ($MATHLIB_OLEAN). Run: bash scripts/dev.sh setup lean"
+  loud "Without it Lake would compile Mathlib with many Lean processes at once. Stopping before any build."
+  FAILED+=("prebuilt Mathlib missing")
+  finish
+fi
+log "prebuilt Mathlib present: $MATHLIB_OLEAN"
 
 # ---------- steps 2 to 4: build, guards with axiom reports, kernel re-check ----------
 # Steps 3 and 4 need the compiled modules, so a failed build ends the run.

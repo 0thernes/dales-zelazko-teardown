@@ -6,6 +6,9 @@
 #   2. Negative test: a changed upstream Lean file stops the script with exit status 1 before any build.
 #   3. Negative test: an upstream file with no entry in evidence/upstream.sha256 stops it the same way.
 #   4. A failed build ends the run with exit status 1, before the guards and leanchecker run.
+#   5. Negative test: a missing evidence/upstream.sha256 stops it with exit status 1 before any build.
+#   6. Negative test: a missing prebuilt Mathlib stops it with exit status 1 before any build (Lake would otherwise
+#      compile Mathlib with many Lean processes at once).
 # Usage: bash tests/test_replay.sh [SCRIPT]    SCRIPT defaults to scripts/replay.sh; give a modified copy to check
 #        that these tests notice the change (scripts/mutation-tests.sh does). Exit status: 0 when every case behaves
 #        as expected, 1 otherwise.
@@ -41,6 +44,9 @@ copy_of() {
   cp lean/lean-toolchain lean/lake-manifest.json "$1/lean/" &&
   cp lean/Upstream/DalesZelazkoDisproof.lean "$1/lean/Upstream/" &&
   cp lean/OMAStatements/S_dales_zelazko_conjecture.lean "$1/lean/OMAStatements/" || exit 2
+  # An empty stand-in for the prebuilt Mathlib, whose presence replay.sh checks before the builds.
+  mkdir -p "$1/lean/.lake/packages/mathlib/.lake/build/lib/lean" &&
+  : > "$1/lean/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean" || exit 2
 }
 
 # replay DIR [CALL]: run the copied script with the fakes first on PATH; the fake lake exits 1 on the Lake call CALL.
@@ -114,6 +120,28 @@ else
   echo "--- last lines of output"; tail -n 8 "$D/out.txt"
 fi
 
-if [ "$FAILS" -eq 0 ]; then echo "test_replay: PASS (4 of 4 cases)"; exit 0; fi
-echo "test_replay: FAIL ($FAILS of 4 cases)"
+# ---------- case 5: the hash list is missing ----------
+D="$TMP/case5"; copy_of "$D"; rm -f "$D/evidence/upstream.sha256"; replay "$D"
+got="$(work_calls "$D")"
+if [ "$RC" -eq 1 ] && [ -z "$got" ] && grep -q 'HASH FAIL: evidence/upstream.sha256 is missing' "$D/out.txt"; then
+  ok "case 5: a missing hash list stops the run before any build (exit 1, HASH FAIL)"
+else
+  bad "case 5: exit $RC; expected exit 1, a HASH FAIL line and no Lake build or env call"
+  echo "--- Lake calls"; printf '%s\n' "${got:-(none)}"
+  echo "--- last lines of output"; tail -n 8 "$D/out.txt"
+fi
+
+# ---------- case 6: the prebuilt Mathlib is missing ----------
+D="$TMP/case6"; copy_of "$D"; rm -f "$D/lean/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean"; replay "$D"
+got="$(work_calls "$D")"
+if [ "$RC" -eq 1 ] && [ -z "$got" ] && grep -q 'the prebuilt Mathlib is missing' "$D/out.txt"; then
+  ok "case 6: a missing prebuilt Mathlib stops the run before any build (exit 1)"
+else
+  bad "case 6: exit $RC; expected exit 1, the missing-Mathlib message and no Lake build or env call"
+  echo "--- Lake calls"; printf '%s\n' "${got:-(none)}"
+  echo "--- last lines of output"; tail -n 8 "$D/out.txt"
+fi
+
+if [ "$FAILS" -eq 0 ]; then echo "test_replay: PASS (6 of 6 cases)"; exit 0; fi
+echo "test_replay: FAIL ($FAILS of 6 cases)"
 exit 1

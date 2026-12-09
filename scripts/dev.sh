@@ -4,7 +4,8 @@
 #   detect | setup [lean|python|latex] | build | test | axioms | experiments | script-tests | mutation-tests
 #   python-info | lint | bench | paper | reproduce | llms | clean | release X.Y.Z
 # PYTHON chooses the Python interpreter (otherwise one that already has the pinned numpy is preferred); AXIOMS_LOG
-# moves the log of `axioms` away from evidence/axioms.log. Stack: lean (lean/), python (experiments/), latex (paper/).
+# moves the log of `axioms` away from evidence/axioms.log; MATHLIB_OLEAN names the file whose presence shows that the
+# prebuilt Mathlib is there (the tests point it at a stand-in). Stack: lean (lean/), python (experiments/), latex (paper/).
 # Lean steps run strictly one at a time: never two Lean processes that import Mathlib at once (AGENTS.md, known traps).
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
@@ -25,6 +26,19 @@ in_lean() { note "\$ (cd lean && $*)"; ( cd lean && "$@" ) || { note "failed ($?
 # or one call with several targets, let Lake compile independent modules in parallel (docs/run-log.md, 2026-12-09), and
 # two Lean processes that import Mathlib can exhaust memory. tests/test_dev_lake_order.sh checks the calls.
 LEAN_TARGETS=(OMAStatements Upstream DZTeardown.Dichotomy DZTeardown.Corollaries DZTeardown.Counterexample DZTeardown.CounterexampleExtras DZTeardown)
+# The modules of our own library that hold declarations; `just axioms` runs leanchecker on each, one at a time.
+OUR_MODULES=(DZTeardown.Dichotomy DZTeardown.Corollaries DZTeardown.Counterexample DZTeardown.CounterexampleExtras)
+MATHLIB_OLEAN="${MATHLIB_OLEAN:-lean/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean}"
+
+# The prebuilt Mathlib must be present before any build: without it, `lake build` would compile Mathlib, and Lake
+# compiles independent modules in parallel, that is many Lean processes at once (AGENTS.md, known traps).
+mathlib_ready() {
+  [ -f "$MATHLIB_OLEAN" ] && return 0
+  note "the prebuilt Mathlib is missing ($MATHLIB_OLEAN): run bash scripts/dev.sh setup lean first."
+  note "Without it Lake would compile Mathlib with many Lean processes at once; nothing was built."
+  STATUS=1
+  return 1
+}
 
 # The numpy version pinned in requirements.txt (empty if none).
 pinned_numpy() { sed -n 's/^numpy==\([^ ;#]*\).*/\1/p' requirements.txt 2>/dev/null | head -n 1; }
@@ -84,7 +98,15 @@ setup_python() {
     note "$PY already has numpy $have, as pinned in requirements.txt: nothing to install"
     return
   fi
-  if [ -f requirements.txt ]; then run "$PY" -m pip install -r requirements.txt; fi
+  [ -f requirements.txt ] || return
+  note "\$ $PY -m pip install -r requirements.txt"
+  "$PY" -m pip install -r requirements.txt && return
+  note "failed: $PY -m pip install -r requirements.txt"
+  note "If pip refuses because the Python is externally managed (PEP 668, Debian and Ubuntu), use a virtual environment:"
+  note "  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   (Debian and Ubuntu need python3-venv)"
+  note "  then run with PYTHON=.venv/bin/python, for example: PYTHON=.venv/bin/python bash scripts/dev.sh test"
+  note "numpy 2.0.2 publishes wheels for Python 3.9 to 3.12 only; with a newer Python, pip tries to build it from source."
+  STATUS=1
 }
 setup_latex() {
   if has tectonic; then note "tectonic found: $(tectonic --version 2>/dev/null | head -n 1)"
@@ -94,6 +116,7 @@ setup_latex() {
 # ---------- build and checks ----------
 build_lean() {
   has lake || { note "lake not found: run just setup"; STATUS=1; return; }
+  mathlib_ready || return
   local t
   for t in "${LEAN_TARGETS[@]}"; do
     note "\$ (cd lean && lake build $t)"
@@ -101,7 +124,7 @@ build_lean() {
   done
 }
 
-# The Python falsification tests; the output also goes to evidence/experiments.log.
+# The Python numerical consistency checks; the output also goes to evidence/experiments.log.
 experiments() {
   if ! compgen -G 'experiments/test_*.py' >/dev/null 2>&1; then skip python "no experiments/test_*.py"; return; fi
   pick_python || { note "no working Python 3 found"; STATUS=1; return; }
@@ -149,13 +172,16 @@ test_all() {
 # check them. The log goes to evidence/axioms.log, or to AXIOMS_LOG if that is set.
 axioms() {
   has lake || { note "lake not found: run just setup"; STATUS=1; return; }
+  mathlib_ready || return
   local log="${AXIOMS_LOG:-evidence/axioms.log}" rc
   mkdir -p "$(dirname "$log")"
   printf 'start %s\n' "$(utc)" | tee "$log"
-  # The exact sources this log is about.
-  ( cd lean && sha256sum DZTeardown.lean DZTeardown/*.lean Audit/Axioms.lean Audit/AxiomsExtras.lean ) 2>&1 | tee -a "$log"
+  # The exact sources this log is about, and the Lake configuration that builds them.
+  ( cd lean && sha256sum DZTeardown.lean DZTeardown/*.lean Audit/Axioms.lean Audit/AxiomsExtras.lean lakefile.toml \
+      lake-manifest.json ) 2>&1 | tee -a "$log"
   # One target at a time, in dependency order (LEAN_TARGETS), so that Lake runs one Lean process at a time.
-  note "\$ (cd lean && lake build each of ${LEAN_TARGETS[*]}; then lake env lean Audit/Axioms.lean and Audit/AxiomsExtras.lean)"
+  note "\$ (cd lean && lake build each of ${LEAN_TARGETS[*]}; lake env lean Audit/Axioms.lean and Audit/AxiomsExtras.lean;
+        lake env leanchecker on each of ${OUR_MODULES[*]})"
   (
     cd lean || exit 1
     for t in "${LEAN_TARGETS[@]}"; do
@@ -165,7 +191,14 @@ axioms() {
     echo "== lake env lean Audit/Axioms.lean =="
     lake env lean Audit/Axioms.lean || exit $?
     echo "== lake env lean Audit/AxiomsExtras.lean =="
-    lake env lean Audit/AxiomsExtras.lean
+    lake env lean Audit/AxiomsExtras.lean || exit $?
+    # leanchecker replays the declarations of each of our modules through the kernel once more, one module at a time.
+    for m in "${OUR_MODULES[@]}"; do
+      echo "== lake env leanchecker $m =="
+      t0=$SECONDS
+      lake env leanchecker "$m" || exit $?
+      echo "leanchecker $m: exit=0 seconds=$((SECONDS - t0))"
+    done
   ) 2>&1 | tee -a "$log"
   rc=${PIPESTATUS[0]}
   printf 'exit=%s\nend %s\n' "$rc" "$(utc)" | tee -a "$log"
@@ -187,7 +220,8 @@ lint() {
 
 bench() {
   note "no benchmarks apply: the project states no speed, memory or efficiency claim (repo.yaml: perf false, B26 n/a)."
-  note "The durations that scripts/replay.sh writes to evidence/replay.log are information, not benchmarks."
+  note "The durations in the logs and the memory, disk and time figures in README.md are observations of logged runs on"
+  note "one machine, stated as resource needs, not benchmarks."
 }
 
 # The paper, built with tectonic into paper/build/; the output also goes to evidence/paper-build.log, with the
@@ -245,10 +279,14 @@ release() {
   fi
   if [ -f codemeta.json ]; then sed -i.bak -E "s/^(  \"version\": )\"[^\"]*\"/\1\"$v\"/" codemeta.json && rm -f codemeta.json.bak; fi
   for f in VERSION CITATION.cff codemeta.json CHANGELOG.md; do [ -f "$f" ] && git add -- "$f"; done
-  git commit -m "Release v$v" || true
-  git tag -a "v$v" -m "v$v"   # plain annotated tag: this script never asks for a signature
+  # Commit only when something changed, and stop on any failure: a failed commit must not lead to a tag on the
+  # previous commit, and a failed push must not end with exit status 0.
+  if ! git diff --cached --quiet; then
+    git commit -m "Release v$v" || { note "commit failed: nothing was tagged or pushed"; exit 1; }
+  fi
+  git tag -a "v$v" -m "v$v" || { note "tag v$v failed: nothing was pushed"; exit 1; }   # plain annotated tag, never signed
   if git remote get-url origin >/dev/null 2>&1; then
-    git push origin HEAD:main --follow-tags
+    git push origin HEAD:main --follow-tags || { note "push failed: the commit and tag v$v exist only locally"; exit 1; }
   else
     note "no remote named origin: the commit and tag v$v exist only locally; nothing was pushed"
   fi
