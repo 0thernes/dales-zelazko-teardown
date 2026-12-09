@@ -18,7 +18,7 @@ authors:
     alias: "0thernes"
     orcid: "https://orcid.org/0009-0006-8168-9648"
     affiliation: "Independent Researcher"
-version: "0.1.0"
+version: "0.1.1"
 license:
   - MIT
   - Apache-2.0
