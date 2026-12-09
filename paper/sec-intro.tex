@@ -6,7 +6,7 @@ maximal left ideal is finitely generated, in the purely algebraic sense, is fini
 survey~\cite{Zel12}.
 The conjecture extends the theorem of Sinclair and Tullo that Noetherian Banach algebras are
 finite-dimensional~\cite{SinclairTullo74} and the commutative case due to Ferreira and
-Tomassini~\cite{FT78}.
+Tomassini~\cite[Corollary~1.7]{FT78}.
 It was proved for the algebras $\mathcal B(E)$ of bounded operators on many Banach
 spaces~\cite{DKKKL13,White18}, for C*-algebras~\cite{BK14}, and for group, measure, semigroup and
 many Beurling algebras~\cite{White17,White23}; no counterexample was known~\cite{White23}.
@@ -28,7 +28,7 @@ The conjecture, as formalized, is therefore false, and no proof of it can exist.
 We also audited the informal preprint with twenty independent reviewers.
 Nothing they found affects the main theorem, but one corollary has an invalid proof, the paper
 claims far more machine-checking than its Lean file contains, its account of who replayed the
-proof and of a ``second independent formalization'' does not match the public record, and one
+proof and of a ``second independent 50-module Lean~4 formalization'' does not match the public record, and one
 reference does not exist (Section~\ref{sec:verification}, Table~\ref{tab:errata}).
 
 \subsection*{What we prove}
@@ -87,10 +87,11 @@ Reading the preprint's proof more closely, the augmentation ideal is even unifor
 nil (Remark~\ref{rem:uniform}, not machine-checked), so uniform topological nilness does not imply
 finite quasinilpotence either.
 Theorem~B also answers a question of Peters and Wogen~\cite{PW99} on commutative radical
-algebras, an answer already implicit in~\cite{FT78} (Remark~\ref{rem:pw}).
+algebras, an answer already implicit in~\cite[Theorem~1.4]{FT78} (Remark~\ref{rem:pw}).
 
 \subsection*{What is machine-checked}
-Statements marked \textsc{Lean} have kernel-checked proofs in the accompanying repository, built
-on the verbatim upstream file and on Mathlib; Section~\ref{sec:formal} lists the declarations.
+Statements marked \textsc{Lean}, and the statements listed in Table~\ref{tab:lean} to the extent
+stated there, have kernel-checked proofs in the accompanying repository, built on the verbatim
+upstream file and on Mathlib; Section~\ref{sec:formal} lists the declarations.
 Everything else is a paper proof.
 None of this work has been refereed.

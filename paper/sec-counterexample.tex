@@ -33,8 +33,8 @@ The Lean file chooses the stage parameters of this datum by a rule weaker than t
 the preprint (finding C01 of our audit, Section~\ref{sec:verification}); the construction works
 for any admissible parameters, but $W(\mathtt{dzData})$ below always means the algebra of the Lean
 file, which is not provably the algebra with the preprint's constants.
-All statements below except Theorem~\ref{thm:formal} and Remark~\ref{rem:uniform} hold for every
-graded Hilbert datum.
+All statements below except Theorem~\ref{thm:formal}, Remark~\ref{rem:uniform} and those stated
+for \texttt{dzData} hold for every graded Hilbert datum.
 
 \subsection{The generators and their decomposition constant}
 
@@ -78,8 +78,8 @@ Proposition~\ref{prop:sqrt2}; apply Corollary~\ref{cor:gap}.
 \end{proof}
 
 \begin{proof}[Second proof, for $d=2$]
-Take $e_1,e_2$ to be the standard basis of $H_1=\C^2$, and for a word $w$ of length $n$ let
-$e_w\in V_n$ be the corresponding basis vector.
+Here $H_1=V_1=\C^2$. For a word $w=i_1\cdots i_n$ let $e_w=e_{i_1}\otimes\dots\otimes e_{i_n}$;
+these $2^n$ vectors form an orthonormal basis of $V_n$.
 The compatibility of the projections gives $x_w=P_ne_w$ (in degree $n$), so
 $\|x_w\|=e^{g(n)}\|P_ne_w\|_2\ge\|P_ne_w\|_2$.
 Now $\sum_{|w|=n}\|P_ne_w\|_2^2=\operatorname{tr}P_n=\dim H_n\ge1$, so some word has
@@ -102,34 +102,46 @@ Theorem~\ref{thm:formal}(a).
 Corollary~1.2 of~\cite{preprint} asserts $\rho(x_1,x_2)>0$ for the specific algebra, which is true by
 Theorem~\ref{thm:jsr}.
 Its printed proof, however, is not valid.
-It argues that if $\sup_{|w|=k}\|x_w\|<\theta^k$ for some $\theta<1$, then the map
+It argues that if $\sup_{|w|=k}\|x_w\|<\theta^k$ for some $\theta<1$, then the quotient map from
+the ``unweighted free $\ell^1$ algebra'' onto $J$ is a norm limit of finite-rank maps, hence
+compact, ``and surjective'', forcing $\dim J<\infty$.
+The preprint does not define that algebra. We read the map as
 \[
   \pi\colon\ell^1(\text{nonempty words})\longrightarrow J,\qquad
   (c_w)_w\longmapsto\sum_wc_wx_w ,
 \]
-is a norm limit of finite-rank maps, hence compact, ``and surjective'', forcing $\dim J<\infty$.
+with the norm of $W$ on $J$; finding M01 of our audit considers the other readings.
 Two things go wrong.
 
 \emph{(i) Surjectivity is not justified.}
-The identity $J=Wx_1+Wx_2$ produces coefficients in $W$, not scalar coefficients that are
-absolutely summable over words.
-Iterating it as in the proof of Theorem~\ref{thm:core} gives scalar coefficients $c_w$ with
-$\sum_{|w|=k}|c_w|\le C^{k}\|y\|$ only, which is summable against the weights $\|x_w\|$ when
-$\mu_k$ decays faster than $C^{-k}$, but is not summable in the unweighted space $\ell^1$.
+The only reason the printed proof gives for it is that every fiber $H_n$ is nonzero and spanned
+by the words of length $n$ in $x_1,x_2$.
+This puts every element of $J$ of finite degree in the range of $\pi$, so the range is dense; it
+does not show that the range is all of $J$.
+A natural repair would iterate the identity $J=Wx_1+Wx_2$, whose coefficients lie in $W$.
+Iterating the decomposition of Proposition~\ref{prop:sqrt2} as in Step~1 of the proof of
+Theorem~\ref{thm:core}, and using that its scalar part satisfies $|y_0|\le\|y\|$ (as $g(0)=0$),
+gives scalar coefficients $c_w$ with $\sum_{|w|=k}|c_w|\le C^k\|y\|$; this bound does not make
+$(c_w)$ summable over all words, so this route does not give surjectivity either.
 In fact the map is never onto: under the hypothesis it is compact, and by the open mapping
 theorem no compact operator maps onto an infinite-dimensional Banach space.
 
 \emph{(ii) The threshold cannot be $1$.}
 The compactness step uses only that $\mu_k\le\theta^k$ for some $\theta<1$ and all large $k$,
 that is, $\rho<1$.
-The family $(\tfrac12x_1,\tfrac12x_2)$ generates the same left ideal $J$, and since
-$\|x_w\|=e^{g(|w|)}\|P_{|w|}e_w\|_2\le e^{g(|w|)}$ with $g(n)/n\to0$, it satisfies
-$\rho(\tfrac12x_1,\tfrac12x_2)\le\tfrac12$.
+For $0<t<1/\mu_1(x_1,x_2)$ the family $(tx_1,tx_2)$ generates the same left ideal $J$, and since
+$\mu_k$ is submultiplicative, $\mu_k(tx_1,tx_2)\le(t\mu_1(x_1,x_2))^k<\theta^k$ for every $k\ge1$
+and every $\theta$ with $t\mu_1(x_1,x_2)<\theta<1$.
+This family therefore satisfies the hypothesis of the printed proof for every $k\ge1$, not only
+for large $k$.
 The printed argument, applied verbatim to this family, would prove $\dim J<\infty$, which is false.
 So the argument proves too much, and the surjectivity step must fail (compare
 Remark~\ref{rem:sharp}).
-The same computation gives $\rho(x_1,x_2)\le1$, so the parenthetical claims of the printed
-proof are consistent with Theorem~\ref{thm:jsr} only if read as $2^{-1/2}\le\rho\le1$.
+For $D=\mathtt{dzData}$, moreover, $\|x_w\|=e^{g(|w|)}\|P_{|w|}e_w\|_2\le e^{g(|w|)}$ and
+$g(n)/n\to0$ (upstream lemma \lean{gWeight_div_tendsto_zero}), so $\rho(x_1,x_2)\le1$.
+The printed proof states in parentheses that $\rho\ge\tfrac12$ in the weighted norm and $\rho=1$ in
+the unweighted quotient norm; it proves neither, and the second concerns a different norm.
+What holds for \texttt{dzData} is $2^{-1/2}\le\rho(x_1,x_2)\le1$.
 
 The repair is Theorem~\ref{thm:jsr}: the correct threshold is $1/C$ with $C$ a decomposition
 constant, here $2^{-1/2}$; this also improves the bound $\rho\ge\tfrac12$ stated in parentheses
@@ -182,16 +194,39 @@ The estimate in the proof of \lean{tsum_weighted_pow_le_exp_decay} then gives
 \[
   \|a^n\|\;\le\;e^{-Cn+g(nT)}\,\|a\|^n\qquad\text{for all }a\in J\text{ and all }n\ge N_0(C).
 \]
-As $g(nT)/n\to0$, it follows that $\sup\{\|a^n\|^{1/n}:a\in J,\ \|a\|\le1\}\to0$: the algebra $J$
-is \emph{uniformly topologically nil} in the sense of~\cite[Definition~5]{Muller94}.
-By Theorem~\ref{thm:formal}(c) it is not finitely quasinilpotent, and therefore not
-topologically nilpotent either.
-So uniform topological nilness does not imply finite quasinilpotence; compare the example of
-Dixon and M\"uller~\cite{DM92} of a uniformly topologically nil algebra that is not
-topologically nilpotent. We have not found this separation stated in the literature.
-This part of the remark reads the structure of a proof rather than a stated theorem, and it is
-not machine-checked: the Lean statement of \lean{dzData_low_cost_proj_zero} quantifies over $a$
+For the weight of \texttt{dzData}, $g(nT)/n\to0$ for each fixed $T$ (upstream lemma
+\lean{gWeight_mul_div_tendsto_zero}); as $C$ is arbitrary, it follows that
+$\sup\{\|a^n\|^{1/n}:a\in J,\ \|a\|\le1\}\to0$: the algebra $J$ is \emph{uniformly topologically
+nil} in the sense of~\cite[p.~269]{DM92} and~\cite[Definition~5]{Muller94}.
+This step reads the structure of a proof rather than a stated theorem, and it is not
+machine-checked: the Lean statement of \lean{dzData_low_cost_proj_zero} quantifies over $a$
 before $N_0$ and $T$.
+By Theorem~\ref{thm:formal}(c), $J$ is not finitely quasinilpotent, and therefore not
+\emph{topologically nilpotent} either: topological nilpotence~\cite{DM92} asks that
+$\sup\{\|a_1\cdots a_n\|^{1/n}:a_i\in J,\ \|a_i\|\le1\}\to0$, and finitely many elements of $J$
+with norms at most $K$ and joint spectral radius $r>0$ keep this supremum at least $r/K$ for
+every $n$.
+So uniform topological nilness does not imply finite quasinilpotence.
+Dixon and M\"uller~\cite[Theorem~1]{DM92} separated uniform topological nilness from
+topological nilpotence with the $\ell^1$-algebra of the semigroup with generators
+$x_1,x_2,\dots$ and relations $x_ix_j=0$ for $j\ne i+1$. Its elements are the series
+$y=\sum_{i<j}\alpha_{ij}(y)\,x_ix_{i+1}\cdots x_{j-1}$ with $\|y\|=\sum_{i<j}|\alpha_{ij}(y)|$;
+it has $\|x_1\cdots x_n\|=1$ for every $n$, and $\|y^n\|\le\|y\|^n/n!$ for every $y$.
+Their algebra is finitely quasinilpotent, by the estimate in their proof.
+Let $F$ be a finite subset of it, $\beta_{ij}=\max_{y\in F}|\alpha_{ij}(y)|$ and
+$\beta=\sum_{i<j}\beta_{ij}\le\sum_{y\in F}\|y\|$.
+A product of $n$ members of $F$ is a sum over the chains $i_0<i_1<\dots<i_n$ of products of one
+coefficient for each step $(i_{t-1},i_t)$, so its norm is at most
+$\sum_{i_0<\dots<i_n}\beta_{i_0i_1}\cdots\beta_{i_{n-1}i_n}$. The $n$ steps of a chain are
+distinct pairs, so each of these products occurs $n!$ times in the expansion of $\beta^n$; hence
+the sum is at most $\beta^n/n!$, and $\rho(F)\le\lim_n\beta/(n!)^{1/n}=0$.
+So their example does not separate uniform topological nilness from finite quasinilpotence, and
+$J$ does.
+We have not found this separation stated in the literature.
+An algebra that is uniformly topologically nil but not finitely quasinilpotent is
+radical~\cite[p.~261]{Muller94}, so it answers in the negative the question whether every radical
+Banach algebra is finitely quasinilpotent, which M\"uller, an author of~\cite{DM92}, recorded as
+open in 1994~\cite[p.~262]{Muller94}.
 
 Every $a\in J$ of finite degree is even nilpotent, and this follows from the statements of the two
 lemmas alone (we have not formalized it).

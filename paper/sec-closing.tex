@@ -15,22 +15,31 @@
         primary sources; its findings about the mathematics were cross-checked by independent
         reviewers, but a finding is not a proof of its negation. Its provenance findings describe
         the public record on 8 December 2026.
-  \item The constant $2^{-1/2}$ of Theorem~\ref{thm:jsr}, Proposition~\ref{prop:radfg} (and with
+  \item The spanning identity $A=\sum_{|w|<k}Sx_w$ of Theorem~\ref{thm:core}, the constant
+        $2^{-1/2}$ of Theorem~\ref{thm:jsr}, Proposition~\ref{prop:radfg} (and with
         it the finite generation of $\rad A$ in Theorem~\ref{thm:semilocal}), the classical
         implication (a)$\Rightarrow$(b) of that theorem, Remarks~\ref{rem:pw}
         and~\ref{rem:uniform}, and the tensor-product argument of
         Section~\ref{sec:consequences} are paper proofs only; Remark~\ref{rem:uniform} rests on
         reading the structure of the preprint's proof. The results listed in
-        Table~\ref{tab:lean} are kernel-checked.
+        Table~\ref{tab:lean} are kernel-checked to the extent stated there.
   \item We claim novelty for none of the techniques. The dichotomy uses only the open mapping
         theorem and Riesz's lemma. Its principal case also follows from semi-Fredholm theory
-        (Remark~\ref{rem:fredholm}); Peters and Wogen prove the central principal case
-        \cite[Proposition~2.2]{PW99}; the commutative local case follows from~\cite{FT78}
-        (see~\cite[Example~3.4]{DZ12}); Proposition~\ref{prop:radfg} is due to Dales and
-        \.Zelazko. Our literature reviewers did not find Theorem~A for two or more
+        (Remark~\ref{rem:fredholm}); Peters and Wogen prove that a radical Banach algebra, not
+        necessarily commutative, that is generated as an ideal of its unitization by one
+        central element is finite-dimensional, and that this element is
+        nilpotent~\cite[Proposition~2.2]{PW99}; the commutative local case follows
+        from~\cite[Theorem~1.4]{FT78} (see~\cite[Example~3.4]{DZ12}), and the proof of that
+        theorem already expands every element in the generators of the maximal ideal, with
+        coefficients bounded by powers of an open-mapping constant, as in Step~1 of the proof
+        of Theorem~\ref{thm:core}; the case of Proposition~\ref{prop:radfg} for complex
+        algebras $A$ with $A/\rad A$ finite-dimensional is due to Dales and \.Zelazko. Our literature reviewers did not find Theorem~A for two or more
         non-commuting generators, or Theorem~B, in the sources they read; sources they could
         not read include Dixon's 1991 paper on topologically nilpotent algebras and
-        factorization and the note of Dixon and M\"uller~\cite{DM92}.
+        factorisation~\cite{Dixon91}. The note of Dixon and M\"uller~\cite{DM92}, which automated
+        access could not retrieve, was read in full from the journal version, which the author
+        obtained from the ICM digital library; Remark~\ref{rem:uniform} compares our algebra with
+        its Theorem~1.
 \end{itemize}
 
 \subsection*{What would prove us wrong}
@@ -40,21 +49,22 @@ imports, or a failure of the replay commands of the repository on the pinned too
 refute our verification claims.
 For Theorem~\ref{thm:jsr}, a graded Hilbert datum with $\dim H_1=2$ and a $k$ with
 $\|P_ke_w\|_2<2^{-k/2}$ for every word $w$ of length $k$ would be a counterexample; this is
-impossible because $\sum_w\|P_ke_w\|_2^2=\dim H_k\ge1$, and the repository contains a randomized
-numerical test of this inequality.
+impossible because $\sum_w\|P_ke_w\|_2^2=\dim H_k\ge1$, and the repository's numerical
+checks of this identity can only catch errors in the code, not refute the theorem.
 
 \section*{Use of AI tools}
 This paper, the audit and the Lean development were produced with substantial help from AI
 systems (Anthropic Claude models), directed by the author. The AI systems drafted proofs, Lean
 code and text, searched and read the literature, and reviewed one another's work. Every
-statement marked \textsc{Lean} was checked by the Lean kernel; every other mathematical statement
+statement marked \textsc{Lean}, and every statement listed in Table~\ref{tab:lean} to the extent
+stated there, was checked by the Lean kernel; every other mathematical statement
 is a paper proof that has been reviewed by AI reviewers and has not been refereed by a human
 mathematician. Bibliographic statements were checked against the sources cited. The audited
 preprint was itself produced with AI systems, according to its author list.
 
 \section*{Data and code availability}
 The Lean development, the verbatim upstream files with their hashes, the replay logs, the audit
-reports and the numerical tests are in the repository \texttt{dales-zelazko-teardown}
+reports and the numerical checks are in the repository \texttt{dales-zelazko-teardown}
 (to be made public by the author together with an archival copy and a DOI).
 The audited preprint has no stated licence and is not redistributed; the repository records its
 SHA-256 hash.

@@ -2,9 +2,12 @@
 
 \section{Consequences for radical Banach algebras}\label{sec:consequences}
 
+In this section Banach algebras are not necessarily unital, in the sense of
+Section~\ref{sec:notation}.
 Let $J=J(\mathtt{dzData})$ be the augmentation ideal of the counterexample.
-It is a closed ideal of a Banach algebra all of whose elements are quasinilpotent
-(Theorem~\ref{thm:formal}(a)), hence a radical Banach algebra.
+It is a closed ideal of $W(\mathtt{dzData})$, being the kernel of the bounded functional
+$a\mapsto a_0$, and all its elements are quasinilpotent (Theorem~\ref{thm:formal}(a)); hence it
+is a radical Banach algebra.
 
 \begin{corollary}[Finite quasinilpotence fails]\label{cor:fqn}
 There is a radical Banach algebra that is not finitely quasinilpotent: $J$ contains two elements
@@ -12,7 +15,7 @@ with joint spectral radius at least $2^{-1/2}$.
 \end{corollary}
 
 This is Theorem~\ref{thm:formal}(c) together with Theorem~\ref{thm:jsr}; the qualitative
-statement is kernel-checked.
+statement is kernel-checked, except that $J$ is closed, which is the paper argument above.
 The question whether every radical Banach algebra is finitely quasinilpotent is recorded as an
 open problem by M\"uller~\cite{Muller94} (who attributes it to Turovskii~\cite{Turovskii85}) and by
 Shul'man~\cite{Shulman94}, and again in~\cite{TS01,ST05}; see Section~\ref{sec:history} for the
@@ -38,7 +41,21 @@ $\sum_{|w|=n}\|x_w\|$.
 \end{proof}
 
 Recall that $\ell^1(S_m;R)$ is isometrically isomorphic, as a Banach algebra, to the projective
-tensor product $\ell^1(S_m)\mathbin{\widehat\otimes}R$.
+tensor product $\ell^1(S_m)\mathbin{\widehat\otimes}R$; for the free semigroup with a unit on
+countably many generators this identification is used in~\cite[proof of Theorem~3.7]{ST05}.
+In detail, $f\otimes a\mapsto\sum_sf(s)a\,\delta_s$ extends to a linear map
+$\Phi\colon\ell^1(S_m)\mathbin{\widehat\otimes}R\to\ell^1(S_m;R)$ of norm at most one, and $\Phi$
+is multiplicative because
+$\Phi(\delta_u\otimes a)\,\Phi(\delta_v\otimes b)=ab\,\delta_{uv}
+=\Phi\bigl((\delta_u\otimes a)(\delta_v\otimes b)\bigr)$ and these tensors span a dense subspace.
+For a finite set $E\subseteq S_m$ let $P_E$ be multiplication by the indicator function of $E$
+on $\ell^1(S_m)$.
+For every $t\in\ell^1(S_m)\mathbin{\widehat\otimes}R$ the element
+$(P_E\otimes\mathrm{id})(t)=\sum_{s\in E}\delta_s\otimes\Phi(t)(s)$ has projective norm at most
+$\|\Phi(t)\|$, and it tends to $t$ as $E$ increases to $S_m$, because the maps
+$P_E\otimes\mathrm{id}$ have norm at most one and converge to the identity on elementary tensors.
+Hence $\Phi$ is isometric; its range is closed and contains the finitely supported functions,
+so $\Phi$ is onto.
 
 \begin{corollary}[Tensor radicality fails]\label{cor:tensor}
 The projective tensor product of a radical Banach algebra with a Banach algebra need not be
@@ -47,8 +64,10 @@ $2^{-1/2}$.
 \end{corollary}
 
 \begin{proof}
-Proposition~\ref{prop:tensor} with $R=J$ and the generators of Theorem~\ref{thm:jsr}.
-An element of positive spectral radius does not lie in the Jacobson radical.
+Proposition~\ref{prop:tensor} with $R=J$ and the generators of Theorem~\ref{thm:jsr} gives such
+an element of $\ell^1(S_2;J)$, and $\Phi^{-1}$ carries it to
+$\ell^1(S_2)\mathbin{\widehat\otimes}J$ without changing the norms of its powers.
+An element of positive spectral radius is not quasinilpotent.
 \end{proof}
 
 The radicality of such tensor products is known when one factor is commutative

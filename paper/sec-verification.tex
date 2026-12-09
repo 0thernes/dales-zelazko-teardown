@@ -92,7 +92,7 @@ V01 & error & major & The abstract, \S1.2 and \S6 say the whole proof is machine
   two-generator clauses of Theorem~1.1, nor $r_g(a)=0$, nor Corollary~1.2. \\
 V02 & issue & minor & Most rows of Table~1 pair a result with a declaration that states only a
   part or a variant of it; Corollary~1.2 has no row. \\
-V03 & issue & minor & ``Two-generated'' and ``unique maximal'' are not Lean facts: no lemma
+V03 & issue & minor & ``2-generated'' and ``unique maximal'' are not Lean facts: no lemma
   computes $\dim H_1$, and maximality is never stated; added here
   (Theorem~\ref{thm:formal}(b), (d)). \\
 V04 & gap & minor & Quasinilpotence is not formalized; added here
@@ -103,8 +103,9 @@ M01 & error & major & The printed proof of Corollary~1.2 is invalid
   (Section~\ref{sec:counterexample}); the corollary itself is true. \\
 M02 & error & minor & The bounds $\rho\ge\frac12$ and $\rho=1$ stated in parentheses are
   unproved, and the second concerns a different norm; what holds is $2^{-1/2}\le\rho\le1$. \\
-M03 & error & minor & \S1.1 claims exact two-generator generation in any graded Banach algebra;
-  a condition on the weight is needed. \\
+M03 & error & minor & \S1.1 claims exact two-generator generation in any graded Banach algebra
+  with $H_n\subseteq H_{n-1}\otimes H_1$; a condition on the weight is also needed, such as $g$
+  nondecreasing, as in the proof of Proposition~3.2. \\
 M04 & issue & minor & The proof of Lemma~3.3 omits the rescaling step and the remaining clauses
   of Theorem~1.1. \\
 M05 & issue & minor & Lemma~3.1(e) needs an unstated bound on the stages, and the proof of
@@ -119,7 +120,7 @@ C01 & conflict & minor & The Lean algebra uses its own admissible stage paramete
   the paper's. \\
 C02 & issue & minor & Lemma~5.1 and inequality~(3) are formalized in a different but sufficient
   form. \\
-L01 & error & minor & The ``1998 Shulman--Turovskii conjecture'' is an open question going back to
+L01 & error & minor & The ``1998 Shulman--Turovskii finite quasinilpotence conjecture'' is an open question going back to
   Turovskii (1985), in print in 1994~\cite{Muller94,Shulman94}; we found no 1998 source. \\
 L02 & error & minor & [ST98] has the wrong title and year (it is~\cite{ST00}) and does not pose
   the question. \\
@@ -136,7 +137,7 @@ P01 & hole & minor & The formal statement was written by the disproof's author a
 P02 & issue & minor & The ``official checker verdict'' has no platform counterpart; the receipt
   is still queued. \\
 P03 & issue & minor & The ``independent'' replays cited were the author's own. \\
-P04 & error & major & The ``second independent formalization of the same counterexample'' was
+P04 & error & major & The ``second independent 50-module Lean~4 formalization of the same counterexample'' was
   written by the same team, of a different, two-seed construction. \\
 P05 & conflict & minor & The acknowledged ``independent'' agents and audits were internal to
   the team. \\
@@ -165,9 +166,12 @@ Lean declaration (namespace \lean{DZTeardown}) & Paper statement \\
 \midrule
 \lean{eq_top_of_forall_exists_norm_sub_le} & Lemma~\ref{lem:riesz} \\
 \lean{exists_hasLeftDecomposition} & Lemma~\ref{lem:open} \\
-\lean{finiteDimensional_of_wordProducts_small} & Theorem~\ref{thm:core} \\
+\lean{finiteDimensional_of_wordProducts_small} & Theorem~\ref{thm:core}: finite dimension and
+  the dimension bound \\
 \lean{exists_pos_forall_finiteDimensional} & Theorem~A(a) \\
-\lean{exists_pos_forall_exists_wordProduct_le_norm} & Corollary~\ref{cor:gap}, Theorem~A(b) \\
+\lean{forall_exists_wordProduct_inv_pow_le_norm} & Corollary~\ref{cor:gap}, for every left
+  decomposition constant $C$ \\
+\lean{exists_pos_forall_exists_wordProduct_le_norm} & Theorem~A(b) \\
 \lean{finiteDimensional_of_principal} & Corollary~\ref{cor:principal} (first sentence) \\
 \lean{finiteDimensional_of_span_singleton_of_spectralRadius_eq_zero} & the same, with Mathlib's
   spectral radius \\
@@ -181,7 +185,9 @@ Lean declaration (namespace \lean{DZTeardown}) & Paper statement \\
   Corollary~\ref{cor:commuting} \\
 \lean{Counterexample.exists_pow_norm_lt_pow},\newline
   \lean{Counterexample.spectralRadius_eq_zero_of_mem_augIdeal} & Theorem~\ref{thm:formal}(a) \\
-\lean{Counterexample.exists_two_generators} & Theorem~\ref{thm:formal}(b) \\
+\lean{Counterexample.exists_two_generators} & Theorem~\ref{thm:formal}(b), in the form ``at most
+  two''; that $\dim H_1=2$ and that one generator does not suffice are paper proofs
+  (Section~\ref{sec:counterexample}) \\
 \lean{Counterexample.exists_pos_forall_exists_wordProduct_le_norm} & Theorem~\ref{thm:formal}(c) \\
 \lean{Counterexample.eq_augIdeal_of_isMaximal}, \lean{Counterexample.isMaximal_augIdeal},
   \lean{Counterexample.exists_sub_smul_one_mem_augIdeal}, \lean{Counterexample.augIdeal_ne_top},
@@ -207,7 +213,9 @@ $k\ge1$ has $\mu_k(x)<\varepsilon^k$, which is equivalent to $\rho(x)=0$, and a 
 \lean{FinitelyQuasinilpotent} if every finite family in it is.
 Finite codimension of a left ideal $J$ is stated as the existence of a finite-dimensional
 subspace $S$ with $A=S+J$ (\lean{HasFiniteCodim}, shown equivalent to finite dimension of $A/J$).
-The explicit constant $2^{-1/2}$ of Theorem~\ref{thm:jsr}, Proposition~\ref{prop:radfg} (and with
+The spanning identity $A=\sum_{|w|<k}Sx_w$ of Theorem~\ref{thm:core} (used inside the Lean proof
+but not stated as a declaration), the explicit constant $2^{-1/2}$ of Theorem~\ref{thm:jsr},
+Proposition~\ref{prop:radfg} (and with
 it the finite generation of $\rad A$ in Theorem~\ref{thm:semilocal}), the classical implication
 (a)$\Rightarrow$(b) of that theorem, Remarks~\ref{rem:pw} and~\ref{rem:uniform}, and the
 tensor-product argument of Section~\ref{sec:consequences} are, at the time of writing, paper

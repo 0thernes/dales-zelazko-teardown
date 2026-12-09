@@ -33,6 +33,18 @@ For a single element it is the number $r(x)=\lim_k\|x^k\|^{1/k}$, and $x$ is cal
 A subset $J\subseteq A$ is \emph{finitely quasinilpotent} if $\rho(x)=0$ for every finite family
 $x$ of elements of $J$.
 
+Some statements concern algebras without a unit.
+An associative algebra $R$ over $\K$ with a complete norm satisfying $\|ab\|\le\|a\|\,\|b\|$, but
+not assumed to have a unit, is called a Banach algebra \emph{not necessarily unital}; for its
+elements and finite families, $\mu_k$ with $k\ge1$, $\rho$, $r$, quasinilpotence and finite
+quasinilpotence are defined as above, since none of them involves a unit.
+Such an $R$ is a \emph{radical Banach algebra} if all its elements are quasinilpotent, as
+in~\cite[Definition~5]{Muller94} and~\cite[p.~405]{PW99}.
+Its \emph{unitization} is $R^\sharp=\K1\oplus R$ with the complete norm
+$\|\lambda1+a\|=|\lambda|+\|a\|$; expanding $(\lambda1+a)(\lambda'1+a')$ shows that this norm is
+submultiplicative, so $R^\sharp$ is a Banach algebra in the sense above, and $R$ is a two-sided
+ideal of codimension one in it.
+
 \section{A dichotomy for left ideals of finite codimension}\label{sec:dichotomy}
 
 \begin{definition}\label{def:constant}
@@ -179,8 +191,10 @@ left ideal is finite-dimensional.
 \end{corollary}
 
 \begin{proof}
-With one generator the words of length $k$ reduce to $x^k$, so $\rho(x)=r(x)=0$ and
-Corollary~\ref{cor:gap} applies.
+With one generator the words of length $k$ reduce to $x^k$, so $\rho(x)=r(x)=0$.
+Let $S$ be a finite-dimensional subspace with $A=S+Ax$. Lemma~\ref{lem:open} gives a left
+decomposition constant $C$ for $(S,x)$, which we may take positive because every larger number
+is again one; as $\rho(x)=0<1/C$, Corollary~\ref{cor:gap} shows that $A$ is finite-dimensional.
 For the last sentence recall that every element of the Jacobson radical of a Banach algebra is
 quasinilpotent.
 \end{proof}
@@ -202,17 +216,22 @@ Then $A$ is finite-dimensional.
 \end{corollary}
 
 \begin{proof}
+If $m=0$ the left ideal is $\{0\}$, so $A$ is finite-dimensional; let $m\ge1$.
 We show $\rho(x)=0$. Let $K=\max(1,\max_i\|x_i\|)$ and $0<\varepsilon\le1$, and choose $N$ with
 $\|x_i^n\|\le\varepsilon^n$ for all $i$ and all $n\ge N$.
-Let $k\ge mN$. Since the $x_i$ commute, every word of length $k$ equals
+Let $k\ge\max(1,mN)$. Since the $x_i$ commute, every word of length $k$ equals
 $x_1^{\alpha_1}\cdots x_m^{\alpha_m}$ with $\alpha_1+\dots+\alpha_m=k$, and some
 $\alpha_i\ge k/m\ge N$. Hence
 \[
   \|x_w\|\;\le\;\|x_i^{\alpha_i}\|\prod_{j\ne i}\|x_j\|^{\alpha_j}
   \;\le\;\varepsilon^{k/m}K^k ,
 \]
-so $\mu_k(x)^{1/k}\le\varepsilon^{1/m}K$ for all $k\ge mN$. As $\varepsilon$ was arbitrary,
-$\rho(x)=0$.
+so $\mu_k(x)^{1/k}\le\varepsilon^{1/m}K$ for all $k\ge\max(1,mN)$. As $\varepsilon$ was
+arbitrary, $\rho(x)=0$.
+Finally let $S$ be a finite-dimensional subspace with $A=S+Ax_1+\dots+Ax_m$.
+Lemma~\ref{lem:open} gives a left decomposition constant $C$ for $(S,x)$, which we may take
+positive because every larger number is again one; as $\rho(x)=0<1/C$,
+Corollary~\ref{cor:gap} shows that $A$ is finite-dimensional.
 \end{proof}
 
 \begin{remark}[A question of Peters and Wogen]\label{rem:pw}
@@ -223,11 +242,23 @@ If $R=R^\sharp x_1+\dots+R^\sharp x_m$, then $x_1,\dots,x_m$ are pairwise commut
 quasinilpotent elements of the Banach algebra $R^\sharp$ that generate the left ideal $R$, which
 has codimension one; so $R^\sharp$, and with it $R$, is finite-dimensional by
 Corollary~\ref{cor:commuting}.
-The answer was already implied by the theorem of Ferreira and Tomassini~\cite{FT78} applied to
-the local algebra $R^\sharp$ (compare~\cite[Example~3.4]{DZ12}); we record it because the question
-appears in print as open.
-Peters and Wogen also prove the case $m=1$ with $x_1$ central~\cite[Proposition~2.2]{PW99}, a
-special case of Corollary~\ref{cor:principal}.
+
+For every radical Banach algebra $R$, commutative or not, and every $a\in R$ and
+$\lambda\ne0$, the element $\lambda1+a$ of $R^\sharp$ is invertible, because $a$ is quasinilpotent
+and so the Neumann series for $(1+\lambda^{-1}a)^{-1}$ converges. Hence every proper left ideal of
+$R^\sharp$ lies in $R$, and $R$ is the only maximal left ideal of $R^\sharp$ and equals
+$\rad R^\sharp$. For commutative $R$ the structure space of $R^\sharp$ is therefore the single
+point $R$, which is then also its \v{S}ilov boundary.
+So the answer was already implied by a theorem of Ferreira and
+Tomassini~\cite[Theorem~1.4]{FT78}: a commutative unital complex Banach algebra with connected
+structure space that has a finitely generated maximal ideal in its \v{S}ilov boundary is
+finite-dimensional (see also~\cite[Corollary~1.7]{FT78}, and compare~\cite[Example~3.4]{DZ12}).
+We record the answer because the question appears in print as open.
+Peters and Wogen also prove the case $m=1$ for a not necessarily commutative $R$ with $x_1$
+central~\cite[Proposition~2.2]{PW99}, and they show moreover that $x_1$ is nilpotent.
+In their setting $R^\sharp x_1=\C x_1+x_1R=R$ and $x_1\in\rad R^\sharp$, so their result follows
+from Corollaries~\ref{cor:principal} and~\ref{cor:radical} applied to $A=R^\sharp$ and the
+single generator $x_1$.
 \end{remark}
 
 \begin{remark}\label{rem:right}
@@ -240,11 +271,13 @@ We call a Banach algebra $A$ \emph{semilocal} if $A/\rad A$ is finite-dimensiona
 \emph{local} if it has a unique maximal left ideal; a local complex Banach algebra satisfies
 $A/\rad A\cong\C$ by the Gelfand--Mazur theorem, so it is semilocal.
 
-The following is a special case of Lemma~2.9 of Dales and \.Zelazko~\cite{DZ12}, which treats a
-two-sided ideal of finite codimension all of whose maximal left over-ideals are finitely generated.
-We include the short module-theoretic proof for completeness.
+For a unital complex algebra $A$ with $A/\rad A$ finite-dimensional, the following is the case
+$K=\rad A$ of Lemma~2.9 of Dales and \.Zelazko~\cite{DZ12}, which treats a two-sided ideal $K$ of
+finite codimension in a unital complex algebra such that every maximal left ideal containing $K$
+is finitely generated.
+We state it for rings and include the short module-theoretic proof.
 
-\begin{proposition}[{\cite[Lemma~2.9]{DZ12}}]\label{prop:radfg}
+\begin{proposition}[{cf.~\cite[Lemma~2.9]{DZ12}}]\label{prop:radfg}
 Let $A$ be a unital ring such that $A/\rad A$ is a semisimple Artinian ring and every maximal
 left ideal of $A$ is finitely generated. Then $\rad A$ is a finitely generated left ideal.
 \end{proposition}
@@ -294,14 +327,24 @@ If $\rad A$ is a principal left ideal, or is generated as a left ideal by finite
 commuting elements, or is finitely quasinilpotent, then $A$ is finite-dimensional.
 \end{corollary}
 
+\begin{proof}
+Since $A$ is semilocal, $\rad A$ has finite codimension, and generators of $\rad A$ as a left
+ideal lie in $\rad A$ and are therefore quasinilpotent.
+The three cases follow from Corollary~\ref{cor:principal}, from Corollary~\ref{cor:commuting}, and
+from Theorem~\ref{thm:semilocal}, (c)$\Rightarrow$(a), respectively.
+\end{proof}
+
 \begin{corollary}[What every semilocal counterexample must look like]\label{cor:necessary}
 Let $A$ be an infinite-dimensional semilocal Banach algebra in which every maximal left ideal is
-finitely generated. Then $\rad A$ is not finitely quasinilpotent: every finite family generating
-$\rad A$ as a left ideal has at least two members, they do not all commute, and their joint
-spectral radius is at least $1/C>0$, where $C$ is any left decomposition constant.
+finitely generated. Then $\rad A$ is not finitely quasinilpotent: every finite family $x$
+generating $\rad A$ as a left ideal has at least two members, they do not all commute, and
+$\rho(x)\ge1/C>0$, where $C$ is any left decomposition constant for $(S,x)$ and $S$ is any
+finite-dimensional subspace with $A=S+\rad A$.
 \end{corollary}
 
 \begin{proof}
 Theorem~\ref{thm:semilocal} and Corollaries~\ref{cor:gap}, \ref{cor:principal}
 and~\ref{cor:commuting}; the generators lie in $\rad A$ and are therefore quasinilpotent.
+Constants $C$ as in the statement exist by Lemma~\ref{lem:open}, and each of them is positive,
+because a left decomposition constant $0$ would force $A=S$.
 \end{proof}
