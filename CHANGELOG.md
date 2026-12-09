@@ -20,10 +20,23 @@ All notable changes to this project are documented in this file. The format is b
   (`audit/REPORT.md`, `audit/results/`).
 - Paper `paper/main.tex`: the replay, the dichotomy, the corrected Corollary 1.2, the consequences
   for radical Banach algebras, the history of the problems involved and the audit's errata.
-- Falsification tests for the paper's Section 5 (`experiments/`) and negative tests of the axiom
-  checker (`evidence/negative-tests.log`).
+- Falsification tests for the paper's Section 5 (`experiments/`), negative tests of the axiom
+  checker (`scripts/negative-tests.sh`, fixtures in `tests/check_axioms/`, results in
+  `evidence/negative-tests.log`) and a regression test for the interpreter choice
+  (`tests/test_dev_python.sh`); `just test` runs all of them.
 - Repository files of the owner's Build Standard: task runner, informational CI, claims ledger,
   limitations, replication protocol, citation metadata, agent entry points.
+
+### Fixed
+
+- `scripts/dev.sh` took the first working of `python3` and `python`. On Windows these can be
+  different installations; setup then tried to build numpy from source into one that lacked the
+  pinned version (the build failed and nothing was installed). It now honours `PYTHON`, prefers an
+  interpreter that already has the pinned numpy, and skips pip when the pin is met. Regression
+  test: `tests/test_dev_python.sh`.
+- `just axioms` built the library with a single `lake build DZTeardown`, which compiles independent
+  modules in parallel; two Lean processes that import Mathlib can exhaust memory. It now builds one
+  module at a time and records the SHA-256 of the sources it checked in `evidence/axioms.log`.
 
 No version has been released or tagged yet. `VERSION` holds 0.1.0, the version the first release
 will carry; at that release the entries above move under a `## [0.1.0] - YYYY-MM-DD` heading.

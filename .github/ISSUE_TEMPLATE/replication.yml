@@ -1,0 +1,51 @@
+name: Replication report
+description: You ran the replay (successfully or not). Report what you saw; see REPLICATION.md.
+title: "Replication: "
+labels: ["triage"]
+body:
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - "All steps passed and the axiom lines match"
+        - "A step failed"
+        - "Steps passed but some output differs from the expected results"
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit or version you ran
+      description: Output of git rev-parse HEAD, or the release tag.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Machine and toolchain
+      description: OS, CPU, memory, and the output of lean --version and lake --version run inside lean/, plus python --version.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands you ran
+      placeholder: "bash scripts/dev.sh setup\nbash scripts/dev.sh reproduce"
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Attach or paste evidence/replay.log, evidence/axioms.log and evidence/negative-tests.log from your run.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: differences
+    attributes:
+      label: Differences from the expected results
+      description: Compare with the "Expected results" table in REPLICATION.md. Leave empty if there are none.

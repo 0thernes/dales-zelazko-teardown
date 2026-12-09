@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Developer commands for dales-zelazko-teardown (adapted from the Build Standard for LLMs v1.2.0 template).
 # Usage: scripts/dev.sh <command> [argument]
-#   detect | setup [lean|python|latex] | build | test | axioms | experiments | lint | bench | paper
+#   detect | setup [lean|python|latex] | build | test | axioms | experiments | python-info | lint | bench | paper
 #   reproduce | llms | clean | release X.Y.Z
+# Set PYTHON to choose the Python interpreter; otherwise one that already has the pinned numpy is preferred.
 # Stack: lean (the Lake workspace in lean/), python (tests in experiments/), latex (paper/, built with tectonic).
 # Lean steps run strictly one at a time: never two Lean processes that import Mathlib at once (AGENTS.md, known traps).
 set -uo pipefail
@@ -19,16 +20,35 @@ utc() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 run() { note "\$ $*"; "$@" || { note "failed ($?): $*"; STATUS=1; }; }
 in_lean() { note "\$ (cd lean && $*)"; ( cd lean && "$@" ) || { note "failed ($?): (cd lean && $*)"; STATUS=1; }; }
 
-# A working Python 3. On Windows, python3 can be an app-store alias that does not run, so try each candidate.
+# The numpy version pinned in requirements.txt (empty if none).
+pinned_numpy() { sed -n 's/^numpy==\([^ ;#]*\).*/\1/p' requirements.txt 2>/dev/null | head -n 1; }
+numpy_of() { "$1" -c 'import numpy; print(numpy.__version__)' 2>/dev/null | tr -d '\r'; }
+
+# A working Python 3, chosen in this order: $PYTHON if set; else the first of python3, python that already has the
+# pinned numpy; else the first of them that runs Python 3. On Windows python3 and python can be different
+# installations (or python3 an app-store alias that does not run), so each candidate is tried. Choosing the first
+# working one without the numpy check made setup try to build numpy from source into an unrelated interpreter.
 pick_python() {
-  local c
+  local c want
   [ -n "$PY" ] && return 0
+  if [ -n "${PYTHON:-}" ]; then PY="$PYTHON"; return 0; fi
+  want="$(pinned_numpy)"
+  if [ -n "$want" ]; then
+    for c in python3 python; do
+      if has "$c" && [ "$(numpy_of "$c")" = "$want" ]; then PY="$c"; return 0; fi
+    done
+  fi
   for c in python3 python; do
     if has "$c" && "$c" -c 'import sys; sys.exit(0 if sys.version_info[0] == 3 else 1)' >/dev/null 2>&1; then
       PY="$c"; return 0
     fi
   done
   return 1
+}
+
+python_info() {
+  pick_python || { note "no working Python 3 found"; STATUS=1; return; }
+  echo "python=$PY version=$("$PY" -c 'import sys; print(sys.version.split()[0])' 2>/dev/null | tr -d '\r') numpy=$(numpy_of "$PY") pinned=$(pinned_numpy)"
 }
 
 detect_one() {
@@ -50,7 +70,14 @@ setup_lean() {
   in_lean lake exe cache get
 }
 setup_python() {
+  local want have
   pick_python || { skip python "no working Python 3 found"; return; }
+  want="$(pinned_numpy)"
+  have="$(numpy_of "$PY")"
+  if [ -n "$want" ] && [ "$have" = "$want" ]; then
+    note "$PY already has numpy $have, as pinned in requirements.txt: nothing to install"
+    return
+  fi
   if [ -f requirements.txt ]; then run "$PY" -m pip install -r requirements.txt; fi
 }
 setup_latex() {
@@ -68,6 +95,7 @@ experiments() {
   if ! compgen -G 'experiments/test_*.py' >/dev/null 2>&1; then skip python "no experiments/test_*.py"; return; fi
   pick_python || { note "no working Python 3 found"; STATUS=1; return; }
   local f
+  note "$(python_info)"
   for f in experiments/test_*.py; do run "$PY" -I "$f"; done
 }
 
@@ -75,6 +103,7 @@ test_all() {
   run bash scripts/replay.sh
   run bash scripts/check_axioms.sh
   run bash scripts/negative-tests.sh
+  run bash tests/test_dev_python.sh
   experiments
 }
 
@@ -193,6 +222,7 @@ case "$ACTION" in
   test) test_all ;;
   axioms) axioms ;;
   experiments) experiments ;;
+  python-info) python_info ;;
   lint) lint ;;
   bench) bench ;;
   paper) paper ;;

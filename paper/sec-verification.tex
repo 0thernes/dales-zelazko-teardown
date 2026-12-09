@@ -92,7 +92,9 @@ V01 & error & major & The abstract, \S1.2 and \S6 say the whole proof is machine
   two-generator clauses of Theorem~1.1, nor $r_g(a)=0$, nor Corollary~1.2. \\
 V02 & issue & minor & Most rows of Table~1 pair a result with a declaration that states only a
   part or a variant of it; Corollary~1.2 has no row. \\
-V03 & issue & minor & ``Two-generated'' is not a Lean fact: no lemma computes $\dim H_1$. \\
+V03 & issue & minor & ``Two-generated'' and ``unique maximal'' are not Lean facts: no lemma
+  computes $\dim H_1$, and maximality is never stated; added here
+  (Theorem~\ref{thm:formal}(b), (d)). \\
 V04 & gap & minor & Quasinilpotence is not formalized; added here
   (Theorem~\ref{thm:formal}(a)). \\
 V05 & gap & minor & Corollary~1.2 is not formalized; added here in qualitative form
@@ -179,6 +181,7 @@ Lean declaration (namespace \lean{DZTeardown}) & Paper statement \\
   Corollary~\ref{cor:commuting} \\
 \lean{Counterexample.exists_pow_norm_lt_pow},\newline
   \lean{Counterexample.spectralRadius_eq_zero_of_mem_augIdeal} & Theorem~\ref{thm:formal}(a) \\
+\lean{Counterexample.exists_two_generators} & Theorem~\ref{thm:formal}(b) \\
 \lean{Counterexample.exists_pos_forall_exists_wordProduct_le_norm} & Theorem~\ref{thm:formal}(c) \\
 \lean{Counterexample.eq_augIdeal_of_isMaximal}, \lean{Counterexample.isMaximal_augIdeal},
   \lean{Counterexample.exists_sub_smul_one_mem_augIdeal}, \lean{Counterexample.augIdeal_ne_top},
