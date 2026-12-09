@@ -19,9 +19,10 @@
 #   extra-report.log    a third report that no #print axioms line asks for    expected: fail (exit 1)
 #   error-line.log      both reports and a Lean error line                    expected: fail (exit 1)
 #   planted sources     `sorry` in a proof, an `axiom` declaration, a         expected: fail (exit 1), with exactly
-#                       `set_option` that skips kernel checking, and six      those lines reported; the mentions
+#                       `set_option` that skips kernel checking, and seven    those lines reported; the mentions
 #                       other spellings (Spell.lean: axiom after other code,  inside comments and a pretty-printer
-#                       sorryAx, attribute [extern], decide +native)          option (Ok.lean) not counted
+#                       sorryAx, attribute [extern], decide +native, a        option (Ok.lean) not counted
+#                       plain set_option)
 # Exit status: 0 when every case behaves as expected, 1 otherwise.
 set -u
 cd "$(dirname "$0")/.." || { echo "negative-tests: cannot enter the repository root" >&2; exit 2; }
@@ -85,7 +86,8 @@ check() { # label, expected exit, actual exit
   # The planted lines must be the failures; the mentions inside comments and the pretty-printer option must not be.
   for want in "FAIL  lean/Audit/Cheat.lean:2:" "FAIL  lean/DZTeardown/Bad.lean:3:" "FAIL  lean/DZTeardown/Skip.lean:2:" \
               "FAIL  lean/DZTeardown/Spell.lean:2:" "FAIL  lean/DZTeardown/Spell.lean:3:" "FAIL  lean/DZTeardown/Spell.lean:4:" \
-              "FAIL  lean/DZTeardown/Spell.lean:5:" "FAIL  lean/DZTeardown/Spell.lean:6:" "FAIL  lean/DZTeardown/Spell.lean:7:"; do
+              "FAIL  lean/DZTeardown/Spell.lean:5:" "FAIL  lean/DZTeardown/Spell.lean:6:" "FAIL  lean/DZTeardown/Spell.lean:7:" \
+              "FAIL  lean/DZTeardown/Spell.lean:8:"; do
     cases=$((cases + 1))
     if grep -qF "$want" "$TMP/out.txt"; then echo "as expected: reported '$want'"
     else echo "MISMATCH: not reported: '$want'"; bad=$((bad + 1)); fi

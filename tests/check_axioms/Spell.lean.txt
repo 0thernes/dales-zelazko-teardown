@@ -5,3 +5,4 @@ theorem t0 : True := trivial axiom a4 : False
 theorem t1 : False := sorryAx False false
 attribute [extern "lean_x"] bar
 example : 2 + 2 = 4 := by decide +native
+set_option maxRecDepth 100 in
