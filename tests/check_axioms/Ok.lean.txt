@@ -1,1 +1,2 @@
 theorem ok : True := trivial  -- native_decide only in a comment
+set_option pp.funBinderTypes true  -- a pretty-printer option: not flagged

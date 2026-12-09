@@ -9,8 +9,19 @@
 #   sorry.log           a report that lists sorryAx                           expected: fail (exit 1)
 #   wrapped-extra.log   a list wrapped over three lines with an extra axiom   expected: fail (exit 1)
 #   empty.log           a log with no report at all                           expected: fail (exit 1)
-#   planted sources     `sorry` in a proof and an `axiom` declaration         expected: fail (exit 1), with exactly
-#                       those two lines reported, and the mentions inside comments not counted
+#   unterminated.log    a wrapped list that never closes                      expected: fail (exit 1)
+#   bracket-name.log    a name holding ']' before a wrapped list that names   expected: fail (exit 1)
+#                       sorryAx on its last line
+#   report-in-list.log  an open list followed by the next report              expected: fail (exit 1)
+#   names-ok.log        the two reports that planted Audit/Names.lean asks    expected: pass (exit 0)
+#                       for, one with Lean's 'info:' prefix
+#   missing-report.log  one of those two reports missing                      expected: fail (exit 1)
+#   extra-report.log    a third report that no #print axioms line asks for    expected: fail (exit 1)
+#   error-line.log      both reports and a Lean error line                    expected: fail (exit 1)
+#   planted sources     `sorry` in a proof, an `axiom` declaration, a         expected: fail (exit 1), with exactly
+#                       `set_option` that skips kernel checking, and six      those lines reported; the mentions
+#                       other spellings (Spell.lean: axiom after other code,  inside comments and a pretty-printer
+#                       sorryAx, attribute [extern], decide +native)          option (Ok.lean) not counted
 # Exit status: 0 when every case behaves as expected, 1 otherwise.
 set -u
 cd "$(dirname "$0")/.." || { echo "negative-tests: cannot enter the repository root" >&2; exit 2; }
@@ -28,8 +39,9 @@ make_root() { # dir, then pairs of fixture name and target path
   cp scripts/check_axioms.sh "$dir/scripts/check_axioms.sh"
   while [ $# -ge 2 ]; do cp "$FIX/$1" "$dir/$2"; shift 2; done
 }
-make_root "$TMP/clean"   Ok.lean.txt lean/DZTeardown/Ok.lean
-make_root "$TMP/planted" Ok.lean.txt lean/DZTeardown/Ok.lean Bad.lean.txt lean/DZTeardown/Bad.lean Cheat.lean.txt lean/Audit/Cheat.lean
+make_root "$TMP/clean"   Ok.lean.txt lean/DZTeardown/Ok.lean Names.lean.txt lean/Audit/Names.lean
+make_root "$TMP/planted" Ok.lean.txt lean/DZTeardown/Ok.lean Bad.lean.txt lean/DZTeardown/Bad.lean Cheat.lean.txt lean/Audit/Cheat.lean \
+  Skip.lean.txt lean/DZTeardown/Skip.lean Spell.lean.txt lean/DZTeardown/Spell.lean
 
 cases=0
 bad=0
@@ -44,8 +56,9 @@ check() { # label, expected exit, actual exit
   echo "sha256 scripts/check_axioms.sh: $(sha256sum scripts/check_axioms.sh | cut -d' ' -f1)"
   echo "sha256 scripts/negative-tests.sh: $(sha256sum scripts/negative-tests.sh | cut -d' ' -f1)"
   for f in tests/check_axioms/*; do echo "sha256 $f: $(sha256sum "$f" | cut -d' ' -f1)"; done
-  for name in good sorry wrapped-extra empty; do
-    case "$name" in good) want=0 ;; *) want=1 ;; esac
+  for name in good sorry wrapped-extra empty unterminated bracket-name report-in-list names-ok missing-report \
+              extra-report error-line; do
+    case "$name" in good|names-ok) want=0 ;; *) want=1 ;; esac
     cp "$FIX/$name.log" "$TMP/$name.log"
     echo
     echo "=== input: $name.log ==="
@@ -58,8 +71,9 @@ check() { # label, expected exit, actual exit
   done
 
   echo
-  echo "=== forbidden-token scan with planted 'sorry' and 'axiom' ==="
-  for f in lean/DZTeardown/Bad.lean lean/Audit/Cheat.lean lean/DZTeardown/Ok.lean; do
+  echo "=== forbidden-token scan with planted 'sorry', 'axiom', 'set_option' and other spellings ==="
+  for f in lean/DZTeardown/Bad.lean lean/Audit/Cheat.lean lean/DZTeardown/Skip.lean lean/DZTeardown/Spell.lean \
+           lean/DZTeardown/Ok.lean; do
     echo "--- $f"
     cat "$TMP/planted/$f"
   done
@@ -68,13 +82,16 @@ check() { # label, expected exit, actual exit
   rc=$?
   sed "s#$TMP#<tmp>#g" "$TMP/out.txt"
   check "planted sources" 1 "$rc"
-  # The two planted lines must be the failures, and the mentions inside comments must not be.
-  for want in "FAIL  lean/Audit/Cheat.lean:2:" "FAIL  lean/DZTeardown/Bad.lean:3:"; do
+  # The planted lines must be the failures; the mentions inside comments and the pretty-printer option must not be.
+  for want in "FAIL  lean/Audit/Cheat.lean:2:" "FAIL  lean/DZTeardown/Bad.lean:3:" "FAIL  lean/DZTeardown/Skip.lean:2:" \
+              "FAIL  lean/DZTeardown/Spell.lean:2:" "FAIL  lean/DZTeardown/Spell.lean:3:" "FAIL  lean/DZTeardown/Spell.lean:4:" \
+              "FAIL  lean/DZTeardown/Spell.lean:5:" "FAIL  lean/DZTeardown/Spell.lean:6:" "FAIL  lean/DZTeardown/Spell.lean:7:"; do
     cases=$((cases + 1))
     if grep -qF "$want" "$TMP/out.txt"; then echo "as expected: reported '$want'"
     else echo "MISMATCH: not reported: '$want'"; bad=$((bad + 1)); fi
   done
-  for unwanted in "FAIL  lean/DZTeardown/Bad.lean:1:" "FAIL  lean/DZTeardown/Ok.lean"; do
+  for unwanted in "FAIL  lean/DZTeardown/Bad.lean:1:" "FAIL  lean/DZTeardown/Skip.lean:1:" "FAIL  lean/DZTeardown/Spell.lean:1:" \
+                  "FAIL  lean/DZTeardown/Ok.lean"; do
     cases=$((cases + 1))
     if grep -qF "$unwanted" "$TMP/out.txt"; then echo "MISMATCH: comment counted as a hit: '$unwanted'"; bad=$((bad + 1))
     else echo "as expected: not reported: '$unwanted'"; fi

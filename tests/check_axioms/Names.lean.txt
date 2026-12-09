@@ -1,0 +1,3 @@
+-- A planted Audit file for the name check of scripts/check_axioms.sh (copied by scripts/negative-tests.sh).
+#print axioms foo
+#print axioms _root_.Bar.baz

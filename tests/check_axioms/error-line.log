@@ -1,0 +1,4 @@
+== lake env lean Audit/Names.lean ==
+'Planted.foo' depends on axioms: [propext]
+'Bar.baz' does not depend on any axioms
+Audit/Names.lean:4:0: error: unknown constant 'Planted.gone'

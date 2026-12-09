@@ -1,0 +1,7 @@
+-- spellings of forbidden constructs that the scan must flag (copied by scripts/negative-tests.sh)
+open Classical in axiom a2 : False
+theorem t0 : True := trivial axiom a4 : False
+@[simp, foo (x := [1])] axiom a6 : False
+theorem t1 : False := sorryAx False false
+attribute [extern "lean_x"] bar
+example : 2 + 2 = 4 := by decide +native

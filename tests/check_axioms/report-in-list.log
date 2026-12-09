@@ -1,0 +1,2 @@
+'Foo.a' depends on axioms: [propext,
+'Foo.b' depends on axioms: [propext]

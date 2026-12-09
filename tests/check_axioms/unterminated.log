@@ -1,0 +1,2 @@
+'Foo.bar' depends on axioms: [propext,
+  Classical.choice,

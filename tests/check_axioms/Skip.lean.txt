@@ -1,0 +1,3 @@
+-- set_option in a comment is fine
+set_option debug.skipKernelTC true in
+theorem skipped : True := trivial
