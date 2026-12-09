@@ -9,8 +9,9 @@ with H_0 = C and H_{m+n} contained in H_m (x) H_n.  This module builds such fami
 
 that is, H_n is the intersection over i of V_i (x) U (x) V_{n-i-r}.  Tensoring with a fixed
 space commutes with intersections of subspaces, so H_{m+n} lies in (H_m (x) V_n) and in
-(V_m (x) H_n), whose intersection is H_m (x) H_n.  The family therefore satisfies the axioms
-for every n for which H_n is nonzero.
+(V_m (x) H_n), whose intersection is H_m (x) H_n.  The family therefore satisfies the inclusion
+axiom; it is a graded Hilbert datum (paper, Section 5) when, in addition, every H_n is nonzero,
+which the tests check.
 
 Two arithmetics are provided: floating point (numpy, any size) and exact rational arithmetic
 (fractions.Fraction, small sizes) for an independent check of the same identities.
