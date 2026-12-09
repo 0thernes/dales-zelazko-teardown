@@ -1,4 +1,5 @@
-# name	color	description  (created by scripts/new-repo.sh --publish; gh label create)
+# name	color	description  (create them once, from the repository root, after publication:
+#   tail -n +3 .github/labels.tsv | while IFS=$'\t' read -r n c d; do gh label create "$n" --color "$c" --description "$d" --force; done )
 bug	d73a4a	Code does something different from its spec or intent (a defect in program logic)
 error	e99695	Wrong number, claim, doc, config, version, build or command
 issue	fbca04	Works and is not wrong, but is unclear, inconsistent, fragile or hard to maintain

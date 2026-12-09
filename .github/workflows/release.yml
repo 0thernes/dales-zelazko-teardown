@@ -1,6 +1,7 @@
 # Runs after a v* tag is pushed. Publishes notes from CHANGELOG.md, artifacts, SHA256SUMS and (on public repos) build provenance attestations.
 # It never gates a push: the tag is already pushed when this starts. Tags are plain annotated tags, never signed.
-# This workflow has not run yet: the repository has no remote and no tag.
+# Its first run follows the first v* tag. The job has continue-on-error: true like every CI job; it starts after the tag
+# is pushed, so it can neither gate nor slow a push (R1).
 # Actions are pinned by full commit SHA. The comment after each pin names the release tag that resolved to that commit
 # on 2026-12-09 (UTC); the major tag (v7 or v4) pointed to the same commit on that date.
 # TODO(fill): owner decides which built files a release carries. Proposal: paper/build/main.pdf, evidence/replay.log and
@@ -20,6 +21,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }

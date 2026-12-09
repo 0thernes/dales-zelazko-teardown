@@ -1,6 +1,8 @@
 # Informational CI: runs on every push to main and reports. It is never a required check and gates nothing.
 # Every job has continue-on-error: true. A red run is a finding to fix in a follow-up commit, never a barrier (R1, R3).
-# This workflow has not run yet: the repository has no remote.
+# Its first run follows the first push of the repository (2026-12-09); no result of it is recorded in the documents.
+# Each job first deletes the committed logs it rewrites, so a skipped step cannot leave an old log to be checked or
+# uploaded as if this run had written it.
 # Actions are pinned by full commit SHA. The comment after each pin names the release tag that resolved to that commit
 # on 2026-12-09 (UTC); the major tag (v7 or v4) pointed to the same commit on that date.
 name: CI
@@ -15,19 +17,22 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+# No concurrency group: a later push or the weekly run must not cancel the run of an earlier push (R3).
 
 jobs:
   lean:
     name: Lean replay and axiom check (Linux)
+    # Not yet measured on a GitHub runner. GitHub documents 4 CPUs, 16 GB of memory and 14 GB of SSD for its standard
+    # Linux runner on public repositories; one Lean process here committed up to 9.0 GB on Windows, and the packages take
+    # about 7.1 GB of disk. Whether the job fits is unverified until its first run.
     runs-on: ubuntu-latest
     continue-on-error: true
     timeout-minutes: 150
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Remove the committed logs this job rewrites
+        run: rm -f evidence/replay.log evidence/axioms.log
       - name: Install elan (the toolchain itself comes from lean/lean-toolchain)
         run: |
           # elan-init.sh from the leanprover/elan release tag v4.5.0 (published 2026-11-30), checked against the SHA-256
@@ -63,8 +68,8 @@ jobs:
           if-no-files-found: warn
 
   lean-windows:
-    # Manual runs only: Windows minutes cost more on private repositories, and each Lean process that imports
-    # Mathlib committed about 7.6 GB on Windows (AGENTS.md, known traps). Start it with "Run workflow".
+    # Manual runs only: it repeats the Linux replay on Windows and takes long; each Lean process that imports Mathlib
+    # committed up to 9.0 GB on Windows (AGENTS.md, known traps). Start it with "Run workflow".
     name: Lean replay (Windows, manual runs only)
     if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
@@ -73,6 +78,8 @@ jobs:
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Remove the committed log this job rewrites
+        run: rm -f evidence/replay.log
       - name: Install elan
         shell: pwsh
         run: |
@@ -111,6 +118,9 @@ jobs:
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # evidence/axioms.log stays, because tests/test_statements.sh reads it.
+      - name: Remove the committed logs this job rewrites
+        run: rm -f evidence/experiments.log evidence/negative-tests.log evidence/script-tests.log evidence/mutation-tests.log
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.9" }   # the interpreter series recorded in evidence/experiments.log
       - run: bash scripts/dev.sh setup python
