@@ -1,12 +1,12 @@
 # Roadmap
 
-TODO(coordinator): the items under Now and Next are proposals taken from the open core items in docs/standard-applicability.md, not decisions by the owner. Confirm, reorder or replace them.
+TODO(fill): owner decides the roadmap. The items under Now and Next are proposals taken from the open core items in docs/standard-applicability.md, not decisions by the owner; confirm, reorder or replace them.
 
 ## Now
 
 - Run `just reproduce` on a clean clone, one Lean process at a time, and commit evidence/replay.log and evidence/axioms.log from that run.
 - Fill CLAIMS.md: every claim of the README and the paper, each with its evidence level, command, test and refutation condition.
-- Fill README.md, LIMITATIONS.md and REPLICATION.md from real runs only.
+- Fill README.md and REPLICATION.md from real runs only (LIMITATIONS.md is filled).
 
 ## Next
 

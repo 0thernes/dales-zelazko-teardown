@@ -6,7 +6,7 @@ body:
     id: finding_class
     attributes:
       label: Finding class
-      description: Pick exactly one. Definitions are in docs/GLOSSARY.md.
+      description: Pick exactly one. Definitions are in docs/glossary.md.
       options:
         - "bug: code does something different from its spec or intent (a defect in program logic)"
         - "error: wrong number, claim, doc, config, version, build or command"

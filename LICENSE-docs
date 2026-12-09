@@ -12,5 +12,9 @@ and the paper sources and builds in paper/. Code (the Lean sources written for t
 scripts, workflows and the justfile) is licensed under the Apache License 2.0: see LICENSE.
 Files copied from third parties keep their own licences: see THIRD_PARTY_NOTICES.md.
 
-TODO(coordinator): state which licence covers the auditors' notes in audit/ and the logs in
-evidence/ (text under CC BY 4.0, or data under another licence), then remove this line.
+Not yet decided: the auditors' notes and results in audit/ and the logs in evidence/. Proposal:
+the notes in audit/ under CC BY 4.0 like the other text, and the logs in evidence/ under CC BY 4.0
+or CC0 1.0 (the owner's playbook gives "CC0 or CC-BY for data"; docs/paper-requirements.md,
+section 5). Records copied from third parties keep their own terms (THIRD_PARTY_NOTICES.md).
+
+TODO(fill): owner decides the licence of audit/ and evidence/, then replaces the paragraph above.

@@ -1,10 +1,10 @@
 # 0001. Record architecture decisions
 
-- Status: accepted
+- Status: proposed
 - Date: 2026-12-08
 - Decider: Alexander S. Donahue (0thernes)
 
-TODO(coordinator): this record was adapted from the Build Standard template by the scaffolding session; confirm that the owner accepts it, then remove this line.
+TODO(fill): owner decides whether to accept this record. The scaffolding session adapted it from the Build Standard template; the owner has not decided yet, so the status is proposed. When the owner decides, change the status here and in docs/adr/README.md.
 
 ## Context
 

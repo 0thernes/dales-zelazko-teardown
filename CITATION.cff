@@ -3,9 +3,11 @@
 # License: this file names the code licence only. Text, the paper and the documentation are CC BY 4.0
 # (LICENSE-docs). A list of licences here may be read as a choice between them, so only one is given.
 # No affiliation is given: there is no company or other entity.
-# TODO(coordinator): run cffconvert --validate -i CITATION.cff (cffconvert was not installed when this file was written).
-# TODO(coordinator): add repository-code: "https://github.com/0thernes/dales-zelazko-teardown" once the repository exists on GitHub.
-# TODO(coordinator): add the Zenodo DOI (doi:) and the SWHID (identifiers:) once they exist.
+# Checked on 2026-12-09 (UTC): valid against the CFF 1.2.0 JSON schema (schema.json at tag 1.2.0 of
+# citation-file-format/citation-file-format) with Python jsonschema 4.25.1, which also rejected three deliberately
+# broken copies. cffconvert itself was not installed.
+# TODO(fill): add repository-code: "https://github.com/0thernes/dales-zelazko-teardown" once the owner has published the repository.
+# TODO(fill): add the Zenodo DOI (doi:) and the SWHID (identifiers:) once the first release has them.
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "dales-zelazko-teardown"

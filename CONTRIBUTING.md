@@ -26,7 +26,8 @@ Without `just`, run `bash scripts/dev.sh <command>` with the same command names.
 
 - Never edit the verbatim upstream files in lean/Upstream/, lean/OMAStatements/ and upstream/. Their SHA-256 hashes are in evidence/upstream.sha256, and scripts/replay.sh stops if they differ.
 - Never run the upstream shell scripts (upstream/pr/tools_check.sh).
-- Run one Lean process that imports Mathlib at a time: on Windows each one commits about 6 GB of memory.
+- Run one Lean process that imports Mathlib at a time: on Windows each one committed 7.6 to 9.0 GB of memory on
+  2026-12-09 (evidence/memory-samples.log).
 - Our own theorems go in lean/DZTeardown/. Give every headline theorem a `#print axioms` line in lean/Audit/Axioms.lean or lean/Audit/AxiomsExtras.lean, so that `just axioms` checks it, and import its module from the root module lean/DZTeardown.lean so that `lake build DZTeardown` builds it.
 - No `sorry`, `admit`, `native_decide` or custom `axiom` in lean/DZTeardown/ or lean/Audit/ (scripts/check_axioms.sh reports any).
 

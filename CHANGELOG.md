@@ -20,12 +20,74 @@ All notable changes to this project are documented in this file. The format is b
   (`audit/REPORT.md`, `audit/results/`).
 - Paper `paper/main.tex`: the replay, the dichotomy, the corrected Corollary 1.2, the consequences
   for radical Banach algebras, the history of the problems involved and the audit's errata.
-- Falsification tests for the paper's Section 5 (`experiments/`), negative tests of the axiom
-  checker (`scripts/negative-tests.sh`, fixtures in `tests/check_axioms/`, results in
-  `evidence/negative-tests.log`) and a regression test for the interpreter choice
-  (`tests/test_dev_python.sh`); `just test` runs all of them.
+- Numerical checks of the paper's Section 5 (`experiments/`, log in
+  `evidence/experiments.log`), negative tests of the axiom checker (`scripts/negative-tests.sh`,
+  fixtures in `tests/check_axioms/`, results in `evidence/negative-tests.log`) and a regression test
+  for the interpreter choice (`tests/test_dev_python.sh`); `just test` runs all of them.
+- Tests of the scripts with fake `lean`, `lake` and `python` programs (`just script-tests`, log in
+  `evidence/script-tests.log`): `tests/test_replay.sh` checks the order of the replay's Lake calls,
+  that a changed or unrecorded upstream file stops the replay before any build, and that a failed
+  build ends it; `tests/test_dev_lake_order.sh` checks that `just build` and `just axioms` ask Lake
+  for one target at a time.
+- Mutation tests (`scripts/mutation-tests.sh`, `just mutation-tests`, log in
+  `evidence/mutation-tests.log`): each mutant breaks one safeguard of the scripts, or one claim or
+  function of the Python tests, in a temporary copy, and the matching test must fail.
+- Lean theorem `forall_exists_wordProduct_inv_pow_le_norm`: Corollary 3.5 of the paper for every
+  left decomposition constant `C`, not only for some constant; `exists_pos_forall_exists_wordProduct_le_norm`
+  is now derived from it.
+- `docs/architecture.md`, `docs/configuration.md` and `docs/run-log.md`.
+- A golden check of the statements of our theorems (`scripts/check_statements.sh`,
+  `tests/golden/statements.txt`): `just axioms` compares the `#check` output of all 35 reported
+  declarations with the golden file, so a weakened statement fails although the kernel would
+  accept it. Tests: `tests/test_statements.sh`; mutant S10.
+- Negative tests of the command boundaries (`tests/test_dev_cli.sh`): an unknown command, an
+  unknown setup stack, a malformed release version and a missing log are rejected; mutant S11.
+- A determinism test (`tests/test_determinism.sh`): two runs of the Python checks with the same
+  seeds print identical output; mutant P9 unseeds the control test and must be caught.
+- `just paper` writes `evidence/paper-build.log`, with the SHA-256 of the sources and of the PDF.
+- Each log records the SHA-256 of its own driver and fixtures: `scripts/replay.sh` and
+  `lean/Audit/Replay.lean` in replay.log, `scripts/negative-tests.sh` and `tests/check_axioms/*` in
+  negative-tests.log, `scripts/mutation-tests.sh` in mutation-tests.log.
 - Repository files of the owner's Build Standard: task runner, informational CI, claims ledger,
   limitations, replication protocol, citation metadata, agent entry points.
+
+### Changed
+
+- ADR 0001 had been marked accepted before the owner decided; it is now proposed, in
+  `docs/adr/0001-record-architecture-decisions.md` and `docs/adr/README.md`.
+- `audit/REPORT.md`: row M03 states the preprint's fibre hypothesis, and the quotation of its
+  "second independent 50-module Lean 4 formalization" is verbatim.
+- README, REPLICATION.md, CONTRIBUTING.md and docs/faq.md: the command that ran is named as
+  `bash scripts/dev.sh reproduce` (`just` was not installed); the behaviour of each command on a
+  failure is described correctly; the memory figures follow `evidence/memory-samples.log`; the
+  expected axiom list allows the two-axiom report of `wordProducts_const`.
+- `docs/FAQ.md`, `docs/GLOSSARY.md` and `docs/THREAT_MODEL.md` are now `docs/faq.md`,
+  `docs/glossary.md` and `docs/threat-model.md`, the names the Build Standard's audit looks for.
+- Four Lean docstrings (`hasFiniteCodim_augIdeal`, `exists_sub_smul_one_mem_augIdeal`,
+  `isMaximal_augIdeal` and the module header of `CounterexampleExtras`) said "codimension one";
+  the theorems state that every element is a scalar plus an element of the ideal, which gives
+  codimension at most one. The docstrings now say so.
+- The Python tests are described as what they are. The C8, C9 and C10 checks assert inequalities
+  that hold for every subspace of V_n (the diagonal of a projector sums to its rank and lies in
+  [0, 1]; Cauchy-Schwarz), so on correct code they cannot fail: they are consistency checks of the
+  paper's identities and of the model code, not falsification tests. A control test,
+  `test_axiom_check_detects_a_broken_family`, shows that the checks which depend on the axiom
+  H_{m+n} ⊆ H_m ⊗ H_n fail on a family that violates it. The test tags now use the claims ledger
+  IDs (C8, C9, C10).
+- Paper, from the original of Dixon and Müller (1992), read on 2026-12-09: Remark 5.4 now compares
+  the radical J with their Theorem 1 algebra, which is uniformly topologically nil and not
+  topologically nilpotent but, by the estimate in their proof, finitely quasinilpotent; so J is
+  the example that separates uniform topological nilness from finite quasinilpotence. The SHA-256
+  of every copy of the literature read is in `evidence/literature-copies.md`.
+- Paper, the other findings of the first hardening pass: Section 2 covers algebras that are not
+  unital; the proofs of Corollaries 3.8, 3.10 and 4.3 are complete; FT78 is cited by theorem
+  number; Section 5.3 quotes the printed claim and states its witness for every datum; the
+  bibliography gains Dixon (1991) and Shul'man (1984) and checked DOIs; quotations of the
+  preprint are verbatim.
+- Paper: Table 2 now says which parts of Theorem 3.4 and Corollary 3.5 are kernel-checked; the
+  introduction and the closing section say that the statements in Table 2 are kernel-checked to
+  the extent stated there; Proposition 4.1 is no longer called a special case of Dales and
+  Żelazko's Lemma 2.9, which assumes a complex algebra and a two-sided ideal of finite codimension.
 
 ### Fixed
 
@@ -37,6 +99,17 @@ All notable changes to this project are documented in this file. The format is b
 - `just axioms` built the library with a single `lake build DZTeardown`, which compiles independent
   modules in parallel; two Lean processes that import Mathlib can exhaust memory. It now builds one
   module at a time and records the SHA-256 of the sources it checked in `evidence/axioms.log`.
+  Regression test: `tests/test_dev_lake_order.sh`.
+- `scripts/replay.sh` built both upstream libraries with one `lake build OMAStatements Upstream`.
+  On 2026-12-09 Lake then compiled two modules at once, each Lean process committing about 7.6 GB
+  (`evidence/interrupted-run-2026-12-09/`). Step 2 now asks Lake for one library at a time.
+  Regression test: `tests/test_replay.sh`, case 1.
+- `just build` ran a plain `lake build`, which compiles independent modules in parallel. It now
+  builds one target at a time, in dependency order. Regression test: `tests/test_dev_lake_order.sh`.
+- The test of Theorem 5.2 also used window constraints with dim U = 2, whose fibers vanish for
+  n ≥ 3, and skipped those fibers without saying so; such a model is not a graded Hilbert datum.
+  Every model must now have nonzero fibers. Regression test: `test_zero_fiber_is_rejected` in
+  `experiments/test_graded_models.py` (mutant P8 of `scripts/mutation-tests.sh`).
 
 No version has been released or tagged yet. `VERSION` holds 0.1.0, the version the first release
 will carry; at that release the entries above move under a `## [0.1.0] - YYYY-MM-DD` heading.

@@ -82,4 +82,4 @@ For answers to common questions about this code of conduct, see the FAQ at [http
 [FAQ]: https://www.contributor-covenant.org/faq
 [translations]: https://www.contributor-covenant.org/translations
 
-<!-- TODO(coordinator): confirm that https://github.com/0thernes shows a working contact method before the repository is published (Build Standard A15 needs a real contact method; no email address is written in this repository). -->
+<!-- TODO(fill): owner decides the contact method for conduct reports and checks that it works before the repository is published (Build Standard A15 needs a real contact method; no email address is written in this repository). On 2026-12-09 (UTC) the public profile https://github.com/0thernes listed a website link and an X (Twitter) username, and no public email address. -->

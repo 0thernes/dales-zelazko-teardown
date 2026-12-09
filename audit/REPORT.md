@@ -17,7 +17,7 @@ not been reviewed by a human mathematician.
 2. **The paper is not ready for publication as written.** Its main theorem is true, but the proof
    of Corollary 1.2 is invalid (M01), the paper says the whole proof is machine-checked when the
    Lean file proves only the negation of the conjecture (V01), its account of who replayed and
-   checked the proof overstates the public record, and its "second independent formalization of
+   checked the proof overstates the public record, and its "second independent 50-module Lean 4 formalization of
    the same counterexample" is neither independent nor of the same counterexample (P01–P05,
    P04), and its history and bibliography
    contain a non-existent reference, a wrong title, a misdated and misnamed open problem and
@@ -75,7 +75,7 @@ conflict, gap, hole, blindspot. Severity: **fatal** (breaks Theorem 1.1 or the L
 | --- | --- | --- | --- | --- | --- | --- |
 | M01 | error | major | p. 2, proof of Corollary 1.2 | The printed proof is invalid. It never defines "the unweighted free ℓ¹ algebra" and asserts without argument that a map from it onto J_g is surjective. Under each reading the map fails: from ℓ¹ of words it is compact, and a compact operator cannot map onto an infinite-dimensional space; the two norms involved are provably inequivalent on the actual tower (P1). The compactness step uses only ρ < 1, which also holds for the generators x1/2, x2/2 of the same ideal, so the argument would prove dim J_g < ∞. The corollary itself is true given Theorem 1.1: our Theorem A gives ρ ≥ 1/C and our trace identity gives ρ ≥ 2^{-1/2}. | P1#1, L-A#8, L-B#5, P7#9, ours (`experiments/test_graded_models.py::test_printed_corollary_argument_proves_too_much`) | Confirmed major: under each reading of the undefined domain the map is not onto, unbounded, or never compact; a toy model with weight √n satisfies the hypothesis with θ = 0.8 and the map is not onto |
 | M02 | error | minor | p. 2, parenthesis at the end of the proof of Corollary 1.2 | "ρ(F) ≥ 1/2 in the weighted norm" is true (ρ ≥ 2^{-1/2}) but no argument is given. "ρ(F) = 1 in the unweighted quotient norm" concerns the completion in a norm inequivalent to ‖·‖_g, not J_g; for norms of the form Σ e^{g(l)}‖a_l‖₂ with g(n) = o(n) the joint spectral radius does not depend on g, and the value 1 is unproved. What is proved: 2^{-1/2} ≤ ρ(x1, x2) ≤ 1. | P1#3, ours | – |
-| M03 | error | minor | p. 2, §1.1 item 1 | The overview claims that splitting by the last letter gives exact two-generator generation in "any graded Banach algebra". It needs a weight condition such as g non-decreasing, which Proposition 3.2 uses correctly. P1 gives a counter-model with weight e^{-n²}. | P1#5 | – |
+| M03 | error | minor | p. 2, §1.1 item 1 | The overview claims that splitting by the last letter gives exact two-generator generation in "any graded Banach algebra whose fibers satisfy H_n ⊆ H_{n−1} ⊗ H_1". It also needs a weight condition such as g non-decreasing, which Proposition 3.2 uses correctly. P1 gives a counter-model with weight e^{-n²}. | P1#5 | – |
 | M04 | issue | minor | p. 5, proof of Lemma 3.3 | "Thus every element outside J_g is invertible" skips the rescaling x = x_0(1 + c) with c ∈ J_g and the grouping bound that makes Σ(−1)^k c^k converge from one n with ‖cⁿ‖ < 1. The steps to "Jacobson radical", "codimension 1" and "unique maximal right ideal" are not written. Each is a one-line fix; the Lean file does the rescaling (lines 3286–3293). | P3#3, P1#6 | – |
 | M05 | issue | minor | p. 4, Lemma 3.1(e); p. 6, end of the proof of Lemma 5.1 | Part (e) needs T_{j−1} ≤ M_j < T_j, which holds for the paper's parameters but is neither stated nor cited; without it (e) is false (P3 gives explicit thresholds). The proof of Lemma 5.1 cites (e), a one-stage bound, for a sum over stages; the multi-stage bound holds by monotonicity but is not written. | P3#4, P6#3 | – |
 | M06 | issue | minor | p. 6, Kronecker paragraph and proof of Theorem 4.5 | Marking only the short components with t^{e(l)} does not make the coefficient of t^{code(b)} isolate bucket b, because code(b) sums over all factors; marking every factor (as the Lean file does, lines 5376–5378 and 6079–6081) fixes it. e(l), Base and code(b) are never defined. | P5#1 | – |
@@ -137,7 +137,7 @@ conflict, gap, hole, blindspot. Severity: **fatal** (breaks Theorem 1.1 or the L
 
 Kernel-checked in `../lean/DZTeardown/`. Every declaration listed in `../lean/Audit/Axioms.lean`
 and `../lean/Audit/AxiomsExtras.lean` depends only on `propext`, `Classical.choice` and
-`Quot.sound` (`../evidence/axioms.log`, `../evidence/ours-extras.log`).
+`Quot.sound` (`../evidence/axioms.log`, which holds the reports of both files).
 
 - The finiteness dichotomy (`Dichotomy.lean`): if finitely many elements generate a left ideal of
   finite codimension in a Banach algebra and all products of k of them are small enough, the

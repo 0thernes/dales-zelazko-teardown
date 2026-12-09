@@ -13,5 +13,5 @@ body:
     attributes:
       label: Checks
       options:
-        - label: I checked docs/FAQ.md and the README.
+        - label: I checked docs/faq.md and the README.
           required: true

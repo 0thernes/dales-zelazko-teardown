@@ -16,9 +16,10 @@ After every change to this file, run `just llms` so that llms-full.txt is regene
 - Layout:
   - lean/: the Lake workspace. lean/Upstream/ and lean/OMAStatements/ hold verbatim upstream files; lean/DZTeardown/ holds our own theorems; lean/Audit/ holds the replay guards and axiom reports (no mathematics).
   - upstream/pr/: verbatim copies of the files and records of pull request lefttosolve2/open-math-agents#227766. upstream/paper/ is ignored by git: the audited PDF has no stated licence and must not be redistributed; only its SHA-256 is kept.
-  - audit/: auditors' notes and results. evidence/: hashes and logs from real runs. experiments/: Python falsification tests. paper/: LaTeX sources of the paper (paper/build/ is build output and ignored).
-  - scripts/: replay.sh (kernel replay), check_axioms.sh (axiom and forbidden-token check), dev.sh (backend of the task runner), audit-repo.sh and Audit-Repo.ps1 (standard audit), render_pdf_pages.py (renders PDF pages to PNG for auditors).
-  - docs/: build-standard.md (copy of the standard), adr/ (decision records), standard-applicability.md, paper-requirements.md, FAQ.md, GLOSSARY.md, THREAT_MODEL.md.
+  - audit/: auditors' notes and results. evidence/: hashes and logs from real runs. experiments/: Python numerical checks of Section 5 of the paper. paper/: LaTeX sources of the paper (paper/build/ is build output and ignored).
+  - scripts/: replay.sh (kernel replay), check_axioms.sh (axiom and forbidden-token check), check_statements.sh (the statements of our theorems against tests/golden/statements.txt), negative-tests.sh (bad inputs the checker must reject), mutation-tests.sh (breaks each safeguard in a temporary copy; a test must fail), dev.sh (backend of the task runner), audit-repo.sh and Audit-Repo.ps1 (standard audit), render_pdf_pages.py (renders PDF pages to PNG for auditors), memory-sampler.ps1 (Windows: samples the memory of the Lean processes during a run).
+  - tests/: fixtures for scripts/negative-tests.sh (tests/check_axioms/), the golden statements (tests/golden/statements.txt), and tests of the scripts (tests/test_*.sh: the replay's order and stops, dev.sh's Lake calls, its choice of Python and its argument checks, the statement check, and the determinism of the Python checks).
+  - docs/: build-standard.md (copy of the standard), adr/ (decision records), standard-applicability.md, paper-requirements.md, architecture.md, configuration.md, run-log.md, faq.md, glossary.md, threat-model.md.
 - Status: experimental (change to active, maintenance-only or archived when true)
 - Owner's standing rules for this project (quoted with sources in docs/paper-requirements.md): no signing of commits or tags; CI and checklists only report and never block a commit or push; messages to outside communities (Lean Zulip, GitHub comments, editors, reviewers) are written by the owner, never drafted for posting by an agent; AI is a tool, never an author.
 
@@ -27,13 +28,15 @@ After every change to this file, run `just llms` so that llms-full.txt is regene
 Use the task runner (A31). The justfile delegates to scripts/dev.sh; `bash scripts/dev.sh <command>` is the same thing without just. Run Lean steps strictly one at a time.
 
 - just setup: elan installs the toolchain pinned in lean/lean-toolchain; inside lean/, `lake exe cache get` fetches the Mathlib build cache; Python packages from requirements.txt
-- just build: `lake build` inside lean/ (OMAStatements, Upstream, DZTeardown)
-- just test: scripts/replay.sh, then scripts/check_axioms.sh, then the Python tests in experiments/
-- just axioms: build DZTeardown and check the axioms of our own theorems (lean/Audit/Axioms.lean and lean/Audit/AxiomsExtras.lean); writes evidence/axioms.log
-- just experiments: the Python tests in experiments/ only
+- just build: `lake build` inside lean/, one target at a time in dependency order (OMAStatements, Upstream, then the DZTeardown modules)
+- just test: scripts/replay.sh, scripts/check_axioms.sh, scripts/negative-tests.sh, the script tests tests/test_*.sh, scripts/mutation-tests.sh, then the Python tests in experiments/
+- just axioms: build every Lean target one at a time and check the axioms of our own theorems (lean/Audit/Axioms.lean and lean/Audit/AxiomsExtras.lean); writes evidence/axioms.log (or AXIOMS_LOG), then runs scripts/check_axioms.sh and scripts/check_statements.sh on it
+- just experiments: the Python tests in experiments/ only; writes evidence/experiments.log
+- just script-tests: tests of the scripts with fake lean, lake and python programs (no Lean process starts); writes evidence/script-tests.log
+- just mutation-tests: breaks each safeguard and each Python-tested claim in a temporary copy and checks that a test fails; writes evidence/mutation-tests.log
 - just lint: linters, report-only
 - just bench: prints that no benchmarks apply (the project states no speed or efficiency claim)
-- just paper: builds paper/main.tex with tectonic into paper/build/
+- just paper: builds paper/main.tex with tectonic into paper/build/; writes evidence/paper-build.log
 - just reproduce: clean replay end to end into evidence/ (removes lean/.lake/build first; keeps the Mathlib cache)
 - just audit: score this repo against the standard (scripts/audit-repo.sh)
 - just llms: regenerate llms-full.txt from AGENTS.md and docs/build-standard.md
@@ -201,11 +204,18 @@ Part B: Verification Ladder: prove it isn't BS
 
 ## Known traps
 
-- Never run more than one Lean process that imports Mathlib at a time on a machine with less than about 64 GB of commit memory: each commits about 6 GB on Windows.
-- The upstream files are verbatim: never edit them; their hashes are in `evidence/upstream.sha256`.
-- Never run the upstream shell scripts.
-- Paths contain a space: quote them.
-- Run `lean --version` and `lake --version` inside lean/: elan takes the toolchain from lean/lean-toolchain, and there is no lean-toolchain at the repository root.
+- Run one Lean process that imports Mathlib at a time, sub-agents included. On Windows each one committed 7.6 to 9.0 GB of memory on 2026-12-09 (evidence/memory-samples.log, evidence/interrupted-run-2026-12-09/); on 2026-12-08 several at once hit the Windows commit limit, and builds failed with "failed to read file ... .olean" and exit code 0xC000012D (evidence/shared-workspace-runs/replay-attempt2-out-of-memory.log).
+- One `lake build` call with several targets, or a plain `lake build`, lets Lake compile independent modules in parallel: two Lean processes. The scripts ask Lake for one target at a time (LEAN_TARGETS in scripts/dev.sh; step 2 of scripts/replay.sh), and tests/test_replay.sh and tests/test_dev_lake_order.sh check that.
+- Never edit, reformat or re-encode lean/Upstream/, lean/OMAStatements/ or upstream/. scripts/replay.sh compares the two Lean files with their SHA-256 in evidence/upstream.sha256 and stops before building if either differs; .gitattributes marks these paths `-text`.
+- Never run the upstream shell scripts (upstream/pr/tools_check.sh).
 - lean/OMAStatements/S_dales_zelazko_conjecture.lean states the open problem with `sorry` on purpose, so its build prints `declaration uses sorry`. That warning is expected; the replay checks the negation of the statement's type, and scripts/check_axioms.sh rejects `sorryAx` in any axiom report.
+- `just reproduce` (scripts/dev.sh reproduce) deletes lean/.lake/build, the compiled output of this workspace, before it rebuilds; the Mathlib cache in lean/.lake/packages stays. Do not start it while another session uses those build files.
+- Paths contain spaces: quote them, or use `-LiteralPath` in PowerShell.
+- Never create a drive-letter mapping (`subst`, `net use`, `New-PSDrive -Persist`) to get around a path with spaces; quote the path instead. The owner does not want drive-letter mappings on this machine.
+- Run `lean --version` and `lake --version` inside lean/: elan takes the toolchain from lean/lean-toolchain, and there is no lean-toolchain at the repository root.
 - evidence/upstream.sha256 also lists the upstream/paper/ files, which are not in git. Check single entries (as scripts/replay.sh does); `sha256sum -c` over the whole file reports those files as missing.
-- Placeholders in this repository are written `TODO(coordinator): ...`. The standard's audit script detects only `TODO(fill)`, so its partial counts understate the open work.
+- Logs can capture absolute local paths that contain the local user name: two logs in evidence/shared-workspace-runs/ had to be redacted (audit/REPLAY.md). Check a new log before committing it.
+- Write open placeholders as `TODO(fill): ...`. scripts/audit-repo.sh counts only that spelling, so a placeholder written any other way is not counted.
+- If a statement in lean/Audit/Axioms.lean or AxiomsExtras.lean changes on purpose, `just axioms` fails at scripts/check_statements.sh. Review the new statements with `bash scripts/check_statements.sh --print`, write them to tests/golden/statements.txt, and say why in the commit.
+- The Python checks of claims C8 to C10 assert inequalities that hold for every subspace, so they cannot refute those claims; do not call them falsification tests. Their value is in catching wrong constants and wrong model code (scripts/mutation-tests.sh).
+- A change to scripts/, tests/, experiments/ or lean/ makes the SHA-256 lines in the evidence logs stale. Rerun `just reproduce` (or the matching `just` command) before relying on those logs, and commit new logs together with the files they describe or right after them.

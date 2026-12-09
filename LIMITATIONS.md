@@ -38,18 +38,22 @@ names the evidence it rests on.
 
 | Platform | Status | Evidence |
 |---|---|---|
-| Windows 11, x86-64 (Git Bash) | Tested: upstream replay, our Lean development, Python tests, paper build | [evidence/replay.log](evidence/replay.log), [evidence/axioms.log](evidence/axioms.log), [evidence/experiments.log](evidence/experiments.log), [evidence/shared-workspace-runs/](evidence/shared-workspace-runs/) |
+| Windows 11, x86-64 (Git Bash) | Tested: upstream replay, our Lean development, Python checks, script and mutation tests, paper build | [evidence/replay.log](evidence/replay.log), [evidence/axioms.log](evidence/axioms.log), [evidence/experiments.log](evidence/experiments.log), [evidence/shared-workspace-runs/](evidence/shared-workspace-runs/), [evidence/paper-build.log](evidence/paper-build.log) |
 | Linux (Ubuntu under WSL on the same computer) | Upstream replay and `Dichotomy.lean` compiled and re-checked by other agent sessions | [evidence/independent-replays/](evidence/independent-replays/README.md) |
 | macOS | Not tested | none |
 
 ## Sample sizes and statistics
 
 The Lean results are proofs, not samples. The Python tests in [experiments/](experiments/) are
-falsification tests on finite models: five seeds (11, 23, 37, 41, 59), window-constraint models
-with block length 2 and constraint dimension 2 or 3, degrees up to 9 (vectors of length 512) in
-floating point with tolerances between 1e-12 and 1e-7, and one rational model up to degree 6 in
-exact arithmetic. A failure would refute the claim tested; a pass proves nothing beyond the cases
-run. No statistics are computed, and none are needed for the claims made.
+numerical checks on finite models: five seeds (11, 23, 37, 41, 59), window-constraint models with
+block length 2 and constraint dimension 3 (every fiber nonzero, as a graded Hilbert datum
+requires), degrees up to 9 (vectors of length 512) in floating point with tolerances between
+1e-12 and 1e-7, one rational model up to degree 6 in exact arithmetic, and one deliberately broken
+family as a control. The checks of claims C8 to C10 assert inequalities that hold for every
+subspace (the diagonal of a projector sums to its rank and lies in [0, 1]; Cauchy-Schwarz), so
+they cannot refute those claims: they check the stated constants and the model code, which
+`scripts/mutation-tests.sh` shows they do. The claims rest on the paper proofs. No statistics are
+computed, and none are needed for the claims made.
 
 ## Literal versus metaphor
 
@@ -68,5 +72,8 @@ None recorded.
 
 ## Corrections to past claims
 
-None: nothing has been released yet. Corrections made after a release will be listed here and in
-[CHANGELOG.md](CHANGELOG.md).
+Nothing has been released yet. Claims that were corrected before a release are recorded in
+[CHANGELOG.md](CHANGELOG.md) under Unreleased (Changed and Fixed): for example docstrings that said
+"codimension one", Python checks once called falsification tests, ADR 0001 once marked accepted,
+and a paper remark that cited Dixon and Müller (1992) at second hand. Corrections made after a
+release will be listed here and in the CHANGELOG.

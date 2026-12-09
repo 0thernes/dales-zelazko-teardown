@@ -1,89 +1,178 @@
-<!--
-SKELETON written by the scaffolding session on 2026-12-08. Fill every TODO(coordinator) line from real runs only (hard rule R6).
-Standard items and their exact requirements (Build Standard for LLMs v1.2.0, docs/build-standard.md):
-
-A01 README with a one-line purpose [core]
-  How: Open README.md with the project name, a single sentence stating what it does and for whom, then status, quickstart,
-  usage, results or screenshots, architecture pointer, limitations, license. Keep the top screen scannable; push depth into docs/.
-  Done when: README.md exists at the repo root; its first non-heading sentence states what the project does; it links to
-  quickstart, usage, license and limitations; every command in it runs as written from a clean clone.
-
-A03 Quickstart that works from a clean clone [core]
-  How: Write the shortest path: prerequisites with exact versions, clone, install, run, expected output. Provide it per OS
-  where it differs. Test it in a clean container or fresh VM and paste the real expected output.
-  Done when: Running the quickstart commands verbatim in a clean environment produces the documented expected output with
-  zero undocumented steps.
-
-A04 Usage examples [core]
-  How: Document the main commands, flags, API calls or UI flows with copy-paste examples and their real outputs. Cover the
-  common path, one advanced path and one failure path. Keep examples executable and test them.
-  Done when: Each documented example runs and its shown output matches actual output; at least one error case is documented.
-
-A38 Accessibility and internationalization [core] (no UI here, so only the locale part applies)
-  Done when: If there is a UI, an automated scan reports zero serious or critical violations and a keyboard-only pass
-  completes the main flow; user-facing strings are not hard-coded in logic and the README states the supported locales.
-
-A42 Maintenance status [recommended]
-  How: State the status in the README (badge or line) using a fixed vocabulary: experimental, active, maintenance-only, archived.
-  Done when: README declares one status from the fixed vocabulary and it matches recent activity.
-
-B41 Limitations and real-vs-metaphor [core]
-  How: Add a Limitations section to the README: what is not tested, which platforms are untested, sample-size caveats, known
-  bugs, and a table separating literal claims from metaphors or marketing language. Record corrections to past claims openly.
-  Done when: README has a Limitations section listing at least the untested platforms, sample-size caveats and any
-  metaphorical language; past corrections are recorded in the CHANGELOG.
-
-B44 Independent replication [advanced]
-  Done when: At least one replication report from a different machine and operator is linked from the README with its outcome.
-
-From the owner's research playbook (docs/paper-requirements.md has the sources):
-  - Gold Standard Release Checklist, item 4: "The exact `#print axioms` output of every headline theorem is pasted in the
-    README and regenerated in CI (CI reports drift; it doesn't block)."
-  - Section 5, item 6: "no 'breakthrough' or 'solves' unless the statement is fully kernel-checked and fidelity-audited."
-  - Every number or claim below needs a row in CLAIMS.md with its evidence level.
--->
-
 # dales-zelazko-teardown
 
-Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds.
+Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture,
+with a formalized finiteness dichotomy that says when the conjecture does hold, for researchers in
+Banach algebras and for anyone who wants to check the claim or reuse the Lean code.
 
-TODO(coordinator): say for whom (A01: "what it does and for whom").
+[Quickstart](#quickstart) · [Usage](#usage) · [Results](#results) · [Limitations](#limitations) · [Paper](paper/main.tex) · [Audit](audit/REPORT.md) · [License](#license)
 
-[Quickstart](#quickstart) · [Usage](#usage) · [Results](#results) · [Limitations](#limitations) · [License](#license)
+Status: experimental (not yet released). Locales: English only. Nothing here has been refereed.
 
-TODO(coordinator): badge row (CI, release, licence, status) once the repository is public and CI has run (A02).
+## In one paragraph
 
-Status: experimental. Locales: English only.
+On 8 December 2026 a preprint and a Lean 4 file (pull request
+[lefttosolve2/open-math-agents#227766](https://github.com/lefttosolve2/open-math-agents/pull/227766))
+claimed that the Dales–Żelazko conjecture is false: there is an infinite-dimensional unital Banach
+algebra in which every maximal left ideal is finitely generated. We compiled the Lean file with the
+platform's pinned toolchain, re-proved its final theorem against our own spelled-out statement of
+the conjecture and re-checked it with `leanchecker`: **the counterexample stands**, using only the
+axioms `propext`, `Classical.choice` and `Quot.sound`. In place of the conjecture we prove, and
+formalize, a dichotomy for finitely generated left ideals of finite codimension. It shows that for
+a semilocal Banach algebra whose maximal left ideals are finitely generated, the conjecture holds
+exactly when the radical is finitely quasinilpotent, so every semilocal counterexample must have a
+radical like this one's. We also audited the preprint: its main theorem is
+unaffected, but one corollary has an invalid proof (we give a valid one), its claims of machine
+verification and of independent replication overstate the record, and one reference does not
+exist.
 
 ## Quickstart
 
-TODO(coordinator): prerequisites with exact versions (elan and the toolchain in lean/lean-toolchain, Python, bash, optionally just and tectonic), the memory needed for one Lean process that imports Mathlib, and the platforms tried.
+Prerequisites: [elan](https://github.com/leanprover/elan) (it installs Lean 4.33.1 from
+`lean/lean-toolchain`), git, bash (Git Bash on Windows), Python 3 with `numpy==2.0.2`, about 7 GB
+of disk for Mathlib and the other Lean packages (7.1 GB measured here), and memory for **one** Lean
+process at a time (7.6 to 9.0 GB of commit per Lean process on Windows in our runs). Tested on Windows 11; the
+upstream replay and `Dichotomy.lean` were also compiled on Ubuntu under WSL by other agent
+sessions. See [REPLICATION.md](REPLICATION.md).
 
-TODO(coordinator): run these verbatim in a clean clone, then replace this line with the commands and their real output: `just setup` (or `bash scripts/dev.sh setup`), then `just test` (or `bash scripts/dev.sh test`).
+```bash
+bash scripts/dev.sh setup        # or: just setup
+bash scripts/dev.sh test         # or: just test
+```
+
+On the Windows 11 machine, `bash scripts/dev.sh reproduce` (setup, the steps of `just test`, then
+`just axioms`, from a clean build; `just` itself was not installed there) ran from 03:07 to 03:49
+UTC on 2026-12-09, while another session also ran Lean on the machine. Among its output were
+these summary lines (copied from [evidence/reproduce-console.log](evidence/reproduce-console.log)):
+
+```text
+RESULT: PASS (every step exited 0; now run scripts/check_axioms.sh on evidence/replay.log)
+RESULT: PASS
+NEGATIVE TESTS: PASS (9 of 9 checks as expected)
+test_determinism: PASS (two runs with the same seeds, identical output)
+test_dev_cli: PASS (4 of 4 cases)
+test_dev_lake_order: PASS (2 of 2 cases)
+test_dev_python: PASS
+test_replay: PASS (4 of 4 cases)
+test_statements: PASS (4 of 4 cases)
+MUTATION TESTS: PASS (13 of 13 baselines passed; 20 of 20 mutants caught)
+8/8 passed
+STATEMENTS: PASS (35 statements in 126 lines, identical to tests/golden/statements.txt)
+```
 
 ## Usage
 
-TODO(coordinator): the main commands with real outputs: `just test`, `just axioms`, `just reproduce`, `just paper`; one advanced path; one failure path (for example the hash mismatch message of scripts/replay.sh).
+| Command | What it does | Output |
+|---|---|---|
+| `just test` | kernel replay of the upstream proof (`scripts/replay.sh`), axiom check, negative tests of the axiom checker, script tests, mutation tests, Python tests | `evidence/replay.log`, `evidence/negative-tests.log`, `evidence/script-tests.log`, `evidence/mutation-tests.log`, `evidence/experiments.log` |
+| `just axioms` | builds every Lean target one at a time and prints and checks the axioms of every reported declaration | `evidence/axioms.log` |
+| `just experiments` | the Python checks only | `evidence/experiments.log` |
+| `just script-tests` | tests of the scripts with fake `lean`, `lake` and `python` programs (no Lean process starts) | `evidence/script-tests.log` |
+| `just mutation-tests` | breaks each safeguard and each tested constant in a temporary copy and checks that a test fails | `evidence/mutation-tests.log` |
+| `just reproduce` | setup, then all of the above from a clean `lean/.lake/build`, one Lean process at a time | all of the logs above |
+| `just paper` | builds `paper/main.tex` with tectonic | `paper/build/main.pdf`, `evidence/paper-build.log` |
+
+Without `just`, run `bash scripts/dev.sh <command>`. When a step fails, the command prints
+`[dev] failed (<exit code>): <command>` and exits with status 1 at the end. `test` still runs its
+remaining steps; `build` stops at the first Lean target that fails, `axioms` stops building at the
+first failure but still checks the log it wrote, and `reproduce` stops when setup fails. An
+unknown command, an unknown setup stack or a malformed release version is rejected with status 2
+before anything runs (`tests/test_dev_cli.sh`).
+`scripts/check_axioms.sh` prints one `FAIL` line for each unapproved axiom, missing report or
+forbidden token and ends with `RESULT: FAIL`; examples are in
+[evidence/negative-tests.log](evidence/negative-tests.log).
 
 ## Results
 
-TODO(coordinator): the headline results, each with its CLAIMS.md id and evidence level. Paste the exact `#print axioms` lines from evidence/replay.log and evidence/axioms.log of a real run; never paraphrase them.
+| Claim | Level | Where |
+|---|---|---|
+| The upstream theorem `OMA.disproof : ¬ OMA.S_dales_zelazko_conjecture.main` is accepted by the kernel and `leanchecker`; the formal statement matches the published conjecture. | kernel-checked; fidelity by review | [audit/REPLAY.md](audit/REPLAY.md), paper Section 8 |
+| **Theorem A (dichotomy).** If A = S + Ax₁ + … + Axₘ with S finite-dimensional, there is C > 0 such that: if Cᵏμₖ < 1 for some k, where μₖ is the largest norm of a product of k generators, then dim A ≤ dim S·(1 + m + … + mᵏ⁻¹); so if A is infinite-dimensional, then μₖ ≥ C⁻ᵏ for every k and the joint spectral radius is at least 1/C. | kernel-checked | `lean/DZTeardown/Dichotomy.lean`, paper Section 3 |
+| **Theorem B.** A semilocal Banach algebra whose maximal left ideals are finitely generated is finite-dimensional if and only if its radical is finitely quasinilpotent. In particular the conjecture holds for such an algebra when its radical is a principal left ideal or is generated by commuting elements. | the "if" direction kernel-checked for a finitely generated radical; the finite generation of the radical and the converse by paper proof | `lean/DZTeardown/Corollaries.lean`, paper Section 4 |
+| **Theorem C.** For the counterexample algebra the radical consists of quasinilpotent elements, is generated as a left ideal by two elements, is the unique maximal left ideal and has codimension one, and every finite generating family has positive joint spectral radius; for the whole class, the two generators have joint spectral radius at least 2^(-1/2). | kernel-checked; the constant by paper proof | `lean/DZTeardown/Counterexample.lean`, `CounterexampleExtras.lean`, paper Section 5 |
+| A radical Banach algebra need not be finitely quasinilpotent, a problem recorded as open since 1994; a projective tensor product with a radical factor need not be radical. | kernel-checked except that the ideal is closed; resp. paper proof | paper Section 6 |
+| The preprint's Corollary 1.2 has an invalid printed proof; the audit lists 44 findings, 4 of them major and none fatal. | review | [audit/REPORT.md](audit/REPORT.md), paper Table 1 |
 
-## AI use
+Every claim, with its command, test and refutation condition: [CLAIMS.md](CLAIMS.md).
 
-TODO(coordinator): the owner's AI-contribution statement and CRediT roles (template and requirements in docs/paper-requirements.md).
+Axiom reports from the latest run (2026-12-09), copied from the logs without editing; the lines
+starting with `#` name the log:
+
+```text
+# evidence/replay.log
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Replay.not_dalesZelazko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Replay.exists_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+# evidence/axioms.log (a selection)
+'DZTeardown.exists_pos_forall_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.forall_exists_wordProduct_inv_pow_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finiteDimensional_of_fg_of_finitelyQuasinilpotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DZTeardown.dalesZelazko_of_finitelyQuasinilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.not_finitelyQuasinilpotent_augIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DZTeardown.Counterexample.counterexample_satisfies_all_but_finite_quasinilpotence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
 
 ## How it works
 
-TODO(coordinator): one paragraph and a pointer to docs/architecture.md (not written yet) and to the decision records in [docs/adr/](docs/adr/).
+`lean/` is a Lake workspace pinned to Lean 4.33.1 and Mathlib `0df444a3` (the platform's pins).
+`lean/Upstream/` and `lean/OMAStatements/` hold the upstream files verbatim, checked against
+`evidence/upstream.sha256`; `lean/Audit/` holds the guards and axiom reports; `lean/DZTeardown/` is
+our library. `audit/` is the referee report on the preprint with the raw reviewer outputs;
+`paper/` is the write-up; `experiments/` holds numerical checks; `evidence/` holds the
+logs every claim cites. Design decisions are recorded in [docs/adr/](docs/adr/); the other documents
+are [docs/architecture.md](docs/architecture.md) (how the pieces fit), [docs/configuration.md](docs/configuration.md)
+(pins, variables, resources), [docs/run-log.md](docs/run-log.md) (every recorded run),
+[docs/threat-model.md](docs/threat-model.md), [docs/faq.md](docs/faq.md) and [docs/glossary.md](docs/glossary.md).
 
 ## Verification
 
-TODO(coordinator): what scripts/replay.sh and scripts/check_axioms.sh check, the outcome of the latest real run with its date and commit, and links to replications (B44).
+`scripts/replay.sh` checks the upstream hashes, builds the statement and the proof, runs three
+guards (the platform's own, one that writes the negated conjecture out in full, and one in witness
+form) with their `#print axioms` reports, and replays the compiled module with `leanchecker`.
+`scripts/check_axioms.sh` fails on any axiom other than the three standard ones and on `sorry`,
+`admit`, `native_decide`, `implemented_by`, `@[extern` or `axiom` in our sources.
+`scripts/negative-tests.sh` checks that the checker rejects crafted bad inputs (fixtures in
+`tests/check_axioms/`, results in [evidence/negative-tests.log](evidence/negative-tests.log)).
+`tests/test_*.sh` check the scripts themselves with fake `lean`, `lake` and `python` programs:
+one Lake target per call, a changed or unrecorded upstream file stops the replay before any
+build, a failed build ends it, and `scripts/dev.sh` picks a Python with the pinned numpy.
+`scripts/mutation-tests.sh` breaks each of these safeguards, and each constant the Python checks
+claim, in a temporary copy and checks that a test fails
+([evidence/mutation-tests.log](evidence/mutation-tests.log)).
+The latest full run, `bash scripts/dev.sh reproduce` on 2026-12-09 from a clean `lean/.lake/build`,
+passed every step in 42 minutes on the Windows 11 machine, which another session was also using.
+Each of the 229 memory samples that caught one of the run's Lean processes caught exactly one
+([docs/run-log.md](docs/run-log.md), [evidence/memory-samples.log](evidence/memory-samples.log)).
+Replications so far: [REPLICATION.md](REPLICATION.md#replication-log).
 
 ## Limitations
 
-TODO(coordinator): the untested platforms, sample-size caveats and any metaphorical language, and a link to [LIMITATIONS.md](LIMITATIONS.md).
+- Only the official Lean kernel has checked the proofs; no independent kernel (nanoda, lean4lean)
+  has been run, and Mathlib was not re-checked with `leanchecker --fresh`.
+- Tested on Windows 11; the upstream replay and `Dichotomy.lean` also on Ubuntu under WSL by other
+  agent sessions; macOS untested. No outside person has replicated the build yet.
+- The Python tests are finite numerical checks with five seeds. The checks of claims C8 to C10
+  assert inequalities that hold for every subspace, so they check the code and the stated
+  constants, not the claims; the claims rest on the paper proofs (see CLAIMS.md).
+- "Teardown" means an audit and a replay, not a refutation: the audited main theorem stands.
+- The audit and the paper were written by AI systems directed by the author and have not been
+  refereed.
+
+Details: [LIMITATIONS.md](LIMITATIONS.md).
+
+## AI use
+
+The Lean development, the audit and the paper were produced with substantial help from AI systems
+(Anthropic Claude models), directed by the author, Alexander S. Donahue (conceptualization,
+supervision, final responsibility). The AI systems drafted proofs, Lean code and text, searched and
+read the literature, and reviewed one another's work (software, formal analysis, investigation,
+writing). Every statement marked Lean was checked by the Lean kernel; everything else is a paper
+proof reviewed by AI reviewers, not by a human referee.
 
 ## For AI agents
 
@@ -95,7 +184,8 @@ Read [AGENTS.md](AGENTS.md) first.
 
 ## Citation
 
-[CITATION.cff](CITATION.cff). TODO(coordinator): add the DOI and SWHID once they exist.
+[CITATION.cff](CITATION.cff). A DOI and a Software Heritage identifier will be added when the
+repository is released.
 
 ## License
 

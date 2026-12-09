@@ -99,3 +99,35 @@ are copied unchanged, with provenance, in `evidence/independent-replays/`.
 - It shows that the formal statement is refuted. That the formal statement faithfully expresses
   the published conjecture is a separate question, treated in `audit/REPORT.md`.
 - It says nothing about the correctness of the informal preprint, which is audited separately.
+
+## Final replay from a clean build
+
+Date of run: 2026-12-09, 03:07 to 03:49 UTC, with `bash scripts/dev.sh reproduce` on commit `f6ad243`
+with uncommitted documentation and evidence, on the same Windows 11 machine, which another session
+was also using. The run deleted `lean/.lake/build` first, so the statement, the upstream proof and
+our library were compiled from source against the prebuilt Mathlib cache, one Lean process at a
+time. Raw logs: `evidence/replay.log` (SHA-256
+`270cf8128076d9c2c9539524349bd9325f50f46c87af6ad99def849e0c7bd3e4`), `evidence/axioms.log` (SHA-256
+`217631358e6c66bf3d136e0069b4fdf7103ce4ae1c9a52ff975fa8e23a485acc`), `evidence/negative-tests.log`
+and `evidence/reproduce-console.log`.
+
+| Step | Outcome |
+| --- | --- |
+| 1. SHA-256 of the two upstream files | `hash ok` for both |
+| 2a. `lake build OMAStatements` | exit 0 in 596 s; one warning, `declaration uses sorry`, in the statement file (it states the open problem) |
+| 2b. `lake build Upstream` | exit 0 in 185 s |
+| 3. guards and axiom reports (`Audit/Replay.lean`) | exit 0 in 30 s; `OMA.disproof`, `Replay.not_dalesZelazko` and `Replay.exists_counterexample` each depend on `[propext, Classical.choice, Quot.sound]` |
+| 4. `leanchecker Upstream.DalesZelazkoDisproof` | exit 0 in 53 s |
+| `scripts/check_axioms.sh evidence/replay.log` | `RESULT: PASS`: 3 reports checked, no forbidden token in the code of our 8 Lean files |
+| our library (`just axioms`) | every Lean target built one at a time; 41 axiom reports, `RESULT: PASS`; the 35 statements equal `tests/golden/statements.txt` |
+
+Step 0 of the replay warned that another Lean process was running. It was not one of this run:
+`evidence/memory-samples.log`, which records this repository's Lean processes every 5 seconds, has
+229 samples with one of them and none with two. The longer build times than in the earlier run of
+01:21 UTC (316 s and 76 s; `evidence/earlier-run-2026-12-09-0121/`) reflect the shared machine.
+
+The replay log records `(tracked files differ from this commit)`: the working copy held edited
+documentation and the evidence of the earlier runs. The scripts, tests and Lean sources it checked
+are those of commit `f6ad243`, and are identified by their SHA-256: step 1 and the header of
+`evidence/replay.log`, and the lines at the top of `evidence/axioms.log`, `evidence/script-tests.log`,
+`evidence/experiments.log`, `evidence/negative-tests.log` and `evidence/mutation-tests.log`.

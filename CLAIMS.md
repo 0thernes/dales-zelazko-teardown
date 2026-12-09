@@ -1,38 +1,63 @@
-<!--
-SKELETON written by the scaffolding session on 2026-12-08. It holds no claims yet. Fill it from real runs only (hard rule R6).
-Standard items and their exact requirements (Build Standard for LLMs v1.2.0, docs/build-standard.md):
-
-B04 CLAIMS.md ledger [core]
-  How: Create CLAIMS.md: a table with claim id, exact claim text, where it appears, command that produces it, test that
-  checks it, last verified value and date, status (verified, unverified, retracted). If a claim cannot be linked to a test,
-  remove or mark it unverified.
-  Done when: Every quantitative or behavioral claim in README and docs has a CLAIMS.md row with a runnable command and a
-  test; no row is missing a status.
-
-B05 Falsifiable tests per claim [core]
-  How: For each claim in CLAIMS.md, write a test that would fail if the claim were false (thresholds, equalities,
-  orderings). Verify the test can fail by temporarily breaking the code or the threshold once.
-  Done when: Each CLAIMS.md row links to a test that passes now and was shown to fail when the claim was deliberately broken.
-
-B42 What would prove us wrong [core]
-  How: For each headline claim, write the specific observation that would refute it and how someone could look for it.
-  Link these from CLAIMS.md.
-  Done when: Every headline claim has a written refutation condition and a way for a third party to test it.
-
-From the owner's research playbook (docs/paper-requirements.md has the sources):
-  - Evidence level of every claim, one of: kernel-checked, certificate-checked, paper proof, numerical or conjecture
-    (section 5 item 1; Gold Standard Release Checklist item 1).
-  - Checklist item 38: "Title and abstract claim no more than the ledger supports."
-  - Float results are labelled numerical (the Gemini playbook's wording: numerical_approximation).
-
-Note: scripts/audit-repo.sh passes B42 when this file contains the word "Refuted", even while the column below is empty.
--->
-
 # Claims ledger
 
-Every claim made in README.md, docs/ and the paper, with its evidence level and the command and test that check it.
+Every claim this repository makes, in the README, the paper, the audit report and the docs, with
+its evidence level, the command that checks it and what would refute it. Evidence levels:
+**kernel-checked** (accepted by the Lean 4.33.1 kernel with Mathlib `0df444a3`, axioms limited to
+`propext`, `Classical.choice`, `Quot.sound`), **paper proof** (a written proof, not machine-checked),
+**numerical** (a finite computation that could refute but not prove), **consistency check** (a
+computation whose assertion holds for every input, so it checks the code and the stated
+constants, not the claim), **review** (a reading of
+sources by AI reviewers, with a skeptic pass for serious findings), **record** (a hash or log).
 
-| ID | Claim (exact text) | Evidence level | Where it appears | Command | Test | Refuted if | Last verified value | Date | Status (verified / unverified / retracted) |
+Commands are run from the repository root. `just test` runs `scripts/replay.sh`,
+`scripts/check_axioms.sh`, `scripts/negative-tests.sh`, the script tests in `tests/`,
+`scripts/mutation-tests.sh` and the Python tests; `just axioms` builds
+our Lean library and checks the axioms of every reported declaration; `just experiments` runs the
+Python tests only. Dates are UTC, as in the logs.
+
+| ID | Claim | Evidence level | Where it appears | Command | Test | Refuted if | Last verified value | Date | Status |
 |---|---|---|---|---|---|---|---|---|---|
+| C1 | The verbatim upstream files are byte-identical to the ones in pull request #227766. | record | README; audit/REPLAY.md | `bash scripts/replay.sh` (step 1) | SHA-256 against `evidence/upstream.sha256` | a hash line in `evidence/replay.log` reads `HASH MISMATCH` | both files `hash ok` | 2026-12-09 | verified |
+| C2 | `OMA.disproof : ¬ OMA.S_dales_zelazko_conjecture.main` compiles with the pinned toolchain and passes `leanchecker`. | kernel-checked | README; paper Section 8; audit/REPLAY.md | `just test` | `scripts/replay.sh` steps 2–4 exit 0 | any step reports a nonzero exit, or the build reports an error | steps 2a, 2b, 3 and 4 exit 0 (596 s, 185 s, 30 s, 53 s) | 2026-12-09 | verified |
+| C3 | `OMA.disproof` and our two restatements of the negated conjecture depend only on `propext`, `Classical.choice`, `Quot.sound`. | kernel-checked | README; paper Section 8 | `just test` | `scripts/check_axioms.sh evidence/replay.log` | any `#print axioms` line in `evidence/replay.log` names another axiom (for example `sorryAx`) | 3 of 3 reports as allowed; `RESULT: PASS` | 2026-12-09 | verified |
+| C4 | The formal statement faithfully expresses the conjecture of Dales and Żelazko (2012). | review | paper Section 8.2; audit/REPORT.md (SF, P01) | none | item-by-item comparison in `audit/results/SF-statement.json` | a reading of DZ12 or of the Mathlib definitions that differs from the formal statement | statement judged faithful by two reviewers | 2026-12-08 | verified (review) |
+| C5 | Theorem A, the finiteness dichotomy (paper Theorem 3.4: finite dimension and the dimension bound; Corollary 3.5 for every left decomposition constant). The spanning identity of Theorem 3.4 is used inside the Lean proof but not stated; it is a paper proof. | kernel-checked | README; paper Sections 1, 3, 9 | `just axioms` | axiom check in `evidence/axioms.log` | an axiom report of a Table 2 declaration names another axiom, or the build fails | 41 reports, one per `#print axioms` line of `Audit/Axioms.lean` and `Audit/AxiomsExtras.lean`, covering every declaration of Table 2; 40 list the three axioms, 1 (`wordProducts_const`) two of them; `RESULT: PASS`; statements identical to the golden file | 2026-12-09 | verified |
+| C6 | Corollaries 3.8 (principal case) and 3.10 (commuting generators); implications (c)⇒(a) and (d)⇒(a) of Theorem 4.2. | kernel-checked | paper Sections 3, 4, 9 | `just axioms` | as C5 | as C5 | as C5 | 2026-12-09 | verified |
+| C7 | For the Lean algebra `W = WeightedAlg dzData`: every element of the augmentation ideal `J` has spectral radius 0; `J` is generated as a left ideal by two elements; `J` is the unique maximal left ideal and the Jacobson radical, and has codimension one (every element is a scalar plus an element of `J`, and `J` is proper); every finite generating family of `J` has positive joint spectral radius; `J` is not finitely quasinilpotent (paper Theorem 5.3). | kernel-checked | README; paper Theorem 5.3 | `just axioms` | as C5 | as C5 | as C5 | 2026-12-09 | verified |
+| C8 | In every algebra of the preprint's class the two generators have joint spectral radius at least 2^(-1/2) (paper Theorem 5.2). | paper proof; consistency check | paper Section 5 | `just experiments` | `test_trace_identity_and_jsr_lower_bound`, `test_exact_rational_trace_identity`, `test_zero_fiber_is_rejected` | a graded Hilbert datum with H_n ≠ 0 and max_w ‖P_n e_w‖ < 2^(-n/2). The identity Σ_w ‖P_n e_w‖² = dim H_n behind the bound holds for every subspace, so the tests check the code and the stated bound, not the claim | smallest ratio observed 1.4142 (bound 1) | 2026-12-09 | verified (paper proof; checks pass) |
+| C9 | 1 and the generators admit the decomposition constant √2 (paper Proposition 5.1). | paper proof; consistency check (the bound is Cauchy-Schwarz); the check a_i ∈ H_l depends on the axiom, with a control | paper Section 5 | `just experiments` | `test_decomposition_constant_sqrt2`; control `test_axiom_check_detects_a_broken_family` | a decomposition with Σ‖a_i‖ > √2 ‖y‖, or a_i outside H_l for a graded Hilbert datum | largest ratio observed 1.4142 (bound 1.4142) | 2026-12-09 | verified (paper proof; checks pass) |
+| C10 | The printed proof of the preprint's Corollary 1.2 is invalid; the corollary itself is true. | paper proof; numerical illustration (the inequality holds in every model with nonzero fibers) | paper Section 5.3; audit M01 | `just experiments` | `test_printed_corollary_argument_proves_too_much` | the hypothesis of the printed argument fails for (x1/2, x2/2) in a model with nonzero fibers | test passes | 2026-12-09 | verified |
+| C11 | There is a radical Banach algebra that is not finitely quasinilpotent (paper Corollary 6.1). | kernel-checked, except that J is closed (paper proof) | README; paper Sections 1, 6 | `just axioms` | as C7 | as C7 | as C5 | 2026-12-09 | verified |
+| C12 | The projective tensor product of a radical Banach algebra with ℓ¹ of the free semigroup on two generators need not be radical (paper Corollary 6.3). | paper proof | paper Section 6 | none | none (paper proof) | an error in Proposition 6.2 or in the identification with the projective tensor product | n/a | 2026-12-08 | unverified by machine |
+| C13 | The radical J of the Lean algebra is uniformly topologically nil (paper Remark 5.4); since J is not finitely quasinilpotent (C7), uniform topological nilness does not imply finite quasinilpotence. The algebra of Dixon and Müller (1992, Theorem 1), uniformly topologically nil but not topologically nilpotent, is finitely quasinilpotent and so does not show this. | paper proof (reading of the upstream proof; a short estimate for the Dixon–Müller algebra) | paper Remark 5.4 | none | none | the constants N_0, T of `dzData_low_cost_proj_zero` cannot be chosen independently of the element, or a finite subset of the Dixon–Müller algebra has positive joint spectral radius | n/a | 2026-12-09 | unverified by machine |
+| C14 | A commutative radical Banach algebra finitely generated as an ideal of its unitization is finite-dimensional, answering the question of Peters and Wogen (paper Remark 3.11). | paper proof from a kernel-checked corollary | paper Remark 3.11 | `just axioms` (for Corollary 3.10) | as C6 | an error in the reduction to Corollary 3.10 | n/a | 2026-12-08 | verified (reduction on paper) |
+| C15 | The audit found no fatal finding. Each of the twelve findings that reviewers graded major was confirmed as real by a separate skeptic, three of them at minor severity; after merging duplicates four major findings remain (V01, M01, L03, P04). | review | README; paper Section 8.4; audit/REPORT.md | none | `audit/results/_verifications.json` | a skeptic verdict in that file that disagrees with REPORT.md | 12 of 12 confirmed, 3 downgraded | 2026-12-08 | verified (review) |
+| C16 | The axiom checker rejects a log with `sorryAx`, a wrapped axiom list with an extra axiom and a log with no report; its token scan reports a planted `sorry` and a planted `axiom` declaration and does not count mentions inside comments. | record | README; evidence/negative-tests.log | `bash scripts/negative-tests.sh` (also run by `just test`) | 9 checks on the fixtures in `tests/check_axioms/` | the script prints `MISMATCH` or ends with `NEGATIVE TESTS: FAIL` | 9 of 9 checks as expected | 2026-12-09 | verified |
+| C17 | The scripts start one Lean process at a time; the replay stops before any build when an upstream file differs from its recorded hash or has no recorded hash, and stops after a failed build; `scripts/dev.sh` chooses a Python that has the pinned numpy, and rejects an unknown command, an unknown setup stack and a malformed release version. | record | CHANGELOG (Fixed); docs/threat-model.md | `just script-tests` (also run by `just test`) | `tests/test_replay.sh`, `tests/test_dev_lake_order.sh`, `tests/test_dev_python.sh`, `tests/test_dev_cli.sh`, with fake `lean`, `lake` and `python` programs where Lean would run | a case fails | 14 of 14 cases (4, 2, 4 and 4) | 2026-12-09 | verified |
+| C18 | Every safeguard of the scripts listed in C16, C17 and C20, every constant claimed in C8 to C10, two functions of the model code and the seeding behind C21 are guarded: breaking any one of them makes a test fail. | record | docs/threat-model.md; evidence/mutation-tests.log | `just mutation-tests` (also run by `just test`) | `scripts/mutation-tests.sh` | a mutant survives, a baseline fails, or a mutant's pattern no longer matches its file | 20 of 20 mutants caught; 13 of 13 baselines pass | 2026-12-09 | verified |
+| C19 | Theorem B, the parts that are paper proofs: in a semilocal Banach algebra whose maximal left ideals are finitely generated, the radical is finitely generated (Proposition 4.1), and (a)⇒(b) of Theorem 4.2. | paper proof | paper Section 4 | none | none (paper proof) | a semilocal Banach algebra with finitely generated maximal left ideals and a radical that is not finitely generated as a left ideal | n/a | 2026-12-09 | unverified by machine |
+| C20 | The statements of the 35 declarations reported in `evidence/axioms.log` are exactly those in `tests/golden/statements.txt`, so Table 2 describes the theorems the kernel checked. | record | docs/threat-model.md; tests/golden/statements.txt | `just axioms` (also run by `just reproduce`) | `scripts/check_statements.sh`; its tests in `tests/test_statements.sh` | the script prints `STATEMENTS: FAIL` | 35 statements in 126 lines identical to the golden file; its tests 4 of 4 | 2026-12-09 | verified |
+| C21 | The Python checks are deterministic: two runs with the same seeds print identical output. | record | evidence/script-tests.log | `just script-tests` | `tests/test_determinism.sh` | the two output hashes differ | two runs, identical output (sha256 `126438af…9686`) | 2026-12-09 | verified |
 
-TODO(coordinator): one row per claim. Candidate claims to state and check: that the upstream proof replays under the pinned toolchain with only propext, Classical.choice and Quot.sound (command: `just test`; evidence: evidence/replay.log); that the verbatim files match the hashes in evidence/upstream.sha256; each headline theorem of lean/DZTeardown/ (command: `just axioms`); each result of the Python tests in experiments/ (command: `just experiments`, evidence level numerical unless exact).
+## What would prove us wrong
+
+- **The disproof (C2, C3).** A failure of `scripts/replay.sh` on the pinned toolchain, an axiom
+  other than the three standard ones in `evidence/replay.log`, or a proof of `False` from the
+  imports of `Audit/Replay.lean`. An independent kernel (nanoda, lean4lean) rejecting an export of
+  the module would refute the kernel acceptance itself.
+- **Statement fidelity (C4).** A difference between the formal statement and the conjecture as
+  published by Dales and Żelazko, for example a quantifier, a notion of ideal or of finite
+  generation that differs.
+- **Theorem A (C5).** An infinite-dimensional Banach algebra A, a finite-dimensional subspace S and
+  x_1, …, x_m with A = S + Ax_1 + … + Ax_m and C^k μ_k(x) < 1 for some k and some left
+  decomposition constant C.
+- **Theorem 5.2 (C8).** A graded Hilbert datum with dim H_1 = 2, H_k ≠ 0 and ‖P_k e_w‖ < 2^(-k/2)
+  for every word w of length k; impossible because Σ_w ‖P_k e_w‖² = dim H_k ≥ 1.
+- **Remark 5.4 (C13).** A choice in the proof of `dzData_low_cost_proj_zero` (upstream lines
+  7718–7734) that depends on the element a.
+- **The script safeguards (C16 to C18).** A case of `tests/test_*.sh` or of
+  `scripts/negative-tests.sh` that fails on the current scripts, or a mutant in
+  `scripts/mutation-tests.sh` that survives. Neither covers a defect that no test case and no
+  mutant describes: the mutants are chosen by hand, one per known safeguard.
+
+Refuted claims are recorded here with the date and the evidence, and in [CHANGELOG.md](CHANGELOG.md).
