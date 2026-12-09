@@ -1,0 +1,23 @@
+start 2026-12-09T01:31:26Z
+2724120ff457966d3bed3e7f3a2d4596dd0d5f115ccfecbb1fc09fcaaaee2117 *scripts/dev.sh
+e98039df4dc3cabd911de94f3c4d901924c05ea3ff371e744ca62facd90f38ac *scripts/replay.sh
+6e741b7f10405fc7a1a1799a12783c56b2a57cbef04296827b884d288ae8c614 *tests/test_dev_lake_order.sh
+f3908f583e504fe1aa9297617569719aa33e9479c14e72d971f886eef73e2582 *tests/test_dev_python.sh
+85dc09dfe8ef8969d91711cee72ac9664b7e782fbe99c8d1816d47dbeb2c29c0 *tests/test_replay.sh
+[dev] $ bash tests/test_dev_lake_order.sh
+ok    dev.sh build: one lake call per target, in dependency order
+ok    dev.sh axioms: one lake call per target, in dependency order
+test_dev_lake_order: PASS (2 of 2 cases)
+[dev] $ bash tests/test_dev_python.sh
+ok    python3 lacks the pinned numpy 2.0.2, python has it: chose python
+ok    both have the pinned numpy: chose python3
+ok    neither has it: the first working interpreter: chose python3
+ok    PYTHON overrides the choice: chose python3
+test_dev_python: PASS
+[dev] $ bash tests/test_replay.sh
+ok    case 1: one library per lake build call, then the guards and leanchecker (exit 0)
+ok    case 2: a changed proof file is rejected before any build (exit 1, HASH MISMATCH)
+ok    case 3: a file with no recorded hash is rejected before any build (exit 1, HASH FAIL)
+ok    case 4: a failed build ends the run before the guards and leanchecker (exit 1, RESULT: FAIL)
+test_replay: PASS (4 of 4 cases)
+end 2026-12-09T01:31:44Z

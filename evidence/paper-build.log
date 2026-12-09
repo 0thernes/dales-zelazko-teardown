@@ -1,0 +1,33 @@
+start 2026-12-09T03:50:03Z
+Tectonic 0.17.0
+e5335b395b7adbe07123c0fd6e0422a232a786721e86d0f52b4b26e5fd1578cf *paper/bibliography.tex
+5073f0966f1536bd0d861623eadd2c4163c0abfa6fa947632faf30c58cc9e704 *paper/main.tex
+0a5764ea30abf208b58b12fcd0062693b417bcee734d28df7bd79f379f735856 *paper/sec-closing.tex
+1324dd439fb91e10158e03507131258eac4a9c2cfb129e9e33c42339aaea4e14 *paper/sec-counterexample.tex
+3578a49a24d14435a3f11378ea42c0c3f0ac993f3f929a6a6e6d5225e13b5353 *paper/sec-dichotomy.tex
+55dec8b63dee739c0023a3836ac74c477ffa9b1da4b88771b4646e35478f9566 *paper/sec-history.tex
+752d089bdae9f19f2dba5013bc5a78d5ee9e1ece203ed90051c7cad5ee3a30c7 *paper/sec-intro.tex
+e598f7aa40ed5eb9eecc8ab6084449e4807306e6a6410171c5503dda47481954 *paper/sec-tensor.tex
+8fb2902da0ac2caf8c4ec40dab09bd3475d8efffc56fa7eb0350c09041fecf99 *paper/sec-verification.tex
+[dev] $ (cd paper && tectonic --keep-logs --outdir build main.tex)
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+warning: sec-closing:43: Underfull \vbox (badness 1292) has occurred while \output is active
+warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
+warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
+note: Rerunning TeX because "main.out" changed ...
+warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
+warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
+warning: bibliography:128: Underfull \vbox (badness 10000) has occurred while \output is active
+note: Rerunning TeX because "main.aux" changed ...
+warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
+warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
+warning: bibliography:128: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `build\main.log` (15.0625 KiB)
+note: Writing `build\main.pdf` (218.171875 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+exit=0
+df38713a9f84bfc819a7356e1238cd16898a8ae10367c6717e45322080150afb *paper/build/main.pdf
+end 2026-12-09T03:50:08Z

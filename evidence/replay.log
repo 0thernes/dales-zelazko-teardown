@@ -1,0 +1,45 @@
+dales-zelazko-teardown: kernel replay of the upstream disproof
+start 2026-12-09T03:13:35Z
+host MINGW64_NT-10.0-29704 3.6.10-5a1665c8.x86_64 x86_64
+commit f6ad243e83da0615286e130e05fa9d781d7abe50 (tracked files differ from this commit)
+lean/lean-toolchain: leanprover/lean4:v4.33.1
+sha256 lean/lake-manifest.json: 01e930fb328c1c25038ea041d8d242071b8fe7a41c6ec086991d977cfd91236f
+sha256 scripts/replay.sh: 3dadf297b78cee1a32bbcab7fb87e18ae4ff47886bb958fae1fd553a0ffbc61d
+sha256 lean/Audit/Replay.lean (the guards): 165e7861016187178072b25467b89c54d880c76f9e9e84ca257500dbbac08ccf
+WARNING: another lean process is already running. Two Lean processes that import Mathlib can exhaust
+memory (see AGENTS.md, known traps). Wait for it to finish, or stop it, then run this script again.
+
+== versions (inside lean/, so that elan uses lean/lean-toolchain) ==
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+
+== step 1: SHA-256 of the verbatim upstream Lean files against evidence/upstream.sha256 ==
+hash ok   9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd  lean/Upstream/DalesZelazkoDisproof.lean
+hash ok   4c93c815550614cafe139a02ba4c0b1849dd639af2ad44fb1d535c3ee276b498  lean/OMAStatements/S_dales_zelazko_conjecture.lean
+
+== step 2a: build the statement: (cd lean && lake build OMAStatements) ==
+⚠ [8706/8708] Built OMAStatements.S_dales_zelazko_conjecture (510s)
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+✔ [8707/8708] Built OMAStatements (19s)
+Build completed successfully (8708 jobs).
+step 2a: build the statement: exit=0 seconds=596
+
+== step 2b: build the proof: (cd lean && lake build Upstream) ==
+⚠ [8706/8709] Replayed OMAStatements.S_dales_zelazko_conjecture
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+✔ [8707/8709] Built Upstream.DalesZelazkoDisproof (98s)
+✔ [8708/8709] Built Upstream (18s)
+Build completed successfully (8709 jobs).
+step 2b: build the proof: exit=0 seconds=185
+
+== step 3: guards and axiom reports: (cd lean && lake env lean Audit/Replay.lean) ==
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Replay.not_dalesZelazko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Replay.exists_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+step 3: guards and axiom reports: exit=0 seconds=30
+
+== step 4: leanchecker: (cd lean && lake env leanchecker Upstream.DalesZelazkoDisproof) ==
+step 4: leanchecker: exit=0 seconds=53
+
+end 2026-12-09T03:28:03Z
+RESULT: PASS (every step exited 0; now run scripts/check_axioms.sh on evidence/replay.log)

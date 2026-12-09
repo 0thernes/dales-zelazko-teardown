@@ -1,0 +1,19 @@
+start 2026-12-09T01:34:42Z
+python 3.9.13 numpy 2.0.2
+e7e6238aeb78693989474e7ea0928b990d393575dc1d402e4146ae5407273506 *experiments/graded_models.py
+734c392eeef2f28736ce28217ed4c28cc4f3792b33d2aed94250d01c92fc0f20 *experiments/test_graded_models.py
+[dev] $ python -I experiments/test_graded_models.py
+  broken family: inclusion error 1.4694 (at least sqrt 2 = 1.4142); sum of squared distances of the a_i from H_1: 1.1618 (at least 1)
+PASS test_axiom_check_detects_a_broken_family
+PASS test_axiom_inclusion
+  largest sum||a_i|| / ||y|| observed: 1.4142 (bound sqrt 2 = 1.4142)
+PASS test_decomposition_constant_sqrt2
+PASS test_exact_rational_trace_identity
+PASS test_printed_corollary_argument_proves_too_much
+PASS test_projection_compatibility
+  smallest max_w ||P_n e_w|| / 2^(-n/2) observed: 1.4142
+PASS test_trace_identity_and_jsr_lower_bound
+PASS test_zero_fiber_is_rejected
+8/8 passed
+exit=0
+end 2026-12-09T01:35:53Z

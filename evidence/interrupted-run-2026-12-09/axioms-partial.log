@@ -1,0 +1,12 @@
+start 2026-12-09T00:41:44Z
+36dec24d042c90cda81bb363116de05ece786f9d922ec1be53aa369418de49a9 *DZTeardown.lean
+208da2355984adc0fcb108860cf348a61f035ca92f3dc603c86b589020f840b7 *DZTeardown/Corollaries.lean
+ba55ee76f3d93eb6445d657df1fbe32dda923340ad4a06cb2c8b37d90f4aa3c7 *DZTeardown/Counterexample.lean
+a5960a2ab619b6ba5abcd70866eb0c96f073b04c9a38395333a587a3dacbceff *DZTeardown/CounterexampleExtras.lean
+696229b40daeba4df7bc2cedf5c1c16523846dae9b7cd206c1c0289157f80c08 *DZTeardown/Dichotomy.lean
+ba6b74e225cfd7428fea9d31ef4fdaf96777767d1c282f20c97e92f491160198 *Audit/Axioms.lean
+dccabddca9f022e4f5b3da758f39c9d9ce3a90e38bda97ab05bc37889fbd6360 *Audit/AxiomsExtras.lean
+== lake build DZTeardown.Dichotomy ==
+✔ [2287/2287] Built DZTeardown.Dichotomy (213s)
+Build completed successfully (2287 jobs).
+== lake build DZTeardown.Corollaries ==

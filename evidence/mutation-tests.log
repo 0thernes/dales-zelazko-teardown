@@ -1,0 +1,56 @@
+mutation tests, run 2026-12-09T03:30:48Z
+python: python 3.9.13 numpy 2.0.2
+sha256 scripts/mutation-tests.sh (this set of mutants): 1d98ce5ed2723b1f05696201fa60cb75a9af1565f13b9730b562a88b7b49c4e0
+sha256 of the files that the mutants change (unchanged originals):
+3dadf297b78cee1a32bbcab7fb87e18ae4ff47886bb958fae1fd553a0ffbc61d *scripts/replay.sh
+d7c7d9f6aad44786af536ff47c1f6b8037f52c5c3fa352a375b83259d2903402 *scripts/check_axioms.sh
+8452f6d49340a73b26d0f940ec4437935fde87e77e46a32a62787f11cc8c7388 *scripts/check_statements.sh
+820e538ac6ca9b6c13c8c13501ada7b44f47be836a984a7e1ba022a8269ce987 *scripts/dev.sh
+734c392eeef2f28736ce28217ed4c28cc4f3792b33d2aed94250d01c92fc0f20 *experiments/test_graded_models.py
+e7e6238aeb78693989474e7ea0928b990d393575dc1d402e4146ae5407273506 *experiments/graded_models.py
+
+== baselines
+baseline ok   tests/test_replay.sh passes on the unchanged copy
+baseline ok   scripts/negative-tests.sh passes on the unchanged copy
+baseline ok   tests/test_dev_python.sh passes on the unchanged copy
+baseline ok   tests/test_dev_lake_order.sh passes on the unchanged copy
+baseline ok   tests/test_determinism.sh passes on the unchanged copy
+baseline ok   tests/test_statements.sh passes on the unchanged copy
+baseline ok   tests/test_dev_cli.sh passes on the unchanged copy
+baseline ok   experiments/test_graded_models.py::test_trace_identity_and_jsr_lower_bound passes on the unchanged copy
+baseline ok   experiments/test_graded_models.py::test_decomposition_constant_sqrt2 passes on the unchanged copy
+baseline ok   experiments/test_graded_models.py::test_printed_corollary_argument_proves_too_much passes on the unchanged copy
+baseline ok   experiments/test_graded_models.py::test_exact_rational_trace_identity passes on the unchanged copy
+baseline ok   experiments/test_graded_models.py::test_zero_fiber_is_rejected passes on the unchanged copy
+baseline ok   experiments/test_graded_models.py::test_axiom_check_detects_a_broken_family passes on the unchanged copy
+
+== mutants of the scripts' safeguards
+caught        S1  replay.sh builds both libraries in one lake call (the defect fixed on 2026-12-09): tests/test_replay.sh failed (exit 1)
+caught        S2  replay.sh ignores a hash mismatch: tests/test_replay.sh failed (exit 1)
+caught        S3  replay.sh runs the guards and leanchecker after a failed build: tests/test_replay.sh failed (exit 1)
+caught        S4  check_axioms.sh accepts sorryAx: scripts/negative-tests.sh failed (exit 1)
+caught        S5  check_axioms.sh accepts a log without any axiom report: scripts/negative-tests.sh failed (exit 1)
+caught        S6  check_axioms.sh no longer looks for sorry: scripts/negative-tests.sh failed (exit 1)
+caught        S7  check_axioms.sh no longer flags axiom declarations: scripts/negative-tests.sh failed (exit 1)
+caught        S8  dev.sh picks the first Python 3 without checking for the pinned numpy (the defect fixed on 2026-12-09): tests/test_dev_python.sh failed (exit 1)
+caught        S9  dev.sh asks Lake for whole libraries, so Lake compiles independent modules in parallel (the defect fixed on 2026-12-09): tests/test_dev_lake_order.sh failed (exit 1)
+caught        S10  check_statements.sh accepts any statements, so a weakened theorem would pass: tests/test_statements.sh failed (exit 1)
+caught        S11  dev.sh accepts an unknown setup stack and exits 0: tests/test_dev_cli.sh failed (exit 1)
+
+== mutants of the claims tested in Python (each makes the claim stronger than what is true)
+caught        P1  Theorem 5.2 bound claimed 1.5 times larger: experiments/test_graded_models.py::test_trace_identity_and_jsr_lower_bound failed (exit 1)
+caught        P2  Proposition 5.1 constant sqrt 2 replaced by 1: experiments/test_graded_models.py::test_decomposition_constant_sqrt2 failed (exit 1)
+caught        P3  the witness uses x_i instead of x_i/2, for which the hypothesis fails: experiments/test_graded_models.py::test_printed_corollary_argument_proves_too_much failed (exit 1)
+caught        P4  exact bound claimed 3 times larger: experiments/test_graded_models.py::test_exact_rational_trace_identity failed (exit 1)
+
+== mutants of the Python model code
+caught        P5  projector() returns half the projector: experiments/test_graded_models.py::test_trace_identity_and_jsr_lower_bound failed (exit 1)
+caught        P6  rational_projector_diagonal() returns half the diagonal: experiments/test_graded_models.py::test_exact_rational_trace_identity failed (exit 1)
+
+== mutants of the safeguards of the Python tests
+caught        P7  the inclusion check of the axiom always reports 0: experiments/test_graded_models.py::test_axiom_check_detects_a_broken_family failed (exit 1)
+caught        P8  fibers() accepts a zero fiber again (the silent skip fixed on 2026-12-09): experiments/test_graded_models.py::test_zero_fiber_is_rejected failed (exit 1)
+caught        P9  the control test draws without a seed, so two runs print different values: tests/test_determinism.sh failed (exit 1)
+
+end 2026-12-09T03:37:23Z
+MUTATION TESTS: PASS (13 of 13 baselines passed; 20 of 20 mutants caught)

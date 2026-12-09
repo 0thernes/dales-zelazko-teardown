@@ -1,5 +1,13 @@
-negative tests of scripts/check_axioms.sh, run 2026-12-09T00:12:01Z
+negative tests of scripts/check_axioms.sh, run 2026-12-09T03:28:04Z
 sha256 scripts/check_axioms.sh: d7c7d9f6aad44786af536ff47c1f6b8037f52c5c3fa352a375b83259d2903402
+sha256 scripts/negative-tests.sh: 3fbd9fc1bbef21d73b3a88a0fba9c6ebf2ecccf424deabb73b9c869e335cdca3
+sha256 tests/check_axioms/Bad.lean.txt: 56c62b7c00a0951fecb2e1916a2e5ae3dcabda5aee96dfadabd49fa9775d5d5a
+sha256 tests/check_axioms/Cheat.lean.txt: bd1161aa62fb8f7ed72a5624a548aff30098a6159f7178659ee154f66464c7a2
+sha256 tests/check_axioms/Ok.lean.txt: 6eedc28d56319ce1fed04bae13b38be9a81983c5d69e3afc47c195215e62861a
+sha256 tests/check_axioms/empty.log: 1b7d55abf9b69a586284e75b8ef46a14dfdf425e62ed86b74f1a4d19be97340f
+sha256 tests/check_axioms/good.log: 05a987782749d64706bb01fcee1a95502d3267dd60ad2a2b747a7730b1452656
+sha256 tests/check_axioms/sorry.log: b638a981eaf5f4f21553dec1834ad654f259ce6077b149c0718aac0750d80b00
+sha256 tests/check_axioms/wrapped-extra.log: 4b941fe4cb856ba0073b8d5514ae8efb5c9b022c66f9b48d794ab766703ae248
 
 === input: good.log ===
 info: Audit/X.lean:1:0: 'Foo.bar' depends on axioms: [propext, Classical.choice, Quot.sound]
