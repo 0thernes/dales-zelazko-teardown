@@ -1,8 +1,8 @@
-start 2026-12-11T00:29:27Z
+start 2026-12-11T00:31:18Z
 Tectonic 0.17.0
 bbb4af7c7a40e7e9e1c87f2b44f488f67b743e2fe44cc5c1299d7ddfc6dcb871 *paper/bibliography.tex
 111c0b7bedc74cc18fc52190ac353a6bdc2eec4f90be410de5228bc29a5b95fc *paper/main.tex
-6c011392cd0f2cb9b2c27d4b79b2855472dbe228e02c874878c81ae47b4a79c4 *paper/sec-closing.tex
+56d38ba0902f42ae797680321ae715b8aa09f30c978b9874ef5a0e0f697f2f2b *paper/sec-closing.tex
 0c861ef22e268d2e3f4e970ace8e411e4852957bf65327d705a9375167eafb6d *paper/sec-counterexample.tex
 3eb6b6edaee5fea6f9e2067dcac781c856749781cb84aeec71d7ff05e7dc2cc0 *paper/sec-dichotomy.tex
 5d7864eafe109e609458c0df73ecf64ef35406004f300abb8266b3a475181c4c *paper/sec-history.tex
@@ -19,7 +19,7 @@ warning: bibliography:76: Underfull \hbox (badness 2512) in paragraph at lines 7
 warning: bibliography:76: Underfull \hbox (badness 6641) in paragraph at lines 70--76
 warning: bibliography:76: Underfull \hbox (badness 7326) in paragraph at lines 70--76
 warning: bibliography:76: Underfull \hbox (badness 10000) in paragraph at lines 70--76
-note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.out" changed ...
 warning: sec-closing:10: Underfull \vbox (badness 2980) has occurred while \output is active
 warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
 warning: bibliography:68: Underfull \hbox (badness 10000) in paragraph at lines 64--68
@@ -37,9 +37,9 @@ warning: bibliography:76: Underfull \hbox (badness 6016) in paragraph at lines 7
 warning: bibliography:76: Underfull \hbox (badness 10000) in paragraph at lines 70--76
 warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
 note: Running xdvipdfmx ...
+note: Writing `build\main.pdf` (221.78125 KiB)
 note: Writing `build\main.log` (15.8603515625 KiB)
-note: Writing `build\main.pdf` (221.5693359375 KiB)
 note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
 exit=0
-bfaf488132c2a57343d34680d2cd1601c3d99bc574418acab9a0f23be547c4d0 *paper/build/main.pdf
-end 2026-12-11T00:29:36Z
+df9abcd57012334a2ed48a9c0951d220ec8358eb36ad58fcd3973b0f6b984f83 *paper/build/main.pdf
+end 2026-12-11T00:31:32Z

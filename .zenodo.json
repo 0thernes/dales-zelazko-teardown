@@ -24,6 +24,11 @@
       "identifier": "https://github.com/0thernes/dales-zelazko-teardown",
       "relation": "isSupplementTo",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
     }
   ]
 }

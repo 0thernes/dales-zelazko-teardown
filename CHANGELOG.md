@@ -11,7 +11,8 @@ All notable changes to this project are documented in this file. The format is b
   Python, script, negative and mutation tests all passed. Claims C22 (`leanchecker` on our modules) and
   C23 (the same checks pass on Linux).
 - The Zenodo DOIs in CITATION.cff, codemeta.json, the README and the paper: all versions
-  10.5281/zenodo.25012387, v0.1.1 10.5281/zenodo.25012388. Software Heritage archiving requested.
+  10.5281/zenodo.25012387, v0.1.1 10.5281/zenodo.25012388; the Software Heritage snapshot
+  swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0 (main at v0.1.1) in CITATION.cff, .zenodo.json and the README.
 - `docs/privacy.md`: the personal data the repository holds, why, and how to ask for removal (A45).
 - Rows in docs/run-log.md for the pre-checks and the final runs of 2026-12-09, the releases and CI; a
   section on the final runs in audit/REPLAY.md; a summary of hardening pass 2 in audit/REPORT.md;

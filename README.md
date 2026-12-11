@@ -207,8 +207,8 @@ Read [AGENTS.md](AGENTS.md) first.
 
 [CITATION.cff](CITATION.cff). Archived on Zenodo: all versions
 [doi:10.5281/zenodo.25012387](https://doi.org/10.5281/zenodo.25012387); version v0.1.1
-[doi:10.5281/zenodo.25012388](https://doi.org/10.5281/zenodo.25012388). Archiving by Software
-Heritage was requested on 2026-12-11; its identifier (SWHID) is added once the archive is done.
+[doi:10.5281/zenodo.25012388](https://doi.org/10.5281/zenodo.25012388). Software Heritage snapshot
+of 2026-12-11 (main at v0.1.1): [swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0](https://archive.softwareheritage.org/swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0).
 
 ## License
 

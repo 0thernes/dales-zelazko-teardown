@@ -42,7 +42,7 @@ were made under WSL on the same computer by other agent sessions and copied unch
 | 2026-12-09 07:25 | `scripts/dev.sh reproduce` from a clean build at commit `c923e3a`, by another AI session of the same owner | here, while another session also used the machine | every step passed | [reproduce-console.log](../evidence/reproduce-console.log) and the logs it lists |
 | 2026-12-09 12:54 and 12:57 | releases v0.1.0 and v0.1.1 (CI and release workflows) | GitHub | published; Zenodo archived v0.1.1 as doi:10.5281/zenodo.25012388 (all versions: doi:10.5281/zenodo.25012387) | https://github.com/0thernes/dales-zelazko-teardown/releases |
 | 2026-12-09 12:57 | CI run 48307073773 on commit `bce618b` | GitHub's Ubuntu runner | every job success: replay (13, 91, 5 and 19 s), axiom and statement checks, `leanchecker` 5, 4, 5 and 6 s, Python 8 of 8, 26 negative checks, 34 of 34 mutants | [ci-linux-2026-12-09/](../evidence/ci-linux-2026-12-09/) |
-| 2026-12-11 00:19 | Software Heritage save request 2748815 for the repository | Software Heritage | accepted; archiving pending | none yet |
+| 2026-12-11 00:19 | Software Heritage save request 2748815 for the repository | Software Heritage | archived: snapshot `swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0` (main at `bce618b`, v0.1.1) | https://archive.softwareheritage.org/swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0 |
 
 Runs that were stopped by us are listed only when they left a log in the repository. Each new run
 of `just test`, `just axioms` or `just reproduce` overwrites `evidence/replay.log`,

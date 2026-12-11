@@ -6,8 +6,6 @@
 # Checked on 2026-12-09 (UTC): valid against the CFF 1.2.0 JSON schema (schema.json at tag 1.2.0 of
 # citation-file-format/citation-file-format) with Python jsonschema 4.25.1, which also rejected three deliberately
 # broken copies. cffconvert itself was not installed.
-# The SWHID (identifiers:, type swh) is added once Software Heritage has archived the repository (requested
-# 2026-12-11, save request 2748815).
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "dales-zelazko-teardown"
@@ -32,6 +30,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25012388"
     description: "Zenodo DOI of version v0.1.1"
+  - type: swh
+    value: "swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0"
+    description: "Software Heritage snapshot of 2026-12-11 (main at bce618b, v0.1.1)"
 keywords:
   - "Dales–Żelazko conjecture"
   - "Banach algebras"
