@@ -1,0 +1,47 @@
+dales-zelazko-teardown: kernel replay of the upstream disproof
+start 2026-12-09T12:59:33Z
+host Linux 7.0.0-1020-azure x86_64
+commit bce618b6285e847080678847f86f7bb390d512ad (no uncommitted changes in scripts lean tests experiments requirements.txt justfile)
+lean/lean-toolchain: leanprover/lean4:v4.33.1
+sha256 lean/lake-manifest.json: 01e930fb328c1c25038ea041d8d242071b8fe7a41c6ec086991d977cfd91236f
+sha256 scripts/replay.sh: 22c5f4e7ca7df953b1479074b81f034c08ed3299cb5b163036051841dc94b427
+sha256 lean/Audit/Replay.lean (the guards): 165e7861016187178072b25467b89c54d880c76f9e9e84ca257500dbbac08ccf
+sha256 lean/lakefile.toml: 9aac51165ae984337f30107f80aed3c5f246f76313c35d471eea523a6cfb29e4
+sha256 lean/OMAStatements.lean: b593ec25e0b50bcf344a45d87230bfba58e3f01e00121c17455cef8dc1066dcc
+sha256 lean/Upstream.lean: bdc0ff2f0f9e8764e5af2260a0a89c8a7ced92d2220ef4449aa8b6178efa8745
+
+== versions (inside lean/, so that elan uses lean/lean-toolchain) ==
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+
+== step 1: SHA-256 of the verbatim upstream Lean files against evidence/upstream.sha256 ==
+hash ok   9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd  lean/Upstream/DalesZelazkoDisproof.lean
+hash ok   4c93c815550614cafe139a02ba4c0b1849dd639af2ad44fb1d535c3ee276b498  lean/OMAStatements/S_dales_zelazko_conjecture.lean
+prebuilt Mathlib present: lean/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean
+
+== step 2a: build the statement: (cd lean && lake build OMAStatements) ==
+⚠ [8706/8708] Built OMAStatements.S_dales_zelazko_conjecture (4.4s)
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+✔ [8707/8708] Built OMAStatements (3.4s)
+Build completed successfully (8708 jobs).
+step 2a: build the statement: exit=0 seconds=13
+
+== step 2b: build the proof: (cd lean && lake build Upstream) ==
+⚠ [8706/8709] Replayed OMAStatements.S_dales_zelazko_conjecture
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+✔ [8707/8709] Built Upstream.DalesZelazkoDisproof (83s)
+✔ [8708/8709] Built Upstream (3.3s)
+Build completed successfully (8709 jobs).
+step 2b: build the proof: exit=0 seconds=91
+
+== step 3: guards and axiom reports: (cd lean && lake env lean Audit/Replay.lean) ==
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Replay.not_dalesZelazko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Replay.exists_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+step 3: guards and axiom reports: exit=0 seconds=5
+
+== step 4: leanchecker: (cd lean && lake env leanchecker Upstream.DalesZelazkoDisproof) ==
+step 4: leanchecker: exit=0 seconds=19
+
+end 2026-12-09T13:01:41Z
+RESULT: PASS (every step exited 0; now run scripts/check_axioms.sh on evidence/replay.log)

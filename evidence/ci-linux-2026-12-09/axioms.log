@@ -1,0 +1,284 @@
+start 2026-12-09T13:01:41Z
+36dec24d042c90cda81bb363116de05ece786f9d922ec1be53aa369418de49a9  DZTeardown.lean
+ab280fbfee715be4b3f352d3036a85a77cfc5226a48ec6a8fdf1eca204b0e3d6  DZTeardown/Corollaries.lean
+941ff31d56edf7d4ec75169cd9b88aec2529ed9a1c8593562882aa7ab3716ea1  DZTeardown/Counterexample.lean
+b74ef77887aa83e2f2d587c290d053016dc1fabab07f91ec97d434e2b02d0c91  DZTeardown/CounterexampleExtras.lean
+8e677694ded0bda6eacc83ab1f49346c3e7564eba64a059ff9b7e8b6a3c6aa9f  DZTeardown/Dichotomy.lean
+3c582480b85103a6a053f443b9f403d6a51236f11a2b413a24f76020130b2f0f  Audit/Axioms.lean
+986baf847dc5168da54b01fc3d7d2cd824c21295915c70f28d7a9f4ec21c290f  Audit/AxiomsExtras.lean
+9aac51165ae984337f30107f80aed3c5f246f76313c35d471eea523a6cfb29e4  lakefile.toml
+01e930fb328c1c25038ea041d8d242071b8fe7a41c6ec086991d977cfd91236f  lake-manifest.json
+== lake build OMAStatements ==
+⚠ [8706/8708] Replayed OMAStatements.S_dales_zelazko_conjecture
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+Build completed successfully (8708 jobs).
+== lake build Upstream ==
+⚠ [8706/8709] Replayed OMAStatements.S_dales_zelazko_conjecture
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+Build completed successfully (8709 jobs).
+== lake build DZTeardown.Dichotomy ==
+✔ [2287/2287] Built DZTeardown.Dichotomy (2.8s)
+Build completed successfully (2287 jobs).
+== lake build DZTeardown.Corollaries ==
+✔ [2898/2898] Built DZTeardown.Corollaries (2.4s)
+Build completed successfully (2898 jobs).
+== lake build DZTeardown.Counterexample ==
+⚠ [8707/8709] Replayed OMAStatements.S_dales_zelazko_conjecture
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+✔ [8709/8709] Built DZTeardown.Counterexample (3.9s)
+Build completed successfully (8709 jobs).
+== lake build DZTeardown.CounterexampleExtras ==
+⚠ [8708/8711] Replayed OMAStatements.S_dales_zelazko_conjecture
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+✔ [8711/8711] Built DZTeardown.CounterexampleExtras (5.1s)
+Build completed successfully (8711 jobs).
+== lake build DZTeardown ==
+⚠ [8708/8713] Replayed OMAStatements.S_dales_zelazko_conjecture
+warning: OMAStatements/S_dales_zelazko_conjecture.lean:28:8: declaration uses `sorry`
+✔ [8712/8713] Built DZTeardown (3.4s)
+Build completed successfully (8713 jobs).
+== lake env lean Audit/Axioms.lean ==
+@eq_top_of_forall_exists_norm_sub_le : ∀ {𝕜 : Type u_1} [inst : NormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] (F : Submodule 𝕜 E),
+  IsClosed ↑F → ∀ {θ : ℝ}, θ < 1 → (∀ (y : E), ∃ f ∈ F, ‖y - f‖ ≤ θ * ‖y‖) → F = ⊤
+@finiteDimensional_of_wordProducts_small : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] {A : Type u_2}
+  [inst_1 : NormedRing A] [inst_2 : NormedAlgebra 𝕜 A] {ι : Type u_1} [inst_3 : Fintype ι] [CompleteSpace 𝕜]
+  (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A) {C : ℝ},
+  0 ≤ C →
+    HasLeftDecomposition S x C →
+      ∀ {k : ℕ} {M : ℝ},
+        (∀ p ∈ wordProducts x k, ‖p‖ ≤ M) →
+          C ^ k * M < 1 →
+            FiniteDimensional 𝕜 A ∧ Module.finrank 𝕜 A ≤ Module.finrank 𝕜 ↥S * ∑ j ∈ Finset.range k, Fintype.card ι ^ j
+@exists_hasLeftDecomposition : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {A : Type u_2}
+  [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] {ι : Type u_1} [inst_5 : Fintype ι]
+  (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A),
+  (∀ (y : A), ∃ s ∈ S, ∃ (a : ι → A), y = s + ∑ i : ι, a i * x i) → ∃ (C : ℝ), 0 < C ∧ HasLeftDecomposition S x C
+@exists_pos_forall_finiteDimensional : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  {A : Type u_2} [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] {ι : Type u_1}
+  [inst_5 : Fintype ι] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A),
+  (∀ (y : A), ∃ s ∈ S, ∃ (a : ι → A), y = s + ∑ i : ι, a i * x i) →
+    ∃ (C : ℝ),
+      0 < C ∧
+        ∀ (k : ℕ) (M : ℝ),
+          (∀ p ∈ wordProducts x k, ‖p‖ ≤ M) →
+            C ^ k * M < 1 →
+              FiniteDimensional 𝕜 A ∧
+                Module.finrank 𝕜 A ≤ Module.finrank 𝕜 ↥S * ∑ j ∈ Finset.range k, Fintype.card ι ^ j
+@forall_exists_wordProduct_inv_pow_le_norm : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] {A : Type u_2}
+  [inst_1 : NormedRing A] [inst_2 : NormedAlgebra 𝕜 A] {ι : Type u_1} [inst_3 : Fintype ι] [CompleteSpace 𝕜]
+  (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A) {C : ℝ},
+  0 < C → HasLeftDecomposition S x C → ¬FiniteDimensional 𝕜 A → ∀ (k : ℕ), ∃ p ∈ wordProducts x k, C⁻¹ ^ k ≤ ‖p‖
+@exists_pos_forall_exists_wordProduct_le_norm : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  {A : Type u_2} [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] {ι : Type u_1}
+  [inst_5 : Fintype ι] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S] (x : ι → A),
+  (∀ (y : A), ∃ s ∈ S, ∃ (a : ι → A), y = s + ∑ i : ι, a i * x i) →
+    ¬FiniteDimensional 𝕜 A → ∃ (c : ℝ), 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts x k, c ^ k ≤ ‖p‖
+@finiteDimensional_of_principal : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {A : Type u_1}
+  [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S]
+  (x : A),
+  (∀ (y : A), ∃ s ∈ S, ∃ (a : A), y = s + a * x) →
+    (∀ (ε : ℝ), 0 < ε → ∃ (k : ℕ), ‖x ^ k‖ < ε ^ k) → FiniteDimensional 𝕜 A
+Counterexample.exists_pow_norm_lt_pow : ∀
+  a ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData,
+  ∀ {ε : ℝ}, 0 < ε → ∃ (n : ℕ), 1 ≤ n ∧ ‖a ^ n‖ < ε ^ n
+@Counterexample.exists_pos_forall_exists_wordProduct_le_norm : ∀ {ι : Type} [Fintype ι]
+  (g : ι → DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData),
+  Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData →
+    ∃ (c : ℝ), 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts g k, c ^ k ≤ ‖p‖
+Counterexample.augIdeal_not_finitely_quasinilpotent : (∀
+    a ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData,
+    ∀ (ε : ℝ), 0 < ε → ∃ (n : ℕ), 1 ≤ n ∧ ‖a ^ n‖ < ε ^ n) ∧
+  (∃ (m : ℕ) (g : Fin m → DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData),
+      Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData) ∧
+    ∀ (ι : Type) [Fintype ι] (g : ι → DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData),
+      Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData →
+        ∃ (c : ℝ), 0 < c ∧ ∀ (k : ℕ), ∃ p ∈ wordProducts g k, c ^ k ≤ ‖p‖
+@finrank_iSup_le_sum : ∀ {K : Type u_1} [inst : DivisionRing K] {V : Type u_2} [inst_1 : AddCommGroup V]
+  [inst_2 : Module K V] {κ : Type u_3} [inst_3 : Fintype κ] (G : κ → Submodule K V)
+  [∀ (j : κ), FiniteDimensional K ↥(G j)], Module.finrank K ↥(⨆ (j : κ), G j) ≤ ∑ j : κ, Module.finrank K ↥(G j)
+@wordProducts_finite : ∀ {A : Type u_1} [inst : Monoid A] {ι : Type u_2} [Finite ι] (x : ι → A) (k : ℕ),
+  (wordProducts x k).Finite
+@wordProducts_const : ∀ {A : Type u_1} [inst : Monoid A] (a : A) (k : ℕ), wordProducts (fun (x : Unit) => a) k = {a ^ k}
+@exists_tail_decomposition : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] {A : Type u_2} [inst_1 : NormedRing A]
+  [inst_2 : NormedAlgebra 𝕜 A] {ι : Type u_1} [inst_3 : Fintype ι] (S : Submodule 𝕜 A) [FiniteDimensional 𝕜 ↥S]
+  (x : ι → A) {C : ℝ},
+  0 ≤ C →
+    HasLeftDecomposition S x C →
+      ∀ (k : ℕ),
+        ∃ (κ : Type u_1) (x_1 : Fintype κ) (t : κ → A) (F : Submodule 𝕜 A),
+          FiniteDimensional 𝕜 ↥F ∧
+            Module.finrank 𝕜 ↥F ≤ Module.finrank 𝕜 ↥S * ∑ j ∈ Finset.range k, Fintype.card ι ^ j ∧
+              Fintype.card κ = Fintype.card ι ^ k ∧
+                (∀ (j : κ), t j ∈ wordProducts x k) ∧
+                  ∀ (y : A), ∃ f ∈ F, ∃ (c : κ → A), y = f + ∑ j : κ, c j * t j ∧ ∑ j : κ, ‖c j‖ ≤ C ^ k * ‖y‖
+Counterexample.exists_eq_smul_hOne : ∀ (D : DalesZelazko.Counterexample.GradedHilbertData) (v : ↥(D.H 0)),
+  ∃ (c : ℂ), v = c • DalesZelazko.Counterexample.hOne D
+Counterexample.exists_sub_smul_one_mem_augIdeal : ∀ (D : DalesZelazko.Counterexample.GradedHilbertData)
+  (y : DalesZelazko.Counterexample.WeightedAlg D),
+  ∃ (c : ℂ), y - c • 1 ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal D
+@wordProducts_zero : ∀ {A : Type u_1} [inst : Monoid A] {ι : Type u_2} (x : ι → A), wordProducts x 0 = {1}
+@mem_wordProducts_succ : ∀ {A : Type u_1} [inst : Monoid A] {ι : Type u_2} {x : ι → A} {k : ℕ} {z : A},
+  z ∈ wordProducts x (k + 1) ↔ ∃ (i : ι), ∃ p ∈ wordProducts x k, z = x i * p
+def DZTeardown.wordProducts.{u_1, u_2} : {A : Type u_1} → [Monoid A] → {ι : Type u_2} → (ι → A) → ℕ → Set A :=
+fun {A : Type u_1} [Monoid A] {ι : Type u_2} (x : ι → A) (x_1 : ℕ) => Nat.brecOn x_1 (wordProducts._f x)
+def DZTeardown.HasLeftDecomposition.{u, v, u_1} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {A : Type v} →
+      [inst_1 : NormedRing A] →
+        [inst_2 : NormedAlgebra 𝕜 A] → {ι : Type u} → [Fintype ι] → Submodule 𝕜 A → (ι → A) → ℝ → Prop :=
+fun {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {A : Type v} [NormedRing A] [NormedAlgebra 𝕜 A] {ι : Type u} [Fintype ι]
+    (S : Submodule 𝕜 A) (x : ι → A) (C : ℝ) =>
+  ∀ (y : A), ∃ s ∈ S, ∃ (a : ι → A), y = s + ∑ i : ι, a i * x i ∧ ∑ i : ι, ‖a i‖ ≤ C * ‖y‖
+'DZTeardown.eq_top_of_forall_exists_norm_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finrank_iSup_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.wordProducts_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.wordProducts_const' depends on axioms: [propext, Quot.sound]
+'DZTeardown.exists_tail_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finiteDimensional_of_wordProducts_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.exists_hasLeftDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.exists_pos_forall_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.forall_exists_wordProduct_inv_pow_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.exists_pos_forall_exists_wordProduct_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finiteDimensional_of_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.exists_eq_smul_hOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.exists_sub_smul_one_mem_augIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.exists_pow_norm_lt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.exists_pos_forall_exists_wordProduct_le_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DZTeardown.Counterexample.augIdeal_not_finitely_quasinilpotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== lake env lean Audit/AxiomsExtras.lean ==
+HasFiniteCodim : (𝕜 : Type u_2) →
+  [inst : NontriviallyNormedField 𝕜] → {A : Type u_1} → [inst_1 : NormedRing A] → [NormedAlgebra 𝕜 A] → Ideal A → Prop
+@JointlyQuasinilpotent : {A : Type u_2} → [NormedRing A] → {ι : Type u_1} → (ι → A) → Prop
+@FinitelyQuasinilpotent : {A : Type u_1} → [inst : NormedRing A] → Ideal A → Prop
+@hasFiniteCodim_iff_finiteDimensional_quotient : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {A : Type u_1}
+  [inst_1 : NormedRing A] [inst_2 : NormedAlgebra 𝕜 A] (J : Ideal A),
+  HasFiniteCodim 𝕜 J ↔ FiniteDimensional 𝕜 (A ⧸ Submodule.restrictScalars 𝕜 J)
+@finiteDimensional_of_jointlyQuasinilpotent : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  {A : Type u_2} [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] {ι : Type u_1} [Fintype ι] [CompleteSpace A]
+  (x : ι → A), HasFiniteCodim 𝕜 (Ideal.span (Set.range x)) → JointlyQuasinilpotent x → FiniteDimensional 𝕜 A
+@finiteDimensional_of_fg_of_finitelyQuasinilpotent : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [CompleteSpace 𝕜] {A : Type u_1} [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] [CompleteSpace A] (J : Ideal A),
+  J.FG → HasFiniteCodim 𝕜 J → FinitelyQuasinilpotent J → FiniteDimensional 𝕜 A
+dalesZelazko_of_finitelyQuasinilpotent : ∀ (A : Type) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A]
+  [CompleteSpace A],
+  (∀ (M : Ideal A), M.IsMaximal → M.FG) →
+    (∃ (M : Ideal A), M.IsMaximal ∧ HasFiniteCodim ℂ M ∧ FinitelyQuasinilpotent M) → Module.Finite ℂ A
+@finiteDimensional_of_span_singleton_of_spectralRadius_eq_zero : ∀ {A : Type u_1} [inst : NormedRing A]
+  [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] (x : A),
+  HasFiniteCodim ℂ (Ideal.span {x}) → spectralRadius ℂ x = 0 → FiniteDimensional ℂ A
+@exists_exponents_of_mem_wordProducts : ∀ {A : Type u_2} [inst : NormedRing A] {ι : Type u_1} [inst_1 : Fintype ι]
+  (x : ι → A),
+  (∀ (i j : ι), Commute (x i) (x j)) →
+    ∀ {K : ℝ},
+      (∀ (i : ι), ‖x i‖ ≤ K) →
+        ∀ (k : ℕ),
+          ∀ p ∈ wordProducts x k,
+            ∃ (α : ι → ℕ), ∑ i : ι, α i = k ∧ ∀ (i : ι), ∃ (q : A), p = x i ^ α i * q ∧ ‖q‖ ≤ ‖1‖ * K ^ (k - α i)
+@jointlyQuasinilpotent_of_commute : ∀ {A : Type u_2} [inst : NormedRing A] {ι : Type u_1} [Fintype ι] (x : ι → A),
+  (∀ (i j : ι), Commute (x i) (x j)) →
+    (∀ (i : ι) (ε : ℝ), 0 < ε → ∃ (N : ℕ), ∀ (n : ℕ), N ≤ n → ‖x i ^ n‖ ≤ ε ^ n) → JointlyQuasinilpotent x
+@finiteDimensional_of_commute : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {A : Type u_2}
+  [inst_2 : NormedRing A] [inst_3 : NormedAlgebra 𝕜 A] {ι : Type u_1} [Fintype ι] [CompleteSpace A] (x : ι → A),
+  (∀ (i j : ι), Commute (x i) (x j)) →
+    (∀ (i : ι) (ε : ℝ), 0 < ε → ∃ (N : ℕ), ∀ (n : ℕ), N ≤ n → ‖x i ^ n‖ ≤ ε ^ n) →
+      HasFiniteCodim 𝕜 (Ideal.span (Set.range x)) → FiniteDimensional 𝕜 A
+Counterexample.augIdeal_ne_top : DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData ≠ ⊤
+Counterexample.eq_augIdeal_of_isMaximal : ∀
+  (M : Ideal (DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData)),
+  M.IsMaximal → M = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData
+Counterexample.isMaximal_augIdeal : (DalesZelazko.Counterexample.WeightedAlg.augIdeal
+    DalesZelazko.Counterexample.dzData).IsMaximal
+Counterexample.hasFiniteCodim_augIdeal : HasFiniteCodim ℂ
+  (DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData)
+Counterexample.not_finitelyQuasinilpotent_augIdeal : ¬FinitelyQuasinilpotent
+    (DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData)
+Counterexample.counterexample_satisfies_all_but_finite_quasinilpotence : (∀
+    (M : Ideal (DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData)), M.IsMaximal → M.FG) ∧
+  (∃ (M : Ideal (DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData)),
+      M.IsMaximal ∧ HasFiniteCodim ℂ M ∧ ¬FinitelyQuasinilpotent M) ∧
+    ¬Module.Finite ℂ (DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData)
+Counterexample.spectralRadius_eq_zero_of_mem_augIdeal : ∀
+  a ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData, spectralRadius ℂ a = 0
+Counterexample.jacobson_bot_eq_augIdeal : ⊥.jacobson =
+  DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData
+Counterexample.ring_jacobson_eq_augIdeal : Ring.jacobson
+    (DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData) =
+  DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData
+@Counterexample.coeff_ext : ∀ {D : DalesZelazko.Counterexample.GradedHilbertData}
+  {a b : DalesZelazko.Counterexample.WeightedAlg D}, (∀ (n : ℕ), a.coeff n = b.coeff n) → a = b
+@Counterexample.finset_sum_coeff : ∀ {D : DalesZelazko.Counterexample.GradedHilbertData} {ι : Type u_1} (T : Finset ι)
+  (f : ι → DalesZelazko.Counterexample.WeightedAlg D) (s : ℕ), (∑ i ∈ T, f i).coeff s = ∑ i ∈ T, (f i).coeff s
+Counterexample.sum_tprod_contractRight_eq : ∀ (D : DalesZelazko.Counterexample.GradedHilbertData) {ι : Type u_1}
+  [inst : Fintype ι] (e : OrthonormalBasis ι ℂ ↥(D.H 1)) {l : ℕ} {x : DalesZelazko.Counterexample.Vec (l + 1)},
+  x ∈ DalesZelazko.Counterexample.tprodSpan (D.H l) (D.H 1) →
+    ∑ i : ι,
+        DalesZelazko.Counterexample.tprod (DalesZelazko.Counterexample.WeightedAlg.contractRight (↑(e i)) x) ↑(e i) =
+      x
+Counterexample.exists_eq_sum_mul_single : ∀ (D : DalesZelazko.Counterexample.GradedHilbertData) {ι : Type u_1}
+  [inst : Fintype ι] (e : OrthonormalBasis ι ℂ ↥(D.H 1)) {a : DalesZelazko.Counterexample.WeightedAlg D},
+  a ∈ DalesZelazko.Counterexample.WeightedAlg.augIdeal D →
+    ∃ (b : ι → DalesZelazko.Counterexample.WeightedAlg D),
+      a = ∑ i : ι, b i * DalesZelazko.Counterexample.WeightedAlg.single D 1 (e i)
+Counterexample.exists_two_generators : ∃ (g :
+  Fin 2 → DalesZelazko.Counterexample.WeightedAlg DalesZelazko.Counterexample.dzData),
+  Ideal.span (Set.range g) = DalesZelazko.Counterexample.WeightedAlg.augIdeal DalesZelazko.Counterexample.dzData
+def DZTeardown.HasFiniteCodim.{v, u_1} : (𝕜 : Type u_1) →
+  [inst : NontriviallyNormedField 𝕜] → {A : Type v} → [inst_1 : NormedRing A] → [NormedAlgebra 𝕜 A] → Ideal A → Prop :=
+fun (𝕜 : Type u_1) [NontriviallyNormedField 𝕜] {A : Type v} [NormedRing A] [NormedAlgebra 𝕜 A] (J : Ideal A) =>
+  ∃ (S : Submodule 𝕜 A), FiniteDimensional 𝕜 ↥S ∧ ∀ (y : A), ∃ s ∈ S, y - s ∈ J
+def DZTeardown.JointlyQuasinilpotent.{u, v} : {A : Type v} → [NormedRing A] → {ι : Type u} → (ι → A) → Prop :=
+fun {A : Type v} [NormedRing A] {ι : Type u} (x : ι → A) =>
+  ∀ (ε : ℝ), 0 < ε → ∃ (k : ℕ), 1 ≤ k ∧ ∀ p ∈ wordProducts x k, ‖p‖ < ε ^ k
+def DZTeardown.FinitelyQuasinilpotent.{v} : {A : Type v} → [inst : NormedRing A] → Ideal A → Prop :=
+fun {A : Type v} [NormedRing A] (J : Ideal A) =>
+  ∀ (m : ℕ) (x : Fin m → A), (∀ (i : Fin m), x i ∈ J) → JointlyQuasinilpotent x
+'DZTeardown.HasFiniteCodim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.JointlyQuasinilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.FinitelyQuasinilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.hasFiniteCodim_iff_finiteDimensional_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finiteDimensional_of_jointlyQuasinilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finiteDimensional_of_fg_of_finitelyQuasinilpotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DZTeardown.dalesZelazko_of_finitelyQuasinilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finiteDimensional_of_span_singleton_of_spectralRadius_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DZTeardown.exists_exponents_of_mem_wordProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.jointlyQuasinilpotent_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.finiteDimensional_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.augIdeal_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.eq_augIdeal_of_isMaximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.isMaximal_augIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.hasFiniteCodim_augIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.not_finitelyQuasinilpotent_augIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DZTeardown.Counterexample.counterexample_satisfies_all_but_finite_quasinilpotence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DZTeardown.Counterexample.spectralRadius_eq_zero_of_mem_augIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DZTeardown.Counterexample.jacobson_bot_eq_augIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.ring_jacobson_eq_augIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.coeff_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.finset_sum_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.sum_tprod_contractRight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.exists_eq_sum_mul_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DZTeardown.Counterexample.exists_two_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+== lake env leanchecker DZTeardown.Dichotomy ==
+leanchecker DZTeardown.Dichotomy: exit=0 seconds=5
+== lake env leanchecker DZTeardown.Corollaries ==
+leanchecker DZTeardown.Corollaries: exit=0 seconds=4
+== lake env leanchecker DZTeardown.Counterexample ==
+leanchecker DZTeardown.Counterexample: exit=0 seconds=5
+== lake env leanchecker DZTeardown.CounterexampleExtras ==
+leanchecker DZTeardown.CounterexampleExtras: exit=0 seconds=6
+exit=0
+end 2026-12-09T13:02:51Z
