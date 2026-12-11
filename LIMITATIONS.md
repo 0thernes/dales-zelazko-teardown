@@ -7,8 +7,10 @@ names the evidence it rests on.
 ## Not tested
 
 - **No independent kernel.** Every kernel acceptance of the upstream proof and of our Lean files
-  used the official Lean 4.33.1 kernel, at compilation and again in `leanchecker`. No checker built
-  on a `lean4export` dump (nanoda, lean4lean) has been run (audit finding T01).
+  used the official Lean 4.33.1 kernel, at compilation and again in `leanchecker` (on the upstream
+  module, and since 2026-12-09 on each of our four modules). No checker built on a `lean4export`
+  dump (nanoda, lean4lean) has been run (audit finding T01); downloading one needs the owner's
+  approval.
 - **Mathlib was not re-checked.** `leanchecker` was run in its default mode, which replays the
   declarations of the named module on top of the compiled Mathlib; it was not run with `--fresh`.
   The Mathlib build is the prebuilt cache for commit `0df444a3`.
@@ -16,10 +18,11 @@ names the evidence it rests on.
   need Lean 4.35.0 or later; the pin is v4.33.1, the platform's toolchain
   ([ADR 0002](docs/adr/0002-verbatim-upstream-and-pinned-toolchain.md)). The pinned version lacks
   three runtime fixes of v4.34.1 (audit finding T02).
-- **No outside person has replicated the build.** The replays on Linux were made by other AI
-  agent sessions on the same computer ([evidence/independent-replays/](evidence/independent-replays/README.md)).
-  No replication from a fresh clone on another machine is recorded yet
-  ([REPLICATION.md](REPLICATION.md)).
+- **No outside person has replicated the build.** The Linux evidence is CI on GitHub's runner,
+  which runs this repository's own scripts ([evidence/ci-linux-2026-12-09/](evidence/ci-linux-2026-12-09/)),
+  and replays by other AI sessions of the same owner under WSL on the same computer
+  ([evidence/same-owner-replays/](evidence/same-owner-replays/README.md)). No replication by another
+  person is recorded yet ([REPLICATION.md](REPLICATION.md)).
 - **Statement fidelity is a reading, not a proof.** That the formal statement says what Dales and
   Żelazko conjectured was checked by AI reviewers against the paper and the Mathlib definitions
   (paper Section 8, audit finding P01), not by a machine.
@@ -39,7 +42,8 @@ names the evidence it rests on.
 | Platform | Status | Evidence |
 |---|---|---|
 | Windows 11, x86-64 (Git Bash) | Tested: upstream replay, our Lean development, Python checks, script and mutation tests, paper build | [evidence/replay.log](evidence/replay.log), [evidence/axioms.log](evidence/axioms.log), [evidence/experiments.log](evidence/experiments.log), [evidence/shared-workspace-runs/](evidence/shared-workspace-runs/), [evidence/paper-build.log](evidence/paper-build.log) |
-| Linux (Ubuntu under WSL on the same computer) | Upstream replay and `Dichotomy.lean` compiled and re-checked by other agent sessions | [evidence/independent-replays/](evidence/independent-replays/README.md) |
+| Linux (GitHub's Ubuntu runner, CI) | Tested on 2026-12-09 at commit `bce618b`: upstream replay, our Lean development with `leanchecker`, axiom and statement checks, Python checks, script, negative and mutation tests; not the paper build | [evidence/ci-linux-2026-12-09/](evidence/ci-linux-2026-12-09/) |
+| Linux (Ubuntu under WSL on the same computer) | Upstream replay and an earlier `Dichotomy.lean` (commit `3a0d729`) compiled and re-checked by other AI sessions of the same owner | [evidence/same-owner-replays/](evidence/same-owner-replays/README.md) |
 | macOS | Not tested | none |
 
 ## Sample sizes and statistics
@@ -63,7 +67,7 @@ computed, and none are needed for the claims made.
 | "disproof", "counterexample" | The upstream theorem `OMA.disproof` proves the negation of the formal statement `OMA.S_dales_zelazko_conjecture.main`; its witness is the Banach algebra `WeightedAlg dzData`. That the formal statement matches the published conjecture was reviewed, not machine-checked. |
 | "proof", "proved" | Either a Lean theorem accepted by the kernel (marked Lean in the paper, listed in Table 2) or a paper proof; [CLAIMS.md](CLAIMS.md) gives the level of every claim. |
 | "machine-checked", "kernel-checked" | Accepted by the Lean 4.33.1 kernel with Mathlib `0df444a3`, using only the axioms `propext`, `Classical.choice` and `Quot.sound`. |
-| "independent" (replay, reviewer) | Run by a separate process or AI session that did not share the state of the step concerned. Not a different person, kernel or Mathlib build. |
+| "independent" | Used only when quoting the preprint. Our replays are by CI or by other AI sessions of the same owner, and our reviewers are AI sessions; none of them is independent of the owner. |
 | "the conjecture holds" (Theorem B) | It holds in the classes of algebras stated there; the conjecture in general is false. |
 
 ## Known bugs
@@ -72,8 +76,12 @@ None recorded.
 
 ## Corrections to past claims
 
-Nothing has been released yet. Claims that were corrected before a release are recorded in
-[CHANGELOG.md](CHANGELOG.md) under Unreleased (Changed and Fixed): for example docstrings that said
+Releases v0.1.0 and v0.1.1 were made on 2026-12-09. Corrections made since v0.1.1 are listed in
+[CHANGELOG.md](CHANGELOG.md) under Unreleased: among them the Linux statements (an earlier
+`Dichotomy.lean` was compiled under WSL; the current code was compiled on Linux by CI), the word
+"independent" for same-owner replays and AI reviewers, and the "exactly" of the purpose line, which
+claimed more than Theorem B formalizes. Claims corrected before the first release are recorded under
+its heading (Changed and Fixed): for example docstrings that said
 "codimension one", Python checks once called falsification tests, ADR 0001 once marked accepted,
 and a paper remark that cited Dixon and Müller (1992) at second hand. Corrections made after a
 release will be listed here and in the CHANGELOG.

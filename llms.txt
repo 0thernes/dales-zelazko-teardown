@@ -1,6 +1,6 @@
 # dales-zelazko-teardown
 
-> Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds. Scaffolded to the Build Standard for LLMs v1.2.0; docs/standard-applicability.md lists what is done and what is not.
+> Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says when the conjecture does hold. Scaffolded to the Build Standard for LLMs v1.2.0; docs/standard-applicability.md lists what is done and what is not.
 
 Start with AGENTS.md for commands and rules. llms-full.txt contains AGENTS.md and the full standard in one file.
 

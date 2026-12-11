@@ -26,3 +26,7 @@ At its start `scripts/replay.sh` warned that another `lean.exe` was running. It 
 of this run; most likely it belonged to another session on the same machine.
 
 The run that replaces this one, with the fixed scripts, is recorded in `docs/run-log.md`.
+
+Note (2026-12-11): the marker "tracked files differ from this commit" appeared on every run before
+2026-12-09 05:00 UTC, because scripts/replay.sh emptied its own tracked log before it tested the tree. It
+does not by itself show that other files were being edited.

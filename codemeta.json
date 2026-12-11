@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "dales-zelazko-teardown",
-  "description": "Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds.",
+  "description": "Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says when the conjecture does hold.",
   "version": "0.1.1",
   "license": [
     "https://spdx.org/licenses/MIT",
@@ -35,5 +35,6 @@
     "formal verification",
     "kernel replay"
   ],
-  "codeRepository": "https://github.com/0thernes/dales-zelazko-teardown"
+  "codeRepository": "https://github.com/0thernes/dales-zelazko-teardown",
+  "identifier": "https://doi.org/10.5281/zenodo.25012387"
 }

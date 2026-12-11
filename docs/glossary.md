@@ -64,7 +64,7 @@ Definitions follow the paper ([paper/sec-dichotomy.tex](../paper/sec-dichotomy.t
 | Consistency check | A test whose assertion holds for every input, so on correct code it cannot fail. It catches a defect in the code or in a stated constant, not a counterexample to a claim. The checks of claims C8 to C10 are of this kind. | experiments/test_graded_models.py |
 | Control | A run on an input whose answer is known to be negative, which shows that a check is not vacuous; `test_axiom_check_detects_a_broken_family` runs the checks of the axiom H_{m+n} ⊆ H_m ⊗ H_n on a family that violates it. | experiments/test_graded_models.py |
 | Evidence log | A plain-text record written by a script during a real run, with its start time, versions and the SHA-256 of the files it checked. | evidence/ |
-| Evidence level | The tag every claim carries: kernel-checked, certificate-checked, paper proof, numerical or conjecture (docs/paper-requirements.md, section 2). | CLAIMS.md; the paper |
+| Evidence level | The tag every claim carries: kernel-checked, paper proof, numerical, consistency check, review or record (CLAIMS.md). The first three are tags of docs/paper-requirements.md, section 2; the other three describe checks of code, sources and logs, not mathematics. | CLAIMS.md; the paper |
 | Claims ledger | CLAIMS.md: one row per claim of the README, the docs or the paper, with its evidence level, a command and a test. | CLAIMS.md |
 | Platform | Left to Solve (lefttosolve.com), whose GitHub repository lefttosolve2/open-math-agents received pull request #227766 and checks submitted Lean proofs. | upstream/pr/VERIFY.md, upstream/pr/tools_check.sh (never run here) |
 | Preprint | The 8-page paper "A Counterexample to the Dales–Żelazko Conjecture", dated 8 December 2026, that announced the counterexample. It has no stated licence, so only its SHA-256 is kept. | evidence/upstream.sha256 (upstream/paper/ is ignored by git); audit/REPORT.md |
@@ -86,7 +86,7 @@ The full table, with the same meanings, is in [LIMITATIONS.md](../LIMITATIONS.md
 | Term | Literal meaning | Where |
 |---|---|---|
 | "teardown" | An audit of the preprint and of its Lean file plus a kernel replay; it found no error in the main theorem. | The repository name |
-| "independent" (replay, reviewer) | Run by a separate process or AI session that did not share the state of the step concerned; not a different person, kernel or Mathlib build. | README.md, audit/REPLAY.md, evidence/independent-replays/ |
+| "independent" | Used only when quoting the preprint. Our replays are by CI or by other AI sessions of the same owner, and our reviewers are AI sessions; none of them is independent of the owner. | README.md, LIMITATIONS.md |
 | "machine-checked", "kernel-checked" | Accepted by the Lean 4.33.1 kernel with Mathlib 0df444a3, using only the axioms `propext`, `Classical.choice` and `Quot.sound`. | CLAIMS.md, the paper |
 | "the conjecture holds" (Theorem B) | It holds in the classes of algebras stated there; the conjecture in general is false. | paper/sec-dichotomy.tex |
 

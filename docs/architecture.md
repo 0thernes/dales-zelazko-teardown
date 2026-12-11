@@ -53,7 +53,7 @@ step asks Lake for one target at a time, so one Lean process runs at a time.
 | `audit/` | the referee report on the preprint, the replay notes and the reviewers' raw outputs | yes |
 | `paper/` | the write-up (LaTeX; build with `just paper`) | yes |
 | `experiments/` | Python numerical checks of Section 5 of the paper | yes |
-| `evidence/` | logs and hashes that the claims cite; logs from other sessions are copied unchanged into subfolders | only by the scripts, plus documented redactions |
+| `evidence/` | logs and hashes that the claims cite; logs from other sessions are copied unchanged into subfolders | by the scripts, plus hand-written READMEs, hand-copied console and memory logs (docs/run-log.md) and documented redactions |
 | `tests/` | negative-test fixtures (`check_axioms/`) and tests of the scripts (`test_*.sh`) | yes |
 | `scripts/` | replay, axiom check, negative tests, mutation tests, task runner, repository audit | yes |
 | `docs/` | the Build Standard, decisions (`adr/`), configuration, glossary, FAQ, threat model | yes |

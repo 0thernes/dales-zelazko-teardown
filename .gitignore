@@ -49,7 +49,7 @@ venv/
 upstream/paper/
 
 # Audit working files: page renders, crops and scratch Lean ranges.
-# Auditors' notes and scripts stay tracked.
+# Auditors' notes and scripts stay outside the repository (124 MB with copies of sources); audit/work.sha256 records them by hash.
 audit/work/**/*.png
 audit/work/**/crops/
 audit/work/**/range_*.lean

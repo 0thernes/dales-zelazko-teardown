@@ -85,10 +85,13 @@ before and after:
 
 ## Corroboration on a second operating system
 
-Separate agent sessions working for the same owner replayed the submitted proof, and compiled our
-own `lean/DZTeardown/Dichotomy.lean` (same SHA-256 `696229b4…0c08`), on Ubuntu under WSL with
-the same pinned toolchain, including `leanchecker` and an axiom audit; both passed. Their records
-are copied unchanged, with provenance, in `evidence/independent-replays/`.
+Separate AI sessions of the same owner replayed the submitted proof, and compiled the version of commit
+`3a0d729` of our `lean/DZTeardown/Dichotomy.lean` (SHA-256 `696229b4…0c08`; the file has changed since),
+under WSL on the same computer with the same pinned toolchain, including `leanchecker` and an axiom audit;
+both passed. Their records are copied unchanged, with provenance, in `evidence/same-owner-replays/`.
+On 2026-12-09 CI replayed the current code on GitHub's Ubuntu runner with this repository's scripts
+(commit `bce618b`, run 48307073773): the upstream replay, the axiom and statement checks and `leanchecker`
+on our four modules all passed (`evidence/ci-linux-2026-12-09/`).
 
 ## What this replay does not show
 
@@ -122,12 +125,35 @@ and `evidence/reproduce-console.log`.
 | our library (`just axioms`) | every Lean target built one at a time; 41 axiom reports, `RESULT: PASS`; the 35 statements equal `tests/golden/statements.txt` |
 
 Step 0 of the replay warned that another Lean process was running. It was not one of this run:
-`evidence/memory-samples.log`, which records this repository's Lean processes every 5 seconds, has
-229 samples with one of them and none with two. The longer build times than in the earlier run of
+the memory log of that run, which recorded Lean processes every 5 seconds, had 229 samples with one of
+them and none with two (it is in git history at commit `e2eaba3`; the current
+`evidence/memory-samples.log` is from the run of 05:09 UTC). That older sampler matched
+"dales-zelazko-teardown" in any case, so it could also have counted a sibling workspace's processes;
+the current one samples every Lean process on the machine and marks its owner. The longer build times than in the earlier run of
 01:21 UTC (316 s and 76 s; `evidence/earlier-run-2026-12-09-0121/`) reflect the shared machine.
 
-The replay log records `(tracked files differ from this commit)`: the working copy held edited
-documentation and the evidence of the earlier runs. The scripts, tests and Lean sources it checked
+The replay log records `(tracked files differ from this commit)`. That marker appeared on every run
+before 2026-12-09 05:00 UTC, because scripts/replay.sh emptied its own tracked log before it tested the
+tree; since then it reports uncommitted changes in scripts/, lean/, tests/, experiments/,
+requirements.txt and justfile only, read before the log is written. The scripts, tests and Lean sources it checked
 are those of commit `f6ad243`, and are identified by their SHA-256: step 1 and the header of
 `evidence/replay.log`, and the lines at the top of `evidence/axioms.log`, `evidence/script-tests.log`,
 `evidence/experiments.log`, `evidence/negative-tests.log` and `evidence/mutation-tests.log`.
+
+## Final runs (2026-12-09)
+
+After the second hardening pass, `bash scripts/dev.sh reproduce` ran from a clean `lean/.lake/build`
+twice on the Windows machine with commit `c923e3a` (no uncommitted changes in the code folders):
+
+- 05:09 to 05:37 UTC, with `scripts/memory-sampler.ps1` sampling every Lean process on the machine:
+  every step passed (26 negative checks, 34 of 34 mutants, `leanchecker` on our four modules in 20, 18,
+  24 and 27 s, 41 axiom reports, `STATEMENTS: PASS` with 180 lines). The sampler took 122 samples,
+  never two Lean processes at once; the largest commit was 8.94 GB (`Upstream/DalesZelazkoDisproof.lean`).
+  This run's other logs were overwritten by the next run.
+- 07:25 to 07:54 UTC, by another AI session of the same owner: every step passed; its logs are the ones
+  in `evidence/` (replay steps 432, 80, 20 and 32 s; `leanchecker` on our modules 17, 18, 21 and 22 s).
+
+CI then ran on GitHub's Ubuntu runner with commit `bce618b` (run 48307073773, 12:57 UTC): the replay
+(13, 91, 5 and 19 s), 41 axiom reports, the statement check, `leanchecker` on our modules (5, 4, 5 and 6 s)
+and the Python, script, negative and mutation tests all passed. Its logs are in
+`evidence/ci-linux-2026-12-09/`.

@@ -4,6 +4,45 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- `evidence/ci-linux-2026-12-09/`: the logs of CI run 48307073773 (commit `bce618b`) on GitHub's Ubuntu
+  runner, where the replay, the axiom and statement checks, `leanchecker` on our four modules and the
+  Python, script, negative and mutation tests all passed. Claims C22 (`leanchecker` on our modules) and
+  C23 (the same checks pass on Linux).
+- The Zenodo DOIs in CITATION.cff, codemeta.json, the README and the paper: all versions
+  10.5281/zenodo.25012387, v0.1.1 10.5281/zenodo.25012388. Software Heritage archiving requested.
+- `docs/privacy.md`: the personal data the repository holds, why, and how to ask for removal (A45).
+- Rows in docs/run-log.md for the pre-checks and the final runs of 2026-12-09, the releases and CI; a
+  section on the final runs in audit/REPLAY.md; a summary of hardening pass 2 in audit/REPORT.md;
+  threat-model rows for kernel checking switched off, a missing prebuilt Mathlib and Lean under WSL2.
+
+### Changed
+
+- `evidence/independent-replays/` is now `evidence/same-owner-replays/`, and the documents no longer call
+  those replays, or our AI reviewers, independent (pass-2 finding H7[4]).
+- The purpose line in AGENTS.md, CITATION.cff, codemeta.json, .zenodo.json, repo.yaml and llms.txt says
+  the dichotomy shows "when the conjecture does hold", not "exactly when" (H6[3], H7[2]).
+- Memory figures read "up to 9.0 GB (most 7.6 to 9.0 GB)" with the smaller modules named, and cite
+  evidence/memory-samples.log of the run of 2026-12-09 05:09 UTC; machine and disk figures cite the new
+  evidence/machine.log (H5[1], H6[8]).
+- CLAIMS.md: C1 (recorded hashes), C3 and C5 (report names checked; the Replay guards), C6 (the exact
+  scope of the kernel-checked corollaries), C14 (the answer is in DZ12, Example 3.4), C15 (AI reviewers),
+  C16 to C18 (the new checks and mutants), C20 (binder types and definitions), C21 (Windows and Linux
+  hashes).
+- repo.yaml and docs/standard-applicability.md: A06, A10, A19, A20, A23, A25, A39, A45, B09, B15, B26,
+  B35, B38, B40, B42 and B44 follow the release, CI and the pass-2 findings.
+
+### Fixed
+
+- Documents said that `leanchecker` had re-checked our Lean modules and that the current
+  `Dichotomy.lean` had been compiled on Linux; both are now true (run of 2026-12-09 and CI), and the
+  WSL records are described as an earlier version (H4[1], H6[0]).
+- REPLICATION.md quoted the timings and test counts of an earlier run; README said `reproduce` stops when
+  any setup fails (only a failed Lean setup stops it) (H6[22]).
+- The explanation of the replay log's "tracked files differ" marker, which every run before the fix
+  printed (H7[3]).
+
 ## [0.1.1] - 2026-12-09
 
 ### Changed

@@ -7,7 +7,7 @@ justfile text eol=lf
 *.cmd text eol=crlf
 
 # Verbatim third-party files and evidence must stay byte-exact, because their SHA-256 hashes are
-# recorded (evidence/upstream.sha256, evidence/independent-replays/SHA256SUMS). No line-ending
+# recorded (evidence/upstream.sha256, evidence/same-owner-replays/SHA256SUMS). No line-ending
 # conversion for them: these later lines override the defaults above.
 upstream/** -text
 lean/Upstream/** -text

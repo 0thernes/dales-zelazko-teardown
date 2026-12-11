@@ -8,7 +8,7 @@ After every change to this file, run `just llms` so that llms-full.txt is regene
 ## Project
 
 - Name: dales-zelazko-teardown
-- Purpose: Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says exactly when the conjecture holds.
+- Purpose: Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture, with a formalized finiteness dichotomy that says when the conjecture does hold.
 - Owner: Alexander Stephen Donahue (GitHub 0thernes, ORCID 0009-0006-8168-9648), Independent Researcher. There is no company: never write a company name as author, affiliation or copyright holder, and write no email address anywhere.
 - Visibility: public at https://github.com/0thernes/dales-zelazko-teardown since 2026-12-09, with the owner's approval. Code: MIT OR Apache-2.0; text, paper, docs, audit notes and logs: CC BY 4.0. Do not change visibility, settings or releases, and do not run `gh` for anything but reading, unless the owner approves it explicitly.
 - Manifest: repo.yaml (project type, stack, flags and per-item status; schema in repo-standard.schema.json). Per-item reasons and open work: docs/standard-applicability.md.
@@ -78,7 +78,7 @@ Classify every finding as exactly one:
 6. Commit small, meaningful commits straight to main and push after each working step. Never open a PR or feature branch.
 7. Report results: items done, items not applicable (with reason), items not done, and every finding classified as exactly one of the ten finding classes.
 
-While the repository is private and has no remote (see Project), step 6 means local commits on main only, and nothing is pushed: R8 puts the owner's instruction first.
+Since 2026-12-09 the repository is public (see Project): step 6 means commits to main, pushed to origin.
 
 ## Minimum core set
 
@@ -204,7 +204,7 @@ Part B: Verification Ladder: prove it isn't BS
 
 ## Known traps
 
-- Run one Lean process that imports Mathlib at a time, sub-agents included. On Windows each one committed 7.6 to 9.0 GB of memory on 2026-12-09 (evidence/memory-samples.log, evidence/interrupted-run-2026-12-09/); on 2026-12-08 several at once hit the Windows commit limit, and builds failed with "failed to read file ... .olean" and exit code 0xC000012D (evidence/shared-workspace-runs/replay-attempt2-out-of-memory.log).
+- Run one Lean process that imports Mathlib at a time, sub-agents included. On Windows each one committed up to 9.0 GB (most 7.6 to 9.0 GB; Dichotomy.lean and Corollaries.lean about 3.1 and 3.7 GB) of memory on 2026-12-09 (evidence/memory-samples.log, evidence/interrupted-run-2026-12-09/); on 2026-12-08 several at once hit the Windows commit limit, and builds failed with "failed to read file ... .olean" and exit code 0xC000012D (evidence/shared-workspace-runs/replay-attempt2-out-of-memory.log).
 - One `lake build` call with several targets, or a plain `lake build`, lets Lake compile independent modules in parallel: two Lean processes. The scripts ask Lake for one target at a time (LEAN_TARGETS in scripts/dev.sh; step 2 of scripts/replay.sh), and tests/test_replay.sh and tests/test_dev_lake_order.sh check that.
 - Never edit, reformat or re-encode lean/Upstream/, lean/OMAStatements/ or upstream/. scripts/replay.sh compares the two Lean files with their SHA-256 in evidence/upstream.sha256 and stops before building if either differs; .gitattributes marks these paths `-text`.
 - Never run the upstream shell scripts (upstream/pr/tools_check.sh).
@@ -219,6 +219,10 @@ Part B: Verification Ladder: prove it isn't BS
 - If a statement in lean/Audit/Axioms.lean or AxiomsExtras.lean changes on purpose, `just axioms` fails at scripts/check_statements.sh. Review the new statements with `bash scripts/check_statements.sh --print`, write them to tests/golden/statements.txt, and say why in the commit.
 - The Python checks of claims C8 to C10 assert inequalities that hold for every subspace, so they cannot refute those claims; do not call them falsification tests. Their value is in catching wrong constants and wrong model code (scripts/mutation-tests.sh).
 - A change to scripts/, tests/, experiments/ or lean/ makes the SHA-256 lines in the evidence logs stale. Rerun `just reproduce` (or the matching `just` command) before relying on those logs, and commit new logs together with the files they describe or right after them.
+- lean/Audit/Axioms.lean and AxiomsExtras.lean set `pp.funBinderTypes` and `pp.piBinderTypes`, so the golden file shows binder types. scripts/check_axioms.sh allows `set_option` only in the form `set_option pp.NAME VALUE`; any other `set_option` fails the token scan.
+- `scripts/dev.sh build`, `axioms` and scripts/replay.sh refuse to start without the prebuilt Mathlib (lean/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean): run `bash scripts/dev.sh setup lean` first. Tests point MATHLIB_OLEAN at a stand-in file.
+- `just axioms` ends with `leanchecker` on each of our four modules, one process at a time (about 20 s each on Windows). A new module of declarations belongs in OUR_MODULES in scripts/dev.sh and in tests/test_dev_lake_order.sh.
+- Several sessions may work in this checkout. Before committing, run `git status` and `git log -3`, and never overwrite another session's evidence logs without saying so in docs/run-log.md.
 
 
 ------------------------------------------------------------------------------

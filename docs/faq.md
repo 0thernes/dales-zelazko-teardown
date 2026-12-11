@@ -36,7 +36,7 @@ A finiteness dichotomy for finitely generated left ideals of finite codimension 
 
 ## Did a person review the audit?
 
-No. The findings in [audit/REPORT.md](../audit/REPORT.md) come from twenty AI reviewers; every finding graded fatal or major was re-examined by a separate AI reviewer told to refute it. The report says it has not been reviewed by a human mathematician. In the author's words: "The Lean development, the audit and the paper were produced with substantial help from AI systems (Anthropic Claude models), directed by the author, Alexander S. Donahue, who takes responsibility for them. Every statement marked Lean was checked by the Lean kernel; everything else is a paper proof reviewed by AI reviewers and has not been refereed."
+No. The findings in [audit/REPORT.md](../audit/REPORT.md) come from twenty AI reviewers; every finding graded fatal or major was re-examined by a separate AI reviewer told to refute it. The report says it has not been reviewed by a human mathematician. The README's AI-use statement, quoted: "The Lean development, the audit and the paper were produced with substantial help from AI systems (Anthropic Claude models), directed by the author, Alexander S. Donahue, who takes responsibility for them. Every statement marked Lean was checked by the Lean kernel; everything else is a paper proof reviewed by AI reviewers and has not been refereed."
 
 ## Why does the build print "declaration uses sorry"?
 
@@ -52,7 +52,7 @@ The replay is evidence only for the exact bytes that were submitted, so scripts/
 
 ## Why did a build fail with "failed to read file ... .olean" or exit code 0xC000012D?
 
-Several Lean processes that import Mathlib were running at once, and Windows hit its commit limit; each such process commits 7.6 to 9.0 GB ([evidence/memory-samples.log](../evidence/memory-samples.log)). Run one Lean process at a time ([evidence/shared-workspace-runs/replay-attempt2-out-of-memory.log](../evidence/shared-workspace-runs/replay-attempt2-out-of-memory.log), [audit/REPLAY.md](../audit/REPLAY.md), and the Known traps in [AGENTS.md](../AGENTS.md)).
+Several Lean processes that import Mathlib were running at once, and Windows hit its commit limit; each such process commits up to 9.0 GB (most 7.6 to 9.0 GB) ([evidence/memory-samples.log](../evidence/memory-samples.log)). Run one Lean process at a time ([evidence/shared-workspace-runs/replay-attempt2-out-of-memory.log](../evidence/shared-workspace-runs/replay-attempt2-out-of-memory.log), [audit/REPLAY.md](../audit/REPLAY.md), and the Known traps in [AGENTS.md](../AGENTS.md)).
 
 ## Can I contribute?
 

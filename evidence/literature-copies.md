@@ -15,3 +15,12 @@ it is the one read with `sha256sum`.
 
 The audited preprint itself is identified in [upstream.sha256](upstream.sha256). The DOIs added to
 or changed in `paper/bibliography.tex` on 2026-12-09 were checked against their Crossref records.
+
+## Read in part, online (2026-12-09 UTC)
+
+| Key | What was read | Where |
+|---|---|---|
+| KST22 | The abstract of the 2018 Russian original, and the introduction and parts of Section 5 of the English translation (J. Math. Sci. 263, 2022); not the whole survey | https://journals.rudn.ru/CMFD/article/view/22273; https://link.springer.com/article/10.1007/s10958-022-05969-8 |
+| DZ12 | arXiv:1209.3530v1 re-read online for Theorem 1.2 (Sinclair and Tullo: closed left ideals) and Example 3.4 (the radical of an infinite-dimensional commutative unital local Banach algebra is not finitely generated) | https://arxiv.org/pdf/1209.3530v1 |
+| Muller94 | The author copy listed above: the Problem with its definition of finitely quasinilpotent algebras is on page 3 of the 7-page copy; the paper cites it as p. 262 of the published version | the copy above |
+| Aupetit79 | Not read; the paper relies on ST05 (Section 3.4) and KST22 for it | none |

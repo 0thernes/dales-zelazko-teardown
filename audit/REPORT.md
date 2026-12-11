@@ -1,10 +1,13 @@
 # Referee report on the claimed counterexample to the Dales–Żelazko conjecture
 
 Subject: "A Counterexample to the Dales–Żelazko Conjecture" (preprint, 8 pages, dated
-8 December 2026; SHA-256 of the audited PDF `df817faf…0c7d`) and its Lean 4 proof in pull request
+8 December 2026, posted in the pull request as an early version inviting suggestions, at
+https://github.com/user-attachments/files/36046512/dales-zelazko-disproof.pdf; SHA-256 of the audited PDF
+`df817faf…0c7d`; the pull request, re-checked on 2026-12-09, holds no newer version) and its Lean 4 proof in pull request
 lefttosolve2/open-math-agents#227766 (proof file SHA-256 `9a4834d8…99dd`, 8,185 lines).
 
-Status of this report: draft of 2026-12-08, written by AI agents for the repository owner. It has
+Status of this report: draft of 2026-12-08, revised 2026-12-09 and 2026-12-11, written by AI agents for the
+repository owner. It has
 not been reviewed by a human mathematician.
 
 ## 1. Verdict
@@ -12,8 +15,9 @@ not been reviewed by a human mathematician.
 1. **The counterexample stands.** The Lean proof compiles with the platform's pinned toolchain on
    hardware unrelated to the submission, proves the negation of a faithful formal statement of the
    conjecture, uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, and passes
-   `leanchecker` (`REPLAY.md`). Two further sessions replayed it on Linux
-   (`../evidence/independent-replays/`). No finding below affects this.
+   `leanchecker` (`REPLAY.md`). Two other AI sessions of the same owner replayed it under WSL on the
+   same computer (`../evidence/same-owner-replays/`), and CI replayed it on GitHub's Ubuntu runner with
+   this repository's scripts (`../evidence/ci-linux-2026-12-09/`). No finding below affects this.
 2. **The paper is not ready for publication as written.** Its main theorem is true, but the proof
    of Corollary 1.2 is invalid (M01), the paper says the whole proof is machine-checked when the
    Lean file proves only the negation of the conjecture (V01), its account of who replayed and
@@ -128,7 +132,7 @@ conflict, gap, hole, blindspot. Severity: **fatal** (breaks Theorem 1.1 or the L
 
 | ID | Class | Severity | Location | Finding | Reported by | Skeptic |
 | --- | --- | --- | --- | --- | --- | --- |
-| T01 | hole | minor | all replays | Every kernel acceptance (platform, three outside replays, ours) ran the same Lean 4.33.1 C++ kernel; `leanchecker` replays the module through that kernel on top of unchecked Mathlib .olean files. No independent kernel (for example nanoda, written in Rust, on a `lean4export` dump) has checked the proof. | LX#1 | – |
+| T01 | hole | minor | all replays | Every kernel acceptance (the platform's; one replay by another GitHub account; two by other AI sessions of this repository's owner; ours and CI's) ran the same Lean 4.33.1 C++ kernel; `leanchecker` replays the module through that kernel on top of unchecked Mathlib .olean files. No independent kernel (for example nanoda, written in Rust, on a `lean4export` dump) has checked the proof. | LX#1 | – |
 | T02 | concern | minor | `lean-toolchain` | Lean 4.33.1 lacks three runtime fixes released in v4.34.1 that its notes say could in principle yield a proof of False; each needs ≥ 18 GB of free memory, multithreaded checking or inputs over 100 GB. Exploitation by this 408 KB file without metaprogramming is not plausible. | LX#2 | – |
 | T03 | hole | minor | `upstream/pr/tools_check.sh` | The platform's check prints `#print axioms` in the same process as the submission; its ban on metaprogramming rests on `lint.py`, which was not supplied. Our separate-file guards and our scan (no metaprogramming in the file) cover this for this submission. | LX#3, ours | – |
 | T04 | conflict | cosmetic | external sources | The security advisory and the release notes disagree on which releases bug 14576 affected; on every source the pinned 4.33.1 is not affected. | LX#6 | – |
@@ -154,7 +158,9 @@ and `../lean/Audit/AxiomsExtras.lean` depends only on `propext`, `Classical.choi
   positive joint spectral radius; it is not finitely quasinilpotent; so the hypothesis "finitely
   quasinilpotent" in the corollary cannot be dropped.
 
-These close V03 and V04, and, in qualitative form, V05 and part of V01 (for the Lean algebra).
+These close V04, and V03 in the form "at most two generators" (`exists_two_generators`; that
+dim H_1 = 2 is still not computed by a lemma), and, in qualitative form, V05 and part of V01 (for the
+Lean algebra).
 
 On paper (not machine-checked) the same constants show that the augmentation ideal is uniformly
 topologically nil (M14; paper Remark 5.4), so even a uniformly topologically nil radical Banach
@@ -183,3 +189,34 @@ settled by the kernel, up to T01–T03. Facts about the literature were checked 
 sources named in the reviewers' notes, except where a note says otherwise; posts on X could be read
 only through search excerpts (L-A#10). The provenance findings describe the public record as it
 stood at 23:10–23:35 UTC on 2026-12-08.
+
+## Hardening pass 2 of this repository (2026-12-09)
+
+Six AI reviewer sessions examined the repository itself, not the preprint: our Lean statements, Build Standard
+compliance, the literature, the consistency of the documents, the scripts, and completeness. For the first
+two serious findings of each reviewer a separate AI session tried to refute the finding.
+
+- 96 findings: 0 fatal, 15 major, 67 minor, 14 cosmetic. By class: 32 error, 20 hole, 11 gap, 10 issue,
+  8 bug, 8 blindspot, 3 conflict, 2 concern, 2 dilemma.
+- The skeptics checked 10 of the 15 major findings: 8 confirmed as major, 2 downgraded to minor. The 15
+  describe 8 distinct problems: the golden statement check pinned less than claimed (hole); documents
+  said `leanchecker` had re-checked our modules and that the current `Dichotomy.lean` was compiled on
+  Linux (error); Aupetit (1979) was cited as checked but not read (hole); the purpose line said "exactly
+  when the conjecture holds" (error); CI could check and upload committed logs from a skipped step (bug);
+  `dev.sh release` ended with status 0 after a failed push (bug); the paper called its AI reviewers
+  "independent reviewers" (error, downgraded to minor); the replay marked every run as dirty (bug).
+- Fixed: all 8, and most minor and cosmetic findings; see CHANGELOG.md (0.1.0 and Unreleased). The golden
+  check now pins all 41 reported statements with binder types and the five definitions;
+  `leanchecker` replays our four modules; the axiom check compares report names, fails on Lean errors and
+  scans more constructs; 34 mutants are caught; CI on Linux passed every step on 2026-12-09.
+- Open, each with its class: Remark 5.4 is not formalized (gap); short formalizations within reach are not
+  done, such as dim H_1 = 2 and the closedness of J (gap); the venue, a short mathematical note or a
+  combined verification report (dilemma); no independent kernel has checked the proofs (gap); no
+  MathSciNet or zbMATH search was made and Dixon (1991) is unread (gap); the paper build has not run on
+  Linux (blindspot); the owner's paper requirements are not all met: AI-contribution details, non-vacuity
+  witnesses, definition tests, signed-off statement fidelity, a retraction check (gap); the consequences of
+  Kissin, Shulman and Turovskii (2020) for this algebra are not drawn (blindspot); the quoted PR records
+  keep third parties' public contact details, by the owner's decision (concern); whether the Lean library is
+  a reusable package (A28, A41, A43) is the owner's call (dilemma); Lean inside WSL2 is invisible to the
+  Windows checks (blindspot); `just` on Windows is untested (blindspot); C1 is checked against recorded
+  hashes, not against the pull request itself (hole).

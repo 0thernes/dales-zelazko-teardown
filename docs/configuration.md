@@ -43,10 +43,26 @@ if the chosen interpreter lacks the pinned numpy. The replay, the checks and the
 
 ## Resources
 
-One Lean process that imports Mathlib committed 7.6 to 9.0 GB of memory on Windows on 2026-12-09
-(`evidence/interrupted-run-2026-12-09/memory-samples.log`). The scripts ask Lake for one target
+One Lean process that imports Mathlib committed up to 9.0 GB (most 7.6 to 9.0 GB) of memory on Windows on 2026-12-09
+(`evidence/memory-samples.log and evidence/interrupted-run-2026-12-09/memory-samples.log`). The scripts ask Lake for one target
 at a time, so they start one Lean process at a time; before 2026-12-09 step 2 of the replay and
 `just build` could start two (CHANGELOG, Fixed). Do not run a second build or an editor's Lean
 server meanwhile. On Windows, `scripts/memory-sampler.ps1` records the memory of each Lean process
 during a run (see its header); two sample lines with the same time mean two Lean processes at
 once. Disk: about 7 GB for `lean/.lake/packages`.
+
+## Where setup writes, outside the repository
+
+- elan and the Lean toolchain: `~/.elan` (move it with `ELAN_HOME`).
+- Mathlib's downloaded archives (`.ltar` files): the Mathlib cache folder, `$XDG_CACHE_HOME/mathlib` when
+  `XDG_CACHE_HOME` is set (here 26,856 files), otherwise a default under the home folder. The unpacked
+  packages go to `lean/.lake/packages` inside the repository (7.08 GiB, [evidence/machine.log](../evidence/machine.log)).
+- numpy: the site-packages of the Python that `PYTHON` names, or of the one `scripts/dev.sh` picks (see
+  `bash scripts/dev.sh python-info`). Python 3.9 to 3.12: numpy 2.0.2 has no wheels for newer versions.
+  On Debian or Ubuntu, use a virtual environment (REPLICATION.md).
+
+## CI runners
+
+GitHub documents 4 CPUs, 16 GB of memory and 14 GB of SSD for its standard Linux runner on public
+repositories. The Linux Lean job fit: run 48307073773 took 5 minutes and passed every step
+([evidence/ci-linux-2026-12-09/](../evidence/ci-linux-2026-12-09/)); its memory use was not measured.

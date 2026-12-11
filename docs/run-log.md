@@ -3,17 +3,17 @@
 Every recorded run whose output this repository keeps, oldest first. Times are UTC, taken from the
 logs themselves. "Here" is the Windows 11 machine of the coordinating AI session; the Linux runs
 were made under WSL on the same computer by other agent sessions and copied unchanged
-([evidence/independent-replays/README.md](../evidence/independent-replays/README.md)).
+([evidence/same-owner-replays/README.md](../evidence/same-owner-replays/README.md)).
 
 | Start (UTC) | Run | Where | Outcome | Log |
 |---|---|---|---|---|
-| 2026-12-08 21:59 | Replay of the upstream proof against a guard with the negated statement written out | Linux, other session | `PASS` | [copied-companion-replay.txt](../evidence/independent-replays/copied-companion-replay.txt) |
+| 2026-12-08 21:58 | Replay of the upstream proof against a guard with the negated statement written out | Linux, other session | `PASS` | [copied-companion-replay.txt](../evidence/same-owner-replays/copied-companion-replay.txt) |
 | 2026-12-08 22:00 | `lake update`: workspace created, pinned packages fetched | here, shared workspace | exit 0 | [lake-update.log](../evidence/shared-workspace-runs/lake-update.log) |
-| 2026-12-08 22:05 | Replay of the platform's literal target | Linux, other session | elaborated and replayed by the kernel; `OMA.disproof` uses only the three standard axioms | [copied-research-literal-replay.log](../evidence/independent-replays/copied-research-literal-replay.log) |
+| 2026-12-08 22:05 | Replay of the platform's literal target | Linux, other session | elaborated and replayed by the kernel; `OMA.disproof` uses only the three standard axioms | [copied-research-literal-replay.log](../evidence/same-owner-replays/copied-research-literal-replay.log) |
 | 2026-12-08 22:18 | `scripts/replay.sh`, first attempt | here, shared workspace | exit 1: root module files missing | [replay-attempt1-missing-root-modules.log](../evidence/shared-workspace-runs/replay-attempt1-missing-root-modules.log) |
 | 2026-12-08 22:22 | `scripts/replay.sh`, second attempt | here, shared workspace | exit 1: commit limit reached (several Lean processes) | [replay-attempt2-out-of-memory.log](../evidence/shared-workspace-runs/replay-attempt2-out-of-memory.log) |
 | 2026-12-08 22:30 | `scripts/replay.sh` | here, shared workspace | exit 0, all steps passed | [replay.log](../evidence/shared-workspace-runs/replay.log) |
-| 2026-12-08 22:39 | `Dichotomy.lean` compiled with warnings as errors, `leanchecker`, axiom audit | Linux, other session | `PASS` | [positive-replay.log](../evidence/independent-replays/positive-replay.log) |
+| 2026-12-08 22:39 | `Dichotomy.lean` compiled with warnings as errors, `leanchecker`, axiom audit | Linux, other session | `PASS` | [positive-replay.log](../evidence/same-owner-replays/positive-replay.log) |
 | 2026-12-08 22:45 | `lake build DZTeardown` and its axiom report (dichotomy and counterexample) | here, shared workspace | exit 0 | [ours-build.log](../evidence/shared-workspace-runs/ours-build.log) |
 | 2026-12-08 22:49 | `lake exe cache get` in this repository | here | exit 0 | [setup.log](../evidence/setup.log) |
 | 2026-12-08 23:17 | Python tests | here | 6 of 6 passed | `git show e1517bf:evidence/experiments.log` (the file was overwritten on 2026-12-09) |
@@ -35,6 +35,14 @@ were made under WSL on the same computer by other agent sessions and copied unch
 | 2026-12-09 03:37 | Python checks, in that run | here | 8 of 8 passed | [experiments.log](../evidence/experiments.log) |
 | 2026-12-09 03:38 | the axioms step of `scripts/dev.sh reproduce`, in that run: every Lean target built one at a time, then the axiom reports and the statements of our declarations | here | 41 reports, `RESULT: PASS`; 35 statements identical to the golden file | [axioms.log](../evidence/axioms.log) |
 | 2026-12-09 03:50 | `scripts/dev.sh paper` | here | exit 0 | [paper-build.log](../evidence/paper-build.log) |
+| 2026-12-09 04:31 | `AXIOMS_LOG=… bash scripts/dev.sh axioms` (pre-check of the new Audit lines and of `leanchecker` on our modules) | here | builds and `leanchecker` passed, `RESULT: PASS`; `STATEMENTS: FAIL` because the golden file predated the new lines | scratch log, not kept |
+| 2026-12-09 04:47 | the same with binder types shown | here | `leanchecker` 20, 21, 25 and 27 s; the golden file was regenerated from this output | scratch log, not kept |
+| 2026-12-09 04:50 | script tests and mutation tests before the final run | here | script tests passed; 33 of 34 mutants caught (S12 survived; its fixture was fixed in `c923e3a`) | overwritten |
+| 2026-12-09 05:09 | `scripts/dev.sh reproduce` from a clean build at commit `c923e3a`, with scripts/memory-sampler.ps1 | here | every step passed: 26 negative checks, 34 of 34 mutants, `leanchecker` 20, 18, 24 and 27 s, `STATEMENTS: PASS`; 122 memory samples, never two Lean processes at once; its other logs were overwritten by the next run | [memory-samples.log](../evidence/memory-samples.log) |
+| 2026-12-09 07:25 | `scripts/dev.sh reproduce` from a clean build at commit `c923e3a`, by another AI session of the same owner | here, while another session also used the machine | every step passed | [reproduce-console.log](../evidence/reproduce-console.log) and the logs it lists |
+| 2026-12-09 12:54 and 12:57 | releases v0.1.0 and v0.1.1 (CI and release workflows) | GitHub | published; Zenodo archived v0.1.1 as doi:10.5281/zenodo.25012388 (all versions: doi:10.5281/zenodo.25012387) | https://github.com/0thernes/dales-zelazko-teardown/releases |
+| 2026-12-09 12:57 | CI run 48307073773 on commit `bce618b` | GitHub's Ubuntu runner | every job success: replay (13, 91, 5 and 19 s), axiom and statement checks, `leanchecker` 5, 4, 5 and 6 s, Python 8 of 8, 26 negative checks, 34 of 34 mutants | [ci-linux-2026-12-09/](../evidence/ci-linux-2026-12-09/) |
+| 2026-12-11 00:19 | Software Heritage save request 2748815 for the repository | Software Heritage | accepted; archiving pending | none yet |
 
 Runs that were stopped by us are listed only when they left a log in the repository. Each new run
 of `just test`, `just axioms` or `just reproduce` overwrites `evidence/replay.log`,
