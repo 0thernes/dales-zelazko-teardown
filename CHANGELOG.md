@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-10
+
 ### Added
 
 - `evidence/ci-linux-2026-12-09/`: the logs of CI run 48307073773 (commit `bce618b`) on GitHub's Ubuntu
