@@ -28,6 +28,9 @@ identifiers:
     value: "10.5281/zenodo.25012387"
     description: "Zenodo concept DOI: all versions"
   - type: doi
+    value: "10.5281/zenodo.25075025"
+    description: "Zenodo DOI of version v0.1.2"
+  - type: doi
     value: "10.5281/zenodo.25012388"
     description: "Zenodo DOI of version v0.1.1"
   - type: swh

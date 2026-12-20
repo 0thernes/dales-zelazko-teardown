@@ -78,9 +78,9 @@ match word for word, and `scripts/check_statements.sh` must report that the stat
 
 ## Reporting
 
-Once the repository is public, report a replication, successful or not, with the "Replication
+Report a replication, successful or unsuccessful, with the "Replication
 report" issue form (`.github/ISSUE_TEMPLATE/replication.yml`), attaching the three logs and your OS,
-CPU, memory and the output of `lean --version`. Until then, send the logs to the author.
+CPU, memory and the output of `lean --version`. Check the logs for personal paths and credentials before posting.
 
 ## Replication log
 

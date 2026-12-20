@@ -1,11 +1,11 @@
 # Contributing to dales-zelazko-teardown
 
-This is a one-person research project, run lean. It is private and unreleased; the parts below that mention issues and CI apply once the repository is on GitHub.
+This is a public, one-person research project. Start with the [verification guide](docs/release-verification.md) to identify the version you tested.
 
 ## Workflow
 
 - Work goes straight to `main`. There are no pull-request gates, required checks, hooks or signing requirements, and none will be added. Commits and tags are not signed.
-- The CI workflow (.github/workflows/ci.yml) runs on every push to `main` once the repository has a GitHub remote. It is informational: a red run is a finding to fix in a follow-up commit, never a barrier.
+- The CI workflow (.github/workflows/ci.yml) runs on every push to `main`. It is informational: a red run is a finding to fix in a follow-up commit, never a barrier.
 - Outside contributions: open an issue first (bug, feature or question form). Small fixes can be sent as a patch or fork link in the issue.
 - Posts and replies on Lean Zulip, GitHub, and to editors or reviewers are written by the owner in his own words. Agents may check facts and links in them but never draft them for posting (sources quoted in [docs/paper-requirements.md](docs/paper-requirements.md)).
 

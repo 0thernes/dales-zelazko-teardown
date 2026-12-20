@@ -1,12 +1,10 @@
 # Runs after a v* tag is pushed. Publishes notes from CHANGELOG.md, artifacts, SHA256SUMS and (on public repos) build provenance attestations.
 # It never gates a push: the tag is already pushed when this starts. Tags are plain annotated tags, never signed.
-# Its first run follows the first v* tag. The job has continue-on-error: true like every CI job; it starts after the tag
-# is pushed, so it can neither gate nor slow a push (R1).
+# Informational only. The release job runs after a tag has been pushed.
 # Actions are pinned by full commit SHA. The comment after each pin names the release tag that resolved to that commit
 # on 2026-12-09 (UTC); the major tag (v7 or v4) pointed to the same commit on that date.
-# TODO(fill): owner decides which built files a release carries. Proposal: paper/build/main.pdf, evidence/replay.log and
-#   evidence/axioms.log, copied into dist/ by a `dist` recipe in the justfile; the "Build artifacts" step calls that recipe
-#   if it exists. Until then a release carries only the source archives.
+# v0.1.2 contains two source archives and SHA256SUMS.
+# See docs/release-verification.md for artifact hashes and attestation verification.
 name: Release
 
 on:

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-No release has been made yet: version 0.1.0 in VERSION is not tagged. From the first release on:
+See the [current stable release](https://github.com/0thernes/dales-zelazko-teardown/releases/latest) and [verification instructions](docs/release-verification.md).
 
 | Version | Supported |
 |---|---|
@@ -19,10 +19,8 @@ No release has been made yet: version 0.1.0 in VERSION is not tagged. From the f
 
 Please do not open a public issue. Use GitHub private vulnerability reporting: https://github.com/0thernes/dales-zelazko-teardown/security/advisories/new
 
-TODO(fill): the link above works only after the owner publishes the repository and switches on private vulnerability reporting in its settings; check that it opens the form then.
-
 Include the affected commit or version, reproduction steps and impact. This is a one-person project, so fixes ship on a best-effort basis; you will be credited unless you ask not to be.
 
-TODO(fill): owner decides the acknowledgement time for reports. Proposal: within 7 days, the template's default.
+There is no guaranteed response time. Keep sensitive details in the private report.
 
 The threat model is in [docs/threat-model.md](docs/threat-model.md).

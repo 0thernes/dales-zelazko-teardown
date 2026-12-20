@@ -1,23 +1,22 @@
 # Roadmap
 
-TODO(fill): owner decides the roadmap. The items under Now and Next are proposals taken from the open core items in docs/standard-applicability.md, not decisions by the owner; confirm, reorder or replace them.
-
 ## Now
 
-- Run `just reproduce` on a clean clone, one Lean process at a time, and commit evidence/replay.log and evidence/axioms.log from that run.
-- Fill CLAIMS.md: every claim of the README and the paper, each with its evidence level, command, test and refutation condition.
-- Fill README.md and REPLICATION.md from real runs only (LIMITATIONS.md is filled).
+The [v0.1.2 source release](docs/release-verification.md) is archived on Zenodo. [Claims](CLAIMS.md), [limitations](LIMITATIONS.md) and [replay instructions](REPLICATION.md) describe the mathematical evidence. The repository remains experimental.
 
 ## Next
 
-- A replication of the headline results on a second machine, recorded in REPLICATION.md.
-- The paper in paper/, checked against docs/paper-requirements.md before any DOI or paper release.
+The following are open research and verification tasks, without a delivery commitment.
+
+- Seek a documented reproduction by someone independent of the author. A CI run or another session under the same account cannot establish that.
+- Check the paper against the [manuscript requirements](docs/paper-requirements.md) before circulating a separate paper edition. The existing DOI identifies software.
+- Keep the exact statement reports and negative controls current when changing a proof or its checker.
 
 ## Later
 
-- Publication of the repository, a first tagged release, an archived copy (DOI, SWHID), once the owner approves.
+Consider independent kernel and platform replays. Record the code revision, exact tool versions, assumptions and any failures in the [replication log](REPLICATION.md).
 
 ## Not planned
 
-- Branch protection, required checks, PR templates, signing requirements or anything else that gates a commit or push.
-- Edits to the verbatim upstream files in lean/Upstream/, lean/OMAStatements/ and upstream/.
+- Mandatory branch protection, required reviews or signing requirements.
+- Edits to the verbatim upstream statements, proofs and submission records.

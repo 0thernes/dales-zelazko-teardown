@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- A read-only [comparison of all three v0.1.2 source distributions](docs/release-verification.md) and commands to verify the GitHub attestations.
+
+### Fixed
+
+- CI downloads the Linux and Windows Elan 4.5.0 release archives directly and verifies their SHA-256 digests before installation.
+
+- Updated citation metadata with the v0.1.2 DOI. Corrected the release history, support and reporting instructions and the dated assessment of the project standards. The earlier Zenodo DOI and Software Heritage snapshot retain their original scope.
+
 ## [0.1.2] - 2026-12-10
 
 ### Added
@@ -169,6 +179,3 @@ All notable changes to this project are documented in this file. The format is b
   n ≥ 3, and skipped those fibers without saying so; such a model is not a graded Hilbert datum.
   Every model must now have nonzero fibers. Regression test: `test_zero_fiber_is_rejected` in
   `experiments/test_graded_models.py` (mutant P8 of `scripts/mutation-tests.sh`).
-
-No version has been released or tagged yet. `VERSION` holds 0.1.0, the version the first release
-will carry; at that release the entries above move under a `## [0.1.0] - YYYY-MM-DD` heading.

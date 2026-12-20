@@ -76,8 +76,8 @@ None recorded.
 
 ## Corrections to past claims
 
-Releases v0.1.0 and v0.1.1 were made on 2026-12-09. Corrections made since v0.1.1 are listed in
-[CHANGELOG.md](CHANGELOG.md) under Unreleased: among them the Linux statements (an earlier
+Releases v0.1.0 and v0.1.1 were made on 2026-12-09. The next release, [v0.1.2](docs/release-verification.md), records corrections in
+[CHANGELOG.md](CHANGELOG.md) under 0.1.2. These cover the Linux statements (an earlier
 `Dichotomy.lean` was compiled under WSL; the current code was compiled on Linux by CI), the word
 "independent" for same-owner replays and AI reviewers, and the "exactly" of the purpose line, which
 claimed more than Theorem B formalizes. Claims corrected before the first release are recorded under

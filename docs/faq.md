@@ -56,4 +56,4 @@ Several Lean processes that import Mathlib were running at once, and Windows hit
 
 ## Can I contribute?
 
-The repository is private and unreleased for now. Once it is on GitHub, open an issue first (bug, feature or question form) and send small fixes as a patch or fork link in the issue ([CONTRIBUTING.md](../CONTRIBUTING.md)). Report security problems privately, as [SECURITY.md](../SECURITY.md) describes.
+Open an [issue](https://github.com/0thernes/dales-zelazko-teardown/issues/new/choose) first (bug, feature or question form) and send small fixes as a patch or fork link in the issue ([CONTRIBUTING.md](../CONTRIBUTING.md)). Report security problems privately, as [SECURITY.md](../SECURITY.md) describes.

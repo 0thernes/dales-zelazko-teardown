@@ -1,6 +1,6 @@
 # Informational CI: runs on every push to main and reports. It is never a required check and gates nothing.
 # Every job has continue-on-error: true. A red run is a finding to fix in a follow-up commit, never a barrier (R1, R3).
-# Its first run follows the first push of the repository (2026-12-09); no result of it is recorded in the documents.
+# The Linux record for run 48307073773 is under evidence/ci-linux-2026-12-09/.
 # Each job first deletes the committed logs it rewrites, so a skipped step cannot leave an old log to be checked or
 # uploaded as if this run had written it.
 # Actions are pinned by full commit SHA. The comment after each pin names the release tag that resolved to that commit
@@ -22,9 +22,8 @@ permissions:
 jobs:
   lean:
     name: Lean replay and axiom check (Linux)
-    # Not yet measured on a GitHub runner. GitHub documents 4 CPUs, 16 GB of memory and 14 GB of SSD for its standard
-    # Linux runner on public repositories; one Lean process here committed up to 9.0 GB on Windows, and the packages take
-    # about 7.1 GB of disk. Whether the job fits is unverified until its first run.
+    # The Linux job passed in run 48307073773. Keep the builds sequential.
+    # The measured Windows peak was as high as 9.0 GB of commit per Lean process.
     runs-on: ubuntu-latest
     continue-on-error: true
     timeout-minutes: 150
@@ -35,17 +34,11 @@ jobs:
         run: rm -f evidence/replay.log evidence/axioms.log
       - name: Install elan (the toolchain itself comes from lean/lean-toolchain)
         run: |
-          # elan-init.sh from the leanprover/elan release tag v4.5.0 (published 2026-11-30), checked against the SHA-256
-          # of that file as fetched on 2026-12-09 (UTC).
-          # TODO(fill): elan-init.sh v4.5.0 has no option to choose the elan version: it always downloads
-          #   releases/latest/download/elan-<arch>.tar.gz (script lines 102 and 106), so the elan binary is neither pinned
-          #   nor hash-checked. To pin it, download elan-x86_64-unknown-linux-gnu.tar.gz from the v4.5.0 release, check it
-          #   against GitHub's published digest sha256:797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4,
-          #   and run the extracted elan-init with -y --default-toolchain none.
-          curl -sSfL -o elan-init.sh https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh
-          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh" | sha256sum -c -
-          sh elan-init.sh -y --default-toolchain none
-          rm -f elan-init.sh
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/elan.tar.gz" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the Mathlib cache for the pinned commit
         run: bash scripts/dev.sh setup lean
@@ -83,16 +76,14 @@ jobs:
       - name: Install elan
         shell: pwsh
         run: |
-          # elan-init.ps1 from the leanprover/elan release tag v4.5.0, checked against the SHA-256 of that file as fetched
-          # on 2026-12-09 (UTC). -ElanVersion 4.5.0 makes the script download that release's elan-x86_64-pc-windows-msvc.zip
-          # instead of the latest one.
-          # TODO(fill): the script does not check the zip's hash. GitHub's published digest for it is
-          #   sha256:299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c; download and check the zip here to close this.
-          curl.exe -sSfL -o elan-init.ps1 https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.ps1
-          $hash = (Get-FileHash elan-init.ps1 -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($hash -ne '1d3c66430d0e7b719b104e1dea80e395a066e96c37b886f2de4b0e9025a037fb') { throw "elan-init.ps1 SHA-256 mismatch: $hash" }
-          echo 1 | powershell -ExecutionPolicy Bypass -File elan-init.ps1 -ElanVersion 4.5.0
-          Remove-Item elan-init.ps1
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'elan.zip'
+          Invoke-WebRequest -Uri 'https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip' -OutFile $archive
+          $hash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
+          if ($hash -ne '299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c') { throw "elan archive SHA-256 mismatch" }
+          Expand-Archive -LiteralPath $archive -DestinationPath $env:RUNNER_TEMP
+          & (Join-Path $env:RUNNER_TEMP 'elan-init.exe') -y --no-modify-path --default-toolchain none
+          if ($LASTEXITCODE -ne 0) { throw "elan installation failed" }
           "$env:USERPROFILE\.elan\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Fetch the Mathlib cache for the pinned commit
         run: bash scripts/dev.sh setup lean

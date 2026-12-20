@@ -6,7 +6,7 @@ Banach algebras and for anyone who wants to check the claim or reuse the Lean co
 
 [Quickstart](#quickstart) · [Usage](#usage) · [Results](#results) · [Limitations](#limitations) · [Paper](paper/main.tex) · [Audit](audit/REPORT.md) · [License](#license)
 
-Status: experimental (public since 2026-12-09; releases v0.1.0 and v0.1.1). Locales: English only. Nothing here has been refereed.
+**Experimental research software.** Public since 9 December 2026. The [v0.1.2 release](https://github.com/0thernes/dales-zelazko-teardown/releases/tag/v0.1.2) has two source archives and a checksum list. [Verify the downloads and their provenance](docs/release-verification.md). Documentation is in English. This work has not been peer reviewed.
 
 ## In one paragraph
 
@@ -205,10 +205,9 @@ Read [AGENTS.md](AGENTS.md) first.
 
 ## Citation
 
-[CITATION.cff](CITATION.cff). Archived on Zenodo: all versions
-[doi:10.5281/zenodo.25012387](https://doi.org/10.5281/zenodo.25012387); version v0.1.1
-[doi:10.5281/zenodo.25012388](https://doi.org/10.5281/zenodo.25012388). Software Heritage snapshot
-of 2026-12-11 (main at v0.1.1): [swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0](https://archive.softwareheritage.org/swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0).
+[CITATION.cff](CITATION.cff). For the exact v0.1.2 source, cite [Zenodo 10.5281/zenodo.25075025](https://doi.org/10.5281/zenodo.25075025).
+The [concept DOI](https://doi.org/10.5281/zenodo.25012387) spans all versions. Earlier [v0.1.1](https://doi.org/10.5281/zenodo.25012388) also has a separate DOI.
+The Software Heritage snapshot of 11 December captures main at v0.1.1 and has identifier [swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0](https://archive.softwareheritage.org/swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0).
 
 ## License
 
