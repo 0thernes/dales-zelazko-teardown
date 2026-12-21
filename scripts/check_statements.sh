@@ -70,9 +70,9 @@ if [ ! -f "$GOLDEN" ]; then
 fi
 # The number of #check and #print commands (other than #print axioms) in the Audit files the log names.
 cmds=0
-for f in $(grep -o '^== lake env lean Audit/[A-Za-z0-9_]*\.lean' "$TMP/actual" | sed 's/^== lake env lean //' | LC_ALL=C sort -u); do
+while IFS= read -r f; do
   [ -f "lean/$f" ] && cmds=$((cmds + $(tr -d '\r' < "lean/$f" | grep -cE '^#check |^#print ' ) - $(tr -d '\r' < "lean/$f" | grep -c '^#print axioms ')))
-done
+done < <(grep -o '^== lake env lean Audit/[A-Za-z0-9_]*\.lean' "$TMP/actual" | sed 's/^== lake env lean //' | LC_ALL=C sort -u)
 echo "sha256 $GOLDEN_ARG: $(sha256sum "$GOLDEN" | cut -d' ' -f1)"
 if cmp -s "$TMP/actual" "$GOLDEN"; then
   echo "STATEMENTS: PASS ($lines lines from $cmds #check and #print commands, identical to $GOLDEN_ARG)"
