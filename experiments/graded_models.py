@@ -31,11 +31,28 @@ import numpy as np
 
 
 def window_constraint_basis(U: np.ndarray, r: int, n: int, tol: float = 1e-10) -> np.ndarray:
-    """Orthonormal basis (columns) of H_n for the window constraint given by U (columns span U)."""
+    """Return orthonormal columns spanning H_n for the column span of U.
+
+    Repeated and zero generators are allowed. Numerical rank is relative to the
+    largest singular value after column scaling. A nearly dependent family can
+    have a tolerance-dependent rank. Use rational_window_basis for exact data.
+    """
+    if r < 1 or n < 0 or not 0 < tol < 1:
+        raise ValueError("Expected r >= 1, n >= 0 and 0 < tol < 1")
+    U = np.asarray(U, dtype=complex)
+    if U.ndim != 2 or U.shape[0] != 2**r or not np.isfinite(U).all():
+        raise ValueError("Expected a finite matrix with 2**r rows")
     if n < r:
         return np.eye(2**n, dtype=complex)
-    # Orthogonal projector onto U-perp in V_r.
-    Q, _ = np.linalg.qr(U)
+    # A reduced QR can complete dependent columns with arbitrary directions.
+    # Scale each nonzero generator separately so that its units do not set the rank.
+    scales = np.maximum(np.abs(U.real), np.abs(U.imag)).max(axis=0)
+    active = scales > 0
+    # Real division avoids taking a complex reciprocal of a subnormal scale.
+    scaled = U.real[:, active] / scales[active] + 1j * (U.imag[:, active] / scales[active])
+    Q, sigma, _ = np.linalg.svd(scaled, full_matrices=False)
+    if sigma.size:
+        Q = Q[:, sigma > tol * sigma[0]]
     P_perp = np.eye(2**r, dtype=complex) - Q @ Q.conj().T
     # v is in H_n iff (I_{2^i} (x) P_perp (x) I_{2^{n-i-r}}) v = 0 for every window position i.
     blocks = []
@@ -43,7 +60,8 @@ def window_constraint_basis(U: np.ndarray, r: int, n: int, tol: float = 1e-10) -
         blocks.append(np.kron(np.kron(np.eye(2**i), P_perp), np.eye(2 ** (n - i - r))))
     M = np.vstack(blocks)
     # Null space of M via SVD.
-    _, s, vh = np.linalg.svd(M)
+    # M is square or tall, so reduced SVD still returns every right singular vector.
+    _, s, vh = np.linalg.svd(M, full_matrices=False)
     rank = int(np.sum(s > tol * max(1.0, s[0] if s.size else 1.0)))
     return vh[rank:].conj().T
 
@@ -69,7 +87,8 @@ def words(n: int):
 
 def rational_null_space(rows: list[list[Fraction]], ncols: int) -> list[list[Fraction]]:
     """Basis of the null space of a rational matrix given by its rows (exact Gauss-Jordan)."""
-    A = [row[:] for row in rows]
+    # Integer coefficients must also undergo exact division at the first pivot.
+    A = [[Fraction(value) for value in row] for row in rows]
     pivots = []
     r = 0
     for c in range(ncols):

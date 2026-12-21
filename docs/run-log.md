@@ -43,6 +43,8 @@ were made under WSL on the same computer by other agent sessions and copied unch
 | 2026-12-09 12:54 and 12:57 | releases v0.1.0 and v0.1.1 (CI and release workflows) | GitHub | published; Zenodo archived v0.1.1 as doi:10.5281/zenodo.25012388 (all versions: doi:10.5281/zenodo.25012387) | https://github.com/0thernes/dales-zelazko-teardown/releases |
 | 2026-12-09 12:57 | CI run 48307073773 on commit `bce618b` | GitHub's Ubuntu runner | every job success: replay (13, 91, 5 and 19 s), axiom and statement checks, `leanchecker` 5, 4, 5 and 6 s, Python 8 of 8, 26 negative checks, 34 of 34 mutants | [ci-linux-2026-12-09/](../evidence/ci-linux-2026-12-09/) |
 | 2026-12-11 00:19 | Software Heritage save request 2748815 for the repository | Software Heritage | archived: snapshot `swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0` (main at `bce618b`, v0.1.1) | https://archive.softwareheritage.org/swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0 |
+| 2026-12-20 20:48 | `bash scripts/dev.sh experiments` | Windows, Python 3.9.13 and NumPy 2.0.2 | All 10 tests passed. | [Source hashes and output](../evidence/experiments.log). |
+| 2026-12-20 21:05 | [Numerical and metadata review](reviews/window-model.md) | Windows, Python 3.12.10 | 10 fixed tests, 1,200 coordinate cases, 1,200 rational comparisons and six negative metadata tests passed. Verified v0.1.2 notes and downloads. The revised paper built in 19 pages. | [Record and source hashes](../evidence/window-model-review.json). |
 
 Runs that were stopped by us are listed only when they left a log in the repository. Each new run
 of `just test`, `just axioms` or `just reproduce` overwrites `evidence/replay.log`,

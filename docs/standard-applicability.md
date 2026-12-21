@@ -1,10 +1,10 @@
 # Standard applicability
 
-The table covers the 90 items in [Build Standard 1.2.0](build-standard.md). The release and publication rows were reviewed on 20 December 2026. The other rows retain their earlier evidence dates. See [release verification](release-verification.md) and [build history](run-log.md).
+The table covers the 90 items in [Build Standard 1.2.0](build-standard.md). The release, publication and numerical rows were reviewed on 20 December 2026. The other rows retain their earlier evidence dates. See [release verification](release-verification.md) and [build history](run-log.md).
 
 **Done** means the specified check passed with recorded evidence. **Partial** means a check or part of its scope remains outstanding. **Todo** means work has not started or only a template exists. **N/a** marks an item outside this project. A successful hosted workflow alone cannot establish the underlying mathematical results.
 
-The full assessment (90) has 14 done, 46 partial, 7 todo, 23 n/a. The core tier (38) has 9 done, 21 partial, 1 todo, 7 n/a. The minimum set (19) has 4 done, 15 partial.
+The full assessment (90) has 19 done, 44 partial, 4 todo, 23 n/a. The core tier (38) has 11 done, 20 partial, 7 n/a. The minimum set (19) has 5 done, 14 partial.
 
 The applicable project flags in [repo.yaml](../repo.yaml) are public, personal_data, api, numeric, experimental, formal. The API flag includes parsing Lean reports and checksum output.
 
@@ -13,16 +13,16 @@ The applicable project flags in [repo.yaml](../repo.yaml) are public, personal_d
 | ID | Item | Tier | Min | Applies here? | Status | Evidence the standard asks for | What remains |
 |---|---|---|---|---|---|---|---|
 | A01 | README with a one-line purpose | core | yes | yes (always) | partial | README.md | The release and its verification procedure are linked. A transcript of every quickstart command from a clean clone is still needed. |
-| A02 | Badge ribbon | recommended | | yes (public repository) | todo | Badge row; badge URLs return 200 | No badge strip. Use the specific workflow and release links for provenance. |
+| A02 | Badge ribbon | recommended | | yes (public repository) | done | Badge row; badge URLs return 200 | The GitHub workflow badge for main and Zenodo DOI badge for v0.1.2 both served the expected values with HTTP 200 on 20 December. CI is informational. |
 | A03 | Quickstart that works from a clean clone | core | yes | yes (always) | partial | Quickstart section; transcript or CI smoke log | Run the Quickstart verbatim in a clean environment and paste its output. |
 | A04 | Usage examples | core | | yes (always) | partial | Usage section; examples test run log | Record a real failing run of a dev.sh command, for example a broken target in a temporary copy. |
 | A05 | Demo media | recommended | | no: no UI, CLI demo or visualization; output is text logs | n/a | docs/media/ plus the generating command | None. |
 | A06 | LICENSE | core | yes | yes (always) | partial | LICENSE, LICENSE-MIT, LICENSE-docs; SPDX ids in CITATION.cff, codemeta.json, .zenodo.json | Code MIT OR Apache-2.0, text CC BY 4.0, by the owner's decision of 2026-12-09. GitHub detects only apache-2.0; lean/lakefile.toml has no license field (see A28). |
 | A07 | CHANGELOG | core | yes | yes (always) | done | CHANGELOG.md | The changelog lists Unreleased and releases 0.1.2, 0.1.1 and 0.1.0. The newest version matches VERSION and the tag. |
-| A08 | Semantic version, tags and a single version source | core | yes | yes (always) | partial | VERSION or manifest; git tag list; version-consistency test | The version 0.1.2 matches these four files and the annotated tag v0.1.2. Repeat the consistency check at the next release. |
+| A08 | Semantic version, tags and a single version source | core | yes | yes (always) | done | VERSION or manifest; git tag list; version-consistency test | The edition check matched VERSION, CodeMeta, CFF, changelog and the annotated v0.1.2 tag. Six negative controls passed. |
 | A09 | Automated tests that pass | core | yes | yes (always) | partial | Test command output with pass count | Historical Linux and Windows test logs are available. A verbatim clean-clone Quickstart record is still missing. |
 | A10 | Informational CI | core | yes | yes (always) | partial | ci.yml; runs 48306481098 and 48307073773 (2026-12-09, every job success); evidence/ci-linux-2026-12-09/ | Check with the API that main has no branch protection. |
-| A11 | Releases | recommended | | yes (research artifacts people will download) | partial | Release page URL; SHA256SUMS | The v0.1.2 release page lists two source archives and SHA256SUMS. The paper is included as source. A compiled PDF is outside this release. |
+| A11 | Releases | recommended | | yes (research artifacts people will download) | done | Release page URL; SHA256SUMS | The published v0.1.2 notes match the changelog plus verification instructions. Both source archives match SHA256SUMS. All three digests agree with GitHub. |
 | A12 | .gitignore | core | yes | yes (always) | done | .gitignore; clean git status after build | None. `git status --ignored` after the 2026-12-09 build and test run: lean/.lake/, paper/build/ and experiments/__pycache__/ ignored; only hand-written docs and the run's evidence logs, which are committed on purpose, were untracked. |
 | A13 | .gitattributes and .editorconfig | recommended | | yes (always) | partial | .gitattributes; .editorconfig; `git ls-files --eol` output | evidence/experiments.log is mixed (12 CRLF lines from Python on Windows, 7 LF), as evidence/reproduce-console.log will be once committed. Decide whether scripts/dev.sh should strip the CR before writing logs; evidence/ is -text so that logs stay byte-exact. |
 | A14 | CONTRIBUTING guide | recommended | | yes (public) | partial | CONTRIBUTING.md | Run its commands as written (`just build`, `just lint`) and keep the output. |
@@ -71,8 +71,8 @@ The applicable project flags in [repo.yaml](../repo.yaml) are public, personal_d
 | B07 | Regression test per fixed bug | core | yes | yes (always) | done | Regression tests; CHANGELOG Fixed entries | None; give every future Fixed entry a named regression test. The five current ones passed on 2026-12-09. |
 | B08 | Golden and snapshot tests | recommended | | yes (the axiom report is deterministic) | done | tests/golden/ | None; change the golden file only in a commit that explains the change. |
 | B09 | Contract and API tests | recommended | | yes (consumes Lean's #print axioms and #check output and sha256sum lines) | partial | tests/check_axioms/, tests/test_statements.sh | No written contract for the formats; tested only against recorded fixtures. |
-| B10 | Property-based tests | core | | yes (non-trivial logic in experiments/) | todo | Property tests; case counts | Report case counts; at least 1,000 cases per core module, for example with Hypothesis. |
-| B11 | Differential testing | recommended | | yes (two checkers; float versus exact arithmetic) | partial | Differential output | A differential test with at least 1,000 inputs (floating point versus exact arithmetic); optionally an independent kernel (nanoda, lean4lean). `lake build` and `leanchecker` both accepted the upstream module on 2026-12-09. |
+| B10 | Property-based tests | core | | yes (non-trivial logic in experiments/) | done | Property tests; case counts | The core numerical module passed 1,200 coordinate cases and 1,200 rational cases. Fixed regressions cover redundant generators and integer pivots. |
+| B11 | Differential testing | recommended | | yes (two checkers; float versus exact arithmetic) | done | Differential output | Word enumeration and rational elimination each agreed with the numerical model in 1,200 generated examples. This tests the finite model only. |
 | B12 | Reference implementation as test oracle | recommended | | no: no optimized, native or concurrent code | n/a | reference/; tests | None. |
 | B13 | Mutation testing | recommended | | yes | partial | Mutation report | Add mutants of the Lean sources, or run a mutation tool over experiments/ and scripts/, and explain every survivor. |
 | B14 | Metamorphic testing | advanced | | no: the kernel and exact arithmetic are the oracles | n/a | Metamorphic tests | None. |
@@ -81,7 +81,7 @@ The applicable project flags in [repo.yaml](../repo.yaml) are public, personal_d
 | B17 | Static analysis and linters, report-only | recommended | | yes (always) | partial | Lint output | Run `just lint` and keep its output with the finding count; install shellcheck; consider the Mathlib linters (playbook section 1, step 7). |
 | B18 | Strict type checking | recommended | | yes (Lean; Python) | partial | Type check output | Decide on a strict mypy configuration for experiments/ and record its error count. |
 | B19 | Concurrency and race testing | advanced | | no: no concurrent code | n/a | Race and stress logs | None. |
-| B20 | Numeric and floating-point stability | advanced | | yes (floating point in experiments/) | partial | Numeric results; tolerance table | The numerical checks ran on Windows and Linux. The tests specify tolerances. A reasoned tolerance table and edge-case coverage remain open. |
+| B20 | Numeric and floating-point stability | advanced | | yes (floating point in experiments/) | partial | Numeric results; tolerance table | Windows passed fixed tests and generated comparisons. The review explains tolerances and limits. Cross-platform results on the revised model still need confirmation. |
 | B21 | Failure injection | advanced | | yes (external downloads; untrusted input) | partial | Failure-injection tests | Add tests for a missing toolchain, a failed Mathlib cache download and a missing Python. tests/test_replay.sh already injects a changed upstream file, a missing hash entry and a failed build. |
 | B22 | Formal specification and proof | advanced | | yes (the claim is mathematical) | partial | Proofs directory; build log; statement of proven properties | The verbatim statement file's deliberate `sorry` (the conjecture as posed) conflicts with "no unproven placeholders"; the owner decides how to report it. Our own sources have none, and README, CLAIMS.md and LIMITATIONS.md state what is proven. |
 | B23 | Design model checking | advanced | | no: no distributed or protocol design | n/a | Model files; checker output | None. |
@@ -106,7 +106,7 @@ The applicable project flags in [repo.yaml](../repo.yaml) are public, personal_d
 | B42 | What would prove us wrong | core | | yes (always) | done | CLAIMS.md (Refuted if column; What would prove us wrong) | None. C1 to C23 each have a refutation condition; C19 covers the paper-proof half of Theorem B. |
 | B43 | Replication protocol | core | yes | yes (always) | partial | REPLICATION.md; second-machine run log | Follow REPLICATION.md on a second machine and record the result. |
 | B44 | Independent replication | advanced | | yes (public scientific claims) | todo | Replication report links | A replication by another person. The Linux records are CI (this repository's scripts on GitHub's runner) and other AI sessions of the same owner under WSL (evidence/same-owner-replays/). |
-| B45 | Peer and red-team review | recommended | | yes (always) | todo | docs/reviews/*.md | Record reviews of each release in docs/reviews/ (playbook section 9 has a 10-pass protocol); audit/ reviews the upstream preprint, not this repository. |
+| B45 | Peer and red-team review | recommended | | yes (always) | partial | docs/reviews/*.md | Internal review of the finite model reproduced two errors. Independent human review and the full release review protocol remain open. |
 
 ## Where scripts/audit-repo.sh reads differently
 

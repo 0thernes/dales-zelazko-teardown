@@ -43,3 +43,26 @@ On 20 December, all three subject checks passed for [release workflow run 486824
 | [Software Heritage snapshot](https://archive.softwareheritage.org/swh:1:snp:4adb5a02623ce749e4725c46c7cdd758fcfd54d0) | Earlier snapshot with main at v0.1.1, as recorded in the release metadata |
 
 For revised documentation on the main branch, record the actual Git commit as well. The archived releases have their own immutable contents.
+
+## Check the edition, notes and release metadata
+
+In a full checkout with tags run the following after downloading the assets
+above. The first two commands work offline. Save the release API response
+as UTF-8. The example uses a POSIX shell.
+
+~~~sh
+python -B docs/check_edition.py
+python -B tests/test_edition.py
+gh api repos/0thernes/dales-zelazko-teardown/releases/tags/v0.1.2 > release-check/release.json
+python -B docs/check_edition.py --release-json release-check/release.json --downloads release-check
+~~~
+
+The checker expects stable three-part versions. It uses the highest such tag
+and checks its type, ancestry and VERSION. It compares the working tree's
+VERSION, CodeMeta version, literal CFF fields and changelog heading. Zenodo
+metadata leaves the version to the release tag. The checker verifies the
+deposit title and checks any explicit version. The final command compares
+the release notes, verification instructions, asset names, GitHub digest
+fields and SHA256SUMS with the downloads. It was run for v0.1.2 on December 20.
+These comparisons detect inconsistencies. They cannot authenticate the
+publisher by themselves. Use the attestation checks above for provenance.

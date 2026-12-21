@@ -1,5 +1,7 @@
 # dales-zelazko-teardown
 
+[![CI on main](https://github.com/0thernes/dales-zelazko-teardown/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0thernes/dales-zelazko-teardown/actions/workflows/ci.yml) [![Zenodo v0.1.2](https://zenodo.org/badge/DOI/10.5281/zenodo.25075025.svg)](https://doi.org/10.5281/zenodo.25075025)
+
 Independent audit and kernel replay of a claimed counterexample to the Dales–Żelazko conjecture,
 with a formalized finiteness dichotomy that says when the conjecture does hold, for researchers in
 Banach algebras and for anyone who wants to check the claim or reuse the Lean code.
@@ -7,6 +9,8 @@ Banach algebras and for anyone who wants to check the claim or reuse the Lean co
 [Quickstart](#quickstart) · [Usage](#usage) · [Results](#results) · [Limitations](#limitations) · [Paper](paper/main.tex) · [Audit](audit/REPORT.md) · [License](#license)
 
 **Experimental research software.** Public since 9 December 2026. The [v0.1.2 release](https://github.com/0thernes/dales-zelazko-teardown/releases/tag/v0.1.2) has two source archives and a checksum list. [Verify the downloads and their provenance](docs/release-verification.md). Documentation is in English. This work has not been peer reviewed.
+
+**Changes since v0.1.2.** A repeated generator could turn a line into a plane in the finite numerical model. The [worked example and tests](docs/reviews/window-model.md) explain the correction and an exact-arithmetic fix. The Lean statements are unchanged. CI is informational. Inspect individual steps for failures.
 
 ## In one paragraph
 
@@ -62,6 +66,8 @@ MUTATION TESTS: PASS (13 of 13 baselines passed; 34 of 34 mutants caught)
 8/8 passed
 STATEMENTS: PASS (180 lines from 48 #check and #print commands, identical to tests/golden/statements.txt)
 ```
+
+The transcript above records the December 9 checks. See [current replication targets](REPLICATION.md) for later changes.
 
 ## Usage
 
@@ -158,9 +164,9 @@ one Lake target per call, a changed or unrecorded upstream file, a missing hash 
 prebuilt Mathlib stops the replay before any build, a failed build ends it, `scripts/dev.sh` picks
 a Python with the pinned numpy, and a release whose push fails ends with status 1.
 `scripts/mutation-tests.sh` breaks each of these safeguards (mutants S1 to S25), and each constant
-the Python checks claim, two model functions, two safeguards of the Python tests and their seeding
-(P1 to P9), in a temporary copy, and checks that a test fails
-([evidence/mutation-tests.log](evidence/mutation-tests.log)).
+the Python checks claim, model functions, safeguards of the Python tests and their seeding
+(P1 to P11), in a temporary copy, and checks that a test fails. The [run log](docs/run-log.md)
+dates each set of checks. P10 and P11 were added on December 20.
 On 2026-12-09, `bash scripts/dev.sh reproduce` from a clean `lean/.lake/build` passed every step twice
 on the Windows 11 machine with commit `c923e3a`: from 05:09 to 05:37 UTC, while
 [scripts/memory-sampler.ps1](scripts/memory-sampler.ps1) sampled every Lean process on the machine

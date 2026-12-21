@@ -1,19 +1,21 @@
-start 2026-12-09T07:47:15Z
+start 2026-12-20T20:48:14Z
 python 3.9.13 numpy 2.0.2
-9d2c63775c2c17514cbe69bfe677d9ca3f11d23aa571d7c109c3d6bac346b5fb *experiments/graded_models.py
-d4148b9159649b5f2575a95c0a6c7073ea680c00764d7375df7dac3a12362a61 *experiments/test_graded_models.py
+2d854cf1f1385e171d6d614c0ac032fec5a840b7e3b66e28204a4c9cc07d9c1a *experiments/graded_models.py
+5a1aab5d883c334b20687b455b289ddd63ab1e1c0780520c4c39bdaf34b876dd *experiments/test_graded_models.py
 [dev] $ python -I experiments/test_graded_models.py
   broken family: inclusion error 1.4694 (at least sqrt 2 = 1.4142); sum of squared distances of the a_i from H_1: 1.1618 (at least 1)
 PASS test_axiom_check_detects_a_broken_family
 PASS test_axiom_inclusion
   largest sum||a_i|| / ||y|| observed: 1.4142 (bound sqrt 2 = 1.4142)
 PASS test_decomposition_constant_sqrt2
+PASS test_exact_integer_pivot
 PASS test_exact_rational_trace_identity
 PASS test_printed_corollary_argument_proves_too_much
 PASS test_projection_compatibility
+PASS test_redundant_window_generators
   smallest max_w ||P_n e_w|| / 2^(-n/2) observed: 1.0000
 PASS test_trace_identity_and_jsr_lower_bound
 PASS test_zero_fiber_is_rejected
-8/8 passed
+10/10 passed
 exit=0
-end 2026-12-09T07:48:12Z
+end 2026-12-20T20:48:45Z

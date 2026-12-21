@@ -119,6 +119,8 @@ baseline t_py test_printed_corollary_argument_proves_too_much
 baseline t_py test_exact_rational_trace_identity
 baseline t_py test_zero_fiber_is_rejected
 baseline t_py test_axiom_check_detects_a_broken_family
+baseline t_py test_redundant_window_generators
+baseline t_py test_exact_integer_pivot
 
 say ""
 say "== mutants of the scripts' safeguards"
@@ -200,6 +202,11 @@ mutant P8 experiments/test_graded_models.py 's/^(        )assert B\.shape\[1\] >
   t_py test_zero_fiber_is_rejected "fibers() accepts a zero fiber again (the silent skip fixed on 2026-12-09)"
 mutant P9 experiments/test_graded_models.py 's/rng = np\.random\.default_rng\(13\)/rng = np.random.default_rng()/' \
   t_determinism "" "the control test draws without a seed, so two runs print different values"
+
+mutant P10 experiments/graded_models.py 's/^        Q = Q\[:, sigma > tol \* sigma\[0\]\]$/        Q, _ = np.linalg.qr(U)/' \
+  t_py test_redundant_window_generators "QR completion invents directions for dependent columns"
+mutant P11 experiments/graded_models.py 's/^    A = \[\[Fraction\(value\) for value in row\] for row in rows\]$/    A = [row[:] for row in rows]/' \
+  t_py test_exact_integer_pivot "integer pivot division silently switches to floating point"
 
 say ""
 say "end $(date -u +%Y-%m-%dT%H:%M:%SZ)"

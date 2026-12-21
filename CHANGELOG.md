@@ -6,10 +6,14 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
+- Tests on Linux and Windows compare finite windows with word enumeration and rational elimination. The [review](docs/reviews/window-model.md) gives the worked example, thresholds and reproduction commands.
+- The [version check](docs/check_edition.py) compares the annotated tag with the declared version and can verify the published notes and three asset digests.
 - A read-only [comparison of all three v0.1.2 source distributions](docs/release-verification.md) and commands to verify the GitHub attestations.
 
 ### Fixed
 
+- Redundant or zero generators could enlarge the allowed numerical space. The basis now respects numerical rank. Integer pivots in the rational solver retain exact fractions.
+- The paper identifies the older archived versions separately from the corrected code and includes the duplicated-generator example.
 - CI downloads the Linux and Windows Elan 4.5.0 release archives directly and verifies their SHA-256 digests before installation.
 
 - Updated citation metadata with the v0.1.2 DOI. Corrected the release history, support and reporting instructions and the dated assessment of the project standards. The earlier Zenodo DOI and Software Heritage snapshot retain their original scope.

@@ -227,3 +227,20 @@ it the finite generation of $\rad A$ in Theorem~\ref{thm:semilocal}), the classi
 (a)$\Rightarrow$(b) of that theorem, Remarks~\ref{rem:pw} and~\ref{rem:uniform}, and the
 tensor-product argument of Section~\ref{sec:consequences} are, at the time of writing, paper
 proofs only.
+
+\subsection*{A check on the finite numerical model}
+The numerical tests use small window constraints. A matrix lists generators for
+an allowed subspace of $(\C^2)^{\otimes r}$. A vector of degree $n\ge r$ must lie
+in that subspace on each successive window of $r$ factors. Only the span of the
+generators matters. For example, let $r=1$ and list $(1,0)$ twice. Every word
+containing the second basis vector is then excluded, so the allowed space has
+dimension one at every positive degree. A QR factorization that completes the
+two dependent columns to an orthonormal basis of $\C^2$ would incorrectly
+return dimension $2^n$.
+
+The implementation now removes zero generators, rescales the other columns and
+keeps the left singular vectors whose singular values exceed $10^{-10}$ times
+the largest. We compare small examples with direct enumeration of admissible
+words and with systems of rational linear equations. Numerical rank near the
+threshold depends on the tolerance. These computations test the implementation
+on finite examples. The proofs above do not depend on them.

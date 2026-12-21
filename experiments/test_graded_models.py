@@ -233,6 +233,33 @@ def test_exact_rational_trace_identity():
         assert max(diag) >= Fraction(1, 2**n), (n, max(diag))
 
 
+def test_redundant_window_generators():
+    """The basis of a constraint can change without changing the admissible words."""
+    e0 = np.array([[1.0], [0.0]], dtype=complex)
+    repeated = np.hstack([e0, e0])
+    for n in range(1, 5):
+        B = gm.window_constraint_basis(repeated, 1, n)
+        exact = gm.rational_window_basis([[Fraction(0), Fraction(1)]], 1, n)
+        assert B.shape == (2**n, 1) and len(exact) == 1, (n, B.shape)
+        np.testing.assert_allclose(gm.projector(B), np.diag([1] + [0] * (2**n - 1)), atol=1e-12)
+    for count in (0, 2, 5):
+        assert gm.window_constraint_basis(np.zeros((4, count)), 2, 2).shape == (4, 0)
+    # Include a complex line, an unused zero column and a change of units.
+    v = np.array([[1.0], [1.0j]])
+    generators = np.hstack([v * 1e-100, v * 1e100, 0 * v])
+    line = np.kron(v, v) / 2
+    result = gm.projector(gm.window_constraint_basis(generators, 1, 2))
+    np.testing.assert_allclose(result, line @ line.conj().T, atol=1e-12)
+    independent = np.diag([np.nextafter(0.0, 1.0), 1e100])
+    assert gm.window_constraint_basis(independent, 1, 2).shape == (4, 4)
+
+
+def test_exact_integer_pivot():
+    # 1/3 cannot be represented as a finite binary float.
+    basis = gm.rational_null_space([[3, -1]], 2)
+    assert basis == [[Fraction(1, 3), Fraction(1)]]
+
+
 def main() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     failed = 0

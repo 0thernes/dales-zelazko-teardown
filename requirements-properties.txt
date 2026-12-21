@@ -1,0 +1,4 @@
+# Optional generated window tests on Python 3.12.
+-r requirements.txt
+hypothesis==6.170.29
+sortedcontainers==2.4.0

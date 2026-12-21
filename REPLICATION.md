@@ -50,6 +50,12 @@ followed by `scripts/check_axioms.sh` and `scripts/check_statements.sh` on that 
 
 ## Expected results
 
+The targets for the numerical and mutation tests include the December 20
+changes. Times elsewhere in this table are from the earlier replay. For
+the two additional families of generated cases, follow the [finite model
+review](docs/reviews/window-model.md). The historical December 9 transcript
+has 8 fixed tests, 13 baselines and 34 mutants.
+
 | Result | Expected value | Tolerance | Runtime on the logged run |
 |---|---|---|---|
 | Hash of `lean/Upstream/DalesZelazkoDisproof.lean` | `9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd` | exact | seconds |
@@ -63,8 +69,8 @@ followed by `scripts/check_axioms.sh` and `scripts/check_statements.sh` on that 
 | Statements of our declarations (`scripts/check_statements.sh`) | `STATEMENTS: PASS (180 lines from 48 #check and #print commands, identical to tests/golden/statements.txt)` | exact | seconds |
 | `leanchecker` on each of our four modules (in `just axioms`) | `leanchecker DZTeardown.<module>: exit=0 seconds=…`, four lines | exact | about 20 s each here, 5 s on CI |
 | Script tests (`tests/test_*.sh`) | `test_determinism: PASS (two runs with the same seeds, identical output)`, `test_dev_cli: PASS (8 of 8 cases)`, `test_dev_lake_order: PASS (3 of 3 cases; evidence/axioms.log unchanged)`, `test_dev_python: PASS`, `test_replay: PASS (6 of 6 cases)`, `test_statements: PASS (8 of 8 cases)` | exact | 3 minutes here, 2.5 of them for the determinism test |
-| `scripts/mutation-tests.sh` | `MUTATION TESTS: PASS (13 of 13 baselines passed; 34 of 34 mutants caught)` | exact | 10 minutes here |
-| Python checks | `8/8 passed` | the tolerances in `experiments/test_graded_models.py` | about 1 minute |
+| `scripts/mutation-tests.sh` | `MUTATION TESTS: PASS (15 of 15 baselines passed; 36 of 36 mutants caught)` | exact | see the run log |
+| Python checks | `10/10 passed` | the tolerances in `experiments/test_graded_models.py` | see the run log |
 
 Run times depend on the disk and on the memory available; the statement file, which only imports
 Mathlib, can take several minutes because loading Mathlib dominates.
